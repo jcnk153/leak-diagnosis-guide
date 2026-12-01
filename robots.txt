@@ -28,3 +28,4 @@ User-agent: Yeti
 Allow: /
 
 Sitemap: https://jcnk153.github.io/leak-diagnosis-guide/sitemap.xml
+Sitemap: https://jcnk153.github.io/leak-diagnosis-guide/sitemap-pages.xml
