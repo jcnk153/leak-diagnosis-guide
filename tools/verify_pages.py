@@ -19,9 +19,9 @@ SITE = "https://jcnk153.github.io/leak-diagnosis-guide/"
 PHONE = "010-6473-5120"
 PHONE_INTL = "+82-10-6473-5120"
 BIZNO = "311-76-00429"
-# 잘못 유통된 번호(문자열을 나눠 두어 저장소에 그대로 남기지 않는다)
-BAD_PHONE = "010-" + "8663" + "-5120"
 FORBIDDEN = "누수" + "탑"
+# 저장소에 남아서는 안 되는 문자열(접속 불가 도메인, 잘못 유통된 번호 조각)
+BAD_TOKENS = ["hiclean" + "ns", "86" + "63"]
 
 errors = []
 warns = []
@@ -154,8 +154,9 @@ for path in region_pages:
     # 금지어/번호
     if FORBIDDEN in raw:
         errors.append("%s: 금지어(옛 상호) 발견" % slug)
-    if BAD_PHONE in raw:
-        errors.append("%s: 잘못된 번호 발견" % slug)
+    for tok in BAD_TOKENS:
+        if tok in raw:
+            errors.append("%s: 금지 문자열 %s" % (slug, tok))
     phones = set(re.findall(r"01\d-\d{4}-\d{4}", raw))
     if phones - {PHONE}:
         bad_phone_pages.append((slug, phones - {PHONE}))
@@ -195,8 +196,9 @@ for p in alltext_files:
     for m in re.findall(r"01\d-\d{4}-\d{4}", raw):
         if m != PHONE:
             bad_all.append((p, m))
-    if BAD_PHONE in raw:
-        bad_all.append((p, BAD_PHONE))
+    for tok in BAD_TOKENS:
+        if tok in raw:
+            bad_all.append((p, tok))
 print("010-6473-5120 표기 횟수(대상 파일 전체):", cnt_phone)
 print("그 외 번호 발견:", len(bad_all), "건", bad_all[:5])
 print("사업자번호 누락 페이지:", missing_bizno or "없음")

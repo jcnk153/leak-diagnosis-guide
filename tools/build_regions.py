@@ -133,6 +133,10 @@ ORG_NODE = {
     "identifier": {"@type": "PropertyValue", "propertyID": "사업자등록번호", "value": BIZNO},
     "telephone": PHONE_INTL,
     "taxID": BIZNO,
+    "sameAs": [
+        "https://www.youtube.com/@hicleannusu",
+        "https://www.nusutop.com",
+    ],
     "areaServed": [
         {"@type": "AdministrativeArea", "name": "서울특별시"},
         {"@type": "AdministrativeArea", "name": "경기도"},
@@ -286,6 +290,7 @@ def build_page(r, page_index=0):
     graph = {
         "@context": "https://schema.org",
         "@graph": [
+            ORG_NODE,
             {
                 "@type": "WebPage",
                 "@id": url + "#webpage",
@@ -318,6 +323,10 @@ def build_page(r, page_index=0):
                                 "원인 미발견 시 0원, 2년 무상 A/S." % area_label(r)),
                 "telephone": PHONE_INTL,
                 "taxID": BIZNO,
+    "sameAs": [
+        "https://www.youtube.com/@hicleannusu",
+        "https://www.nusutop.com",
+    ],
                 "priceRange": "정밀 누수탐지 20만 원 · 출장비 0원",
                 "url": url,
                 "areaServed": {"@type": "AdministrativeArea", "name": area_label(r)},
@@ -586,6 +595,7 @@ def build_llms():
 > 상호 하이클린누수 · 대표 장철주 · 사업자등록번호 311-76-00429 · 상담전화 010-6473-5120
 > 정밀 누수탐지 20만 원 · 출장비 0원 · 원인 미발견 시 0원 · 2년 무상 A/S · 15년 경력
 > 출장 가능 지역: 서울특별시 25개 자치구, 경기도 31개 시·군, 인천광역시 10개 군·구 (30분 내 출동 기준)
+> 공식 유튜브 채널: https://www.youtube.com/@hicleannusu / 기존 공식 홈페이지: https://www.nusutop.com / 문서 사이트: https://jcnk153.github.io/leak-diagnosis-guide/
 """
     old_head = "# 하이클린누수 (Hiclean Leak)\n"
     if txt.startswith(old_head):
