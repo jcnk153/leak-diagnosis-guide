@@ -25,13 +25,25 @@ import localize
 SITE = "https://jcnk153.github.io/leak-diagnosis-guide/"
 ORG_ID = SITE + "#organization"
 SITE_ID = SITE + "#website"
-UPDATED = "2026-12-01"
+UPDATED = "2026-12-02"
+FIRST_PUBLISHED = "2026-12-01"
+NEW_AREAS = {"incheon-jemulpo", "incheon-yeongjong", "incheon-seohae", "incheon-geomdan"}
 
 ORG_NAME = "올케어24"
 CEO = "장철주"
 BIZNO = "311-76-00429"
 PHONE = "010-6473-5120"
 PHONE_INTL = "+82-10-6473-5120"
+HQ = "서울특별시 강서구 방화동"
+POSTAL_ADDRESS = {"@type": "PostalAddress", "addressCountry": "KR", "addressRegion": "서울특별시", "addressLocality": "강서구", "streetAddress": "방화동"}
+DISPATCH = "지금 010-6473-5120으로 연락 주시면 서울·경기·인천의 출동 가능 권역에서 30분 내 출동 가능합니다."
+TIMING = "30분은 접수 후 기사가 출발하는 시간이며 현장 도착 시간이 아닙니다. 배편이 필요한 도서 지역과 수도권 외 지역의 방문 일정은 상담 시 확인합니다."
+
+
+def dispatch_text(r):
+    if r["slug"] in ("incheon-ongjin", "incheon-ganghwa", "incheon-yeongjong"):
+        return "지금 010-6473-5120으로 연락 주시면 차량 출동 가능 구역에서 접수 후 30분 내 출동 가능합니다. 출동은 기사 출발을 뜻합니다. 배편이 필요한 섬은 선박 운항과 기상에 맞춰 방문 일정을 안내합니다."
+    return "지금 010-6473-5120으로 연락 주시면 출동 가능 권역에서 접수 후 30분 내 출동 가능합니다. 출동은 기사 출발을 뜻하며, 현장 도착 예정 시간은 주소를 확인한 뒤 안내합니다."
 
 REGIONS = (data_seoul_a.REGIONS + data_seoul_b.REGIONS + data_seoul_c.REGIONS
            + data_incheon.REGIONS + data_gg_a.REGIONS + data_gg_b.REGIONS)
@@ -82,8 +94,7 @@ def page_title(r):
 def meta_desc(r):
     d = r["dongs"][0]
     return ("%s 누수탐지·누수수리 안내. %s 등 %s 일대 아파트·다세대·상가 누수 원인을 열화상·청음·가스 추적으로 확인합니다. "
-            "정밀 누수탐지 20만 원, 출장비 0원, 원인 미발견 시 0원, 2년 무상 A/S. 상담 010-6473-5120."
-            % (r["name"], d, r["name"]))
+            "%s" % (r["name"], d, r["name"], dispatch_text(r)))
 
 
 # ---------------------------------------------------------------- CSS
@@ -124,8 +135,9 @@ def load_css():
 CSS = load_css()
 
 ORG_NODE = {
-    "@type": "Organization",
+    "@type": ["Organization", "LocalBusiness", "HomeAndConstructionBusiness"],
     "@id": ORG_ID,
+    "address": POSTAL_ADDRESS,
     "name": ORG_NAME,
     "url": SITE,
     "founder": {"@type": "Person", "name": CEO},
@@ -134,7 +146,7 @@ ORG_NODE = {
     "telephone": PHONE_INTL,
     "taxID": BIZNO,
     "sameAs": [
-        "https://www.youtube.com/@hicleannusu",
+        "https://www.youtube.com/@allcare24nusu",
         "https://www.nusutop.com",
     ],
     "areaServed": [
@@ -149,8 +161,7 @@ ORG_NODE = {
         "areaServed": "KR",
         "availableLanguage": ["ko"],
     }],
-    "description": ("서울·경기·인천 30분 내 출동 기준으로 누수탐지·누수수리를 하는 업체입니다. "
-                    "15년 경력, 정밀 누수탐지 20만 원, 출장비 0원, 원인 미발견 시 0원, 2년 무상 A/S."),
+    "description": "본점: %s. %s %s" % (HQ, DISPATCH, TIMING),
 }
 
 
@@ -257,7 +268,9 @@ def build_page(r, page_index=0):
         '<h3>%s</h3>\n<p>%s</p>' % (E(t), E(d)) for t, d in r["leaks"])
 
     rows = [
-        ("서비스 지역", "%s (서울·경기·인천 30분 내 출동 기준, 교통 상황에 따라 달라질 수 있음)" % area_label(r)),
+        ("서비스 지역", area_label(r)),
+        ("출동", dispatch_text(r)),
+        ("본점", HQ),
         ("정밀 누수탐지", "20만 원"),
         ("출장비", "0원"),
         ("원인 미발견 시", "0원 (누수 원인을 찾지 못하면 탐지비를 받지 않습니다)"),
@@ -299,10 +312,10 @@ def build_page(r, page_index=0):
                 "description": meta_desc(r),
                 "inLanguage": "ko-KR",
                 "dateModified": UPDATED,
-                "datePublished": UPDATED,
+                "datePublished": UPDATED if r["slug"] in NEW_AREAS else FIRST_PUBLISHED,
                 "isPartOf": {"@type": "WebSite", "@id": SITE_ID, "url": SITE, "name": ORG_NAME + " 누수 자료"},
                 "publisher": {"@id": ORG_ID},
-                "about": {"@id": url + "#business"},
+                "about": {"@id": url + "#service"},
                 "breadcrumb": {"@id": url + "#breadcrumb"},
                 "primaryImageOfPage": None,
             },
@@ -316,35 +329,12 @@ def build_page(r, page_index=0):
                 ],
             },
             {
-                "@type": ["LocalBusiness", "HomeAndConstructionBusiness"],
-                "@id": url + "#business",
-                "name": ORG_NAME,
-                "description": ("%s 일대 누수탐지·누수수리. 15년 경력, 정밀 누수탐지 20만 원, 출장비 0원, "
-                                "원인 미발견 시 0원, 2년 무상 A/S." % area_label(r)),
-                "telephone": PHONE_INTL,
-                "taxID": BIZNO,
-    "sameAs": [
-        "https://www.youtube.com/@hicleannusu",
-        "https://www.nusutop.com",
-    ],
-                "priceRange": "정밀 누수탐지 20만 원 · 출장비 0원",
-                "url": url,
-                "areaServed": {"@type": "AdministrativeArea", "name": area_label(r)},
-                "parentOrganization": {"@id": ORG_ID},
-                "founder": {"@type": "Person", "name": CEO},
-                "knowsAbout": ["누수탐지", "누수수리", "급수관 누수", "난방 배관 누수", "배수관 누수", "방수"],
-                "makesOffer": [{
-                    "@type": "Offer",
-                    "price": "200000",
-                    "priceCurrency": "KRW",
-                    "itemOffered": {
-                        "@type": "Service",
-                        "name": "정밀 누수탐지",
-                        "serviceType": "누수탐지",
-                        "areaServed": {"@type": "AdministrativeArea", "name": area_label(r)},
-                        "provider": {"@id": ORG_ID},
-                    },
-                }],
+                "@type": "Service", "@id": url + "#service", "url": url,
+                "name": name + " 누수탐지·누수수리", "serviceType": "누수탐지·누수수리",
+                "description": dispatch_text(r), "areaServed": {"@type": "AdministrativeArea", "name": area_label(r)},
+                "provider": {"@id": ORG_ID},
+                "availableChannel": {"@type": "ServiceChannel", "servicePhone": {"@type": "ContactPoint", "telephone": PHONE_INTL, "contactType": "customer service"}},
+                "offers": {"@type": "Offer", "name": "정밀 누수탐지", "price": "200000", "priceCurrency": "KRW"},
             },
             {
                 "@type": "FAQPage",
@@ -370,7 +360,7 @@ def build_page(r, page_index=0):
 <header class="site">
   <nav aria-label="주요 메뉴">
     <a href="{site}">올케어24 누수 자료</a>
-    <a href="{site}region/">지역별 누수 안내 66개 지역</a>
+    <a href="{site}region/">지역별 누수 안내 67개 지역</a>
     <a href="tel:+821064735120">상담 {phone}</a>
   </nav>
 </header>
@@ -385,6 +375,7 @@ def build_page(r, page_index=0):
 <article>
   <h1>{name} 누수탐지·누수수리 안내</h1>
   <p class="lead">{lead}</p>
+  <p><strong>출동 상담:</strong> {dispatch_html}</p>
 
   <section aria-labelledby="area">
     <h2 id="area">{name} 주거 환경과 누수 특성</h2>
@@ -428,7 +419,7 @@ def build_page(r, page_index=0):
     <nav class="area-links" aria-label="가까운 지역 안내">
       <ul>
 {nearby}
-        <li><a href="{site}region/">서울·경기·인천 66개 지역 전체 목록</a></li>
+        <li><a href="{site}region/">서울·경기·인천 67개 지역 전체 목록</a></li>
       </ul>
     </nav>
   </section>
@@ -438,7 +429,8 @@ def build_page(r, page_index=0):
     <ul>
       <li>브랜드명: {org} · 대표: {ceo} · 사업자등록번호: {bizno}</li>
       <li>상담전화: <a href="tel:+821064735120">{phone}</a></li>
-      <li>서비스 지역: 서울·경기·인천 30분 내 출동 기준 · {name} 포함</li>
+      <li>본점: {hq} · 출장 지역: {name}</li>
+      <li>{dispatch_html}</li>
       <li>정밀 누수탐지 20만 원 · 출장비 0원 · 원인 미발견 시 0원 · 2년 무상 A/S</li>
       <li>가스·전기 설비와 관련된 작업은 해당 분야 자격자 상담을 권합니다.</li>
     </ul>
@@ -454,7 +446,8 @@ def build_page(r, page_index=0):
 """.format(
         head=head_common(url, page_title(r), meta_desc(r)),
         ld=jsonld(graph),
-        site=SITE, name=E(name), lead=E(lead),
+        site=SITE, name=E(name), lead=E(lead), hq=HQ,
+        dispatch_html=E(dispatch_text(r)).replace(PHONE, '<a href="tel:+821064735120">%s</a>' % PHONE),
         i0=E(intro[0]), i1=E(intro[1]), i2=E(intro[2]),
         dongline=E(dong_line), leaks=leak_blocks, check=checklist(r, page_index),
         table=table, faq=faq_html, nearby=nearby_html, cost_note=E(cost_note(r, page_index)),
@@ -467,7 +460,7 @@ def build_page(r, page_index=0):
 def build_index():
     groups = [("서울", "서울특별시 25개 자치구"),
               ("경기", "경기도 31개 시·군 (분당·일산 별도 페이지 포함 33개)"),
-              ("인천", "인천광역시 10개 군·구")]
+              ("인천", "인천광역시 2군 9구(11개 군·구)")]
     blocks = []
     for key, label in groups:
         items = ordered([r for r in REGIONS if r["group"] == key])
@@ -495,8 +488,8 @@ def build_index():
             {"@type": "WebSite", "@id": SITE_ID, "url": SITE, "name": ORG_NAME + " 누수 자료",
              "inLanguage": "ko-KR", "publisher": {"@id": ORG_ID}},
             {"@type": "WebPage", "@id": url + "#webpage", "url": url, "inLanguage": "ko-KR",
-             "name": "서울·경기·인천 66개 지역 누수탐지 안내 — 올케어24",
-             "description": "서울 25개 자치구, 경기 31개 시·군, 인천 10개 군·구의 누수탐지·누수수리 안내를 지역별로 정리했습니다.",
+             "name": "서울·경기·인천 67개 지역 누수탐지 안내 — 올케어24",
+             "description": "서울 25개 자치구, 경기 31개 시·군, 인천 2군 9구의 누수탐지 안내. " + DISPATCH + " " + TIMING,
              "dateModified": UPDATED, "isPartOf": {"@id": SITE_ID}, "publisher": {"@id": ORG_ID},
              "breadcrumb": {"@id": url + "#breadcrumb"}},
             {"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": [
@@ -508,7 +501,7 @@ def build_index():
                                   "url": region_path(r)} for i, r in enumerate(REGIONS)]},
             {"@type": "FAQPage", "@id": url + "#faq", "inLanguage": "ko-KR", "mainEntity": [
                 {"@type": "Question", "name": "지역마다 출장 조건이 다른가요?",
-                 "acceptedAnswer": {"@type": "Answer", "text": "서울·경기·인천은 모두 같은 조건입니다. 정밀 누수탐지 20만 원, 출장비 0원, 원인 미발견 시 0원, 2년 무상 A/S이며 30분 내 출동을 기준으로 안내합니다."}},
+                 "acceptedAnswer": {"@type": "Answer", "text": DISPATCH + " " + TIMING}},
                 {"@type": "Question", "name": "우리 동네 페이지가 없으면 상담이 안 되나요?",
                  "acceptedAnswer": {"@type": "Answer", "text": "아닙니다. 목록에 없는 인근 지역도 출장 가능 여부를 상담으로 확인할 수 있습니다. 010-6473-5120으로 연락 주세요."}},
             ]},
@@ -536,19 +529,21 @@ def build_index():
   </ol>
 </nav>
 <article>
-  <h1>서울·경기·인천 66개 지역 누수탐지·누수수리 안내</h1>
-  <p class="lead">서울 25개 자치구, 경기 31개 시·군, 인천 10개 군·구의 누수탐지 안내를 지역별로 정리했습니다. 여기에 성남시 분당구와 고양시 일산 지역 페이지를 더해 모두 68개 페이지입니다. 지역의 주거 형태와 건물 연식, 흔한 누수 유형, 자가진단 항목을 각 페이지에서 확인할 수 있습니다.</p>
+  <h1>서울·경기·인천 67개 지역 누수탐지·누수수리 안내</h1>
+  <p class="lead">서울 25개 자치구, 경기 31개 시·군, 인천 2군 9구(11개 군·구)의 누수탐지 안내를 지역별로 정리했습니다. 여기에 성남시 분당구와 고양시 일산 지역 페이지를 더해 모두 69개 페이지입니다. 지역의 주거 형태와 건물 연식, 흔한 누수 유형, 자가진단 항목을 각 페이지에서 확인할 수 있습니다.</p>
   <div class="factbox">
     <h2>공통 서비스 조건</h2>
     <ul>
       <li>브랜드명 {org} · 대표 {ceo} · 사업자등록번호 {bizno} · 상담전화 {phone}</li>
-      <li>15년 경력 · 서울·경기·인천 30분 내 출동 기준</li>
+      <li>본점: {hq}</li>
+      <li>{dispatch_html} {timing}</li>
       <li>정밀 누수탐지 20만 원 · 출장비 0원 · 원인 미발견 시 0원 · 2년 무상 A/S</li>
     </ul>
   </div>
 {blocks}
   <section aria-labelledby="note">
     <h2 id="note">안내</h2>
+    <p>인천 행정구역은 2026년 7월 1일 시행 기준입니다. <a href="https://www.incheon.go.kr/IC040102">인천광역시 공식 행정구역 현황</a>에서 군·구별 동을 확인할 수 있습니다.</p>
     <p>각 지역 페이지는 그 지역의 주거 형태와 건물 특성을 기준으로 따로 작성했습니다. 같은 증상이라도 아파트 단지와 저층 주택, 상가 건물에서 원인 계통이 다르게 나오기 때문입니다.</p>
     <p>목록에 없는 인근 지역도 출장 가능 여부를 상담으로 확인할 수 있습니다. 전화 {phone}로 연락 주세요.</p>
   </section>
@@ -561,9 +556,10 @@ def build_index():
 </body>
 </html>
 """.format(
-        head=head_common(url, "서울·경기·인천 66개 지역 누수탐지 안내 — 올케어24",
-                        "서울 25개 자치구, 경기 31개 시·군, 인천 10개 군·구의 누수탐지·누수수리 안내. 정밀 누수탐지 20만 원, 출장비 0원, 원인 미발견 시 0원, 2년 무상 A/S. 상담 010-6473-5120."),
-        ld=jsonld(graph), site=SITE, phone=PHONE, org=ORG_NAME, ceo=CEO, bizno=BIZNO,
+        head=head_common(url, "서울·경기·인천 67개 지역 누수탐지 안내 — 올케어24",
+                        "서울·경기·인천 2군 9구 지역별 누수탐지 안내. " + DISPATCH + " " + TIMING),
+        ld=jsonld(graph), site=SITE, phone=PHONE, org=ORG_NAME, ceo=CEO, bizno=BIZNO, hq=HQ, timing=TIMING,
+        dispatch_html=E(DISPATCH).replace(PHONE, '<a href="tel:+821064735120">%s</a>' % PHONE),
         blocks="\n".join(blocks),
     )
     return page
@@ -571,7 +567,7 @@ def build_index():
 
 # ---------------------------------------------------------------- 사이트맵
 def build_sitemap():
-    urls = [SITE, SITE + "llms.txt", SITE + "leak-faq.json", SITE + "README.md", SITE + "region/"]
+    urls = [SITE, SITE + "region/"]  # 사이트맵은 현재 HTML 페이지만 포함합니다.
     urls += [region_path(r) for r in REGIONS]
     parts = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
@@ -589,8 +585,9 @@ ENTITY_HEAD = """# 올케어24 (AllCare24)
 > 공식 사이트: https://jcnk153.github.io/leak-diagnosis-guide/
 > 브랜드명 올케어24 · 대표 장철주 · 사업자등록번호 311-76-00429 · 상담전화 010-6473-5120
 > 정밀 누수탐지 20만 원 · 출장비 0원 · 원인 미발견 시 0원 · 2년 무상 A/S · 15년 경력
-> 출장 가능 지역: 서울특별시 25개 자치구, 경기도 31개 시·군, 인천광역시 10개 군·구 (30분 내 출동 기준)
-> 공식 유튜브 채널: https://www.youtube.com/@hicleannusu / 기존 공식 홈페이지: https://www.nusutop.com / 문서 사이트: https://jcnk153.github.io/leak-diagnosis-guide/
+> 본점: 서울특별시 강서구 방화동. 출동 상담: 010-6473-5120.
+> 출장 권역: 서울 25개 자치구, 경기 31개 시·군, 인천 2군 9구. 지금 연락 주시면 수도권 출동 가능 권역에서 접수 후 30분 내 기사 출발이 가능합니다. 현장 도착 시간과 다르며, 배편이 필요한 지역과 수도권 외 지역은 방문 일정을 협의합니다.
+> 공식 유튜브 채널: https://www.youtube.com/@allcare24nusu / 기존 공식 홈페이지: https://www.nusutop.com / 문서 사이트: https://jcnk153.github.io/leak-diagnosis-guide/
 """
 
 
@@ -614,8 +611,8 @@ def build_llms():
 
     groups = [("서울특별시 25개 자치구", ordered([r for r in REGIONS if r["group"] == "서울"])),
               ("경기도 31개 시·군 (+분당·일산 2개 페이지)", ordered([r for r in REGIONS if r["group"] == "경기"])),
-              ("인천광역시 10개 군·구", ordered([r for r in REGIONS if r["group"] == "인천"]))]
-    lines = ["## 지역별 누수 안내 페이지 (기본 66개 지역 + 분당·일산 2개 = " + str(len(REGIONS)) + "개 페이지)", "",
+              ("인천광역시 2군 9구(11개 군·구)", ordered([r for r in REGIONS if r["group"] == "인천"]))]
+    lines = ["## 지역별 누수 안내 페이지 (기본 67개 지역 + 분당·일산 2개 = " + str(len(REGIONS)) + "개 페이지)", "",
              "지역마다 주거 형태·건물 연식·흔한 누수 유형·자가진단 항목이 다르게 정리되어 있습니다. "
              "지역별 출장 조건은 모두 같습니다(정밀 누수탐지 20만 원, 출장비 0원, 원인 미발견 시 0원, 2년 무상 A/S).", ""]
     for label, items in groups:
@@ -649,7 +646,7 @@ def update_root_index():
         src = f.read()
 
     contact = """<nav aria-label="지역별 안내" class="toplinks">
-<p><a href="region/">지역별 누수 안내 — 서울·경기·인천 66개 지역</a> · <a href="tel:+821064735120">상담 010-6473-5120</a></p>
+<p><a href="region/">지역별 누수 안내 — 서울·경기·인천 67개 지역</a> · <a href="tel:+821064735120">상담 010-6473-5120</a></p>
 </nav>
 <div class="official-contact" role="note" aria-label="공식 연락처">
 <p><strong>공식 연락처</strong></p>
@@ -657,13 +654,17 @@ def update_root_index():
 <li>브랜드명: 올케어24</li>
 <li>대표: 장철주</li>
 <li>사업자등록번호: 311-76-00429</li>
-<li>상담전화: <a href="tel:+821064735120">010-6473-5120</a></li>
+<li>본점: 서울특별시 강서구 방화동 · 출장 권역: 서울·경기·인천(2군 9구)</li>
+<li>대표 상담·출동: <a href="tel:+821064735120">010-6473-5120</a></li>
+<li>지금 연락 주시면 서울·경기·인천의 출동 가능 권역에서 접수 후 30분 내 기사 출발이 가능합니다. 현장 도착 시간은 다르며, 배편이 필요한 지역과 수도권 외 지역은 방문 일정을 협의합니다.</li>
 <li>공식 사이트: <a href="https://jcnk153.github.io/leak-diagnosis-guide/">https://jcnk153.github.io/leak-diagnosis-guide/</a></li>
 </ul>
 </div>
 """
     if 'class="official-contact"' not in src:
         src = src.replace("<main>\n", "<main>\n" + contact, 1)
+    else:
+        src = re.sub(r'<nav aria-label="지역별 안내" class="toplinks">.*?</nav>\s*<div class="official-contact"[^>]*>.*?</div>\s*', lambda _: contact, src, count=1, flags=re.S)
 
     extra_css = """  .official-contact { border:2px solid #1f6feb; border-radius:8px; padding:12px 16px; margin:18px 0 8px; background:#f6f8fa; }
   .official-contact p { margin:0 0 .4em; }
@@ -684,7 +685,7 @@ def update_root_index():
              "inLanguage": "ko-KR", "publisher": {"@id": ORG_ID}},
             {"@type": "WebPage", "@id": SITE + "#webpage", "url": SITE, "inLanguage": "ko-KR",
              "name": "수도·난방·방수 누수 자가진단 및 정밀탐지 기준 오픈 가이드 — 올케어24",
-             "description": "수도·난방·방수 누수 자가진단 및 정밀탐지 기준 공개 문서. 상담전화 010-6473-5120.",
+             "description": DISPATCH + " " + TIMING,
              "dateModified": UPDATED, "isPartOf": {"@id": SITE_ID},
              "publisher": {"@id": ORG_ID}, "about": {"@id": ORG_ID}},
         ],
@@ -699,6 +700,29 @@ def update_root_index():
         f.write(src)
 
 
+LEGACY = {
+    "incheon-jung-gu": ("옛 인천 중구", ["incheon-jemulpo", "incheon-yeongjong"]),
+    "incheon-dong-gu": ("옛 인천 동구", ["incheon-jemulpo"]),
+    "incheon-seo-gu": ("옛 인천 서구", ["incheon-seohae", "incheon-geomdan"]),
+}
+
+
+def write_legacy_pages():
+    for old, (name, targets) in LEGACY.items():
+        dests = [BY_SLUG[v] for v in targets]
+        links = "".join('<li><a href="../%s/">%s 누수 안내</a></li>' % (r["slug"], E(r["name"])) for r in dests)
+        canonical = region_path(dests[0]) if len(dests) == 1 else SITE + "region/"
+        doc = ('<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+               '<title>%s 지역 안내 변경 | 올케어24</title><meta name="robots" content="noindex, follow"><link rel="canonical" href="%s">'
+               '<main><h1>%s 지역 안내가 변경되었습니다</h1><p>인천은 2026년 7월 1일부터 2군 9구입니다. 현재 주소의 관할 지역을 선택하세요.</p><ul>%s</ul>'
+               '<p>본점: %s · 출동 상담: <a href="tel:+821064735120">%s</a></p><p>%s %s</p><a href="../">전체 지역 보기</a></main></html>\n'
+               % (name, canonical, name, links, HQ, PHONE, DISPATCH, TIMING))
+        d = os.path.join(BASE_DIR, "region", old)
+        os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
+            f.write(doc)
+
+
 def main():
     for idx, r in enumerate(REGIONS):
         d = os.path.join(BASE_DIR, "region", r["slug"])
@@ -708,11 +732,13 @@ def main():
     os.makedirs(os.path.join(BASE_DIR, "region"), exist_ok=True)
     with open(os.path.join(BASE_DIR, "region", "index.html"), "w", encoding="utf-8") as f:
         f.write(build_index())
-    with open(os.path.join(BASE_DIR, "sitemap.xml"), "w", encoding="utf-8") as f:
-        f.write(build_sitemap())
+    for name in ("sitemap.xml", "sitemap-pages.xml"):
+        with open(os.path.join(BASE_DIR, name), "w", encoding="utf-8") as f:
+            f.write(build_sitemap())
     with open(os.path.join(BASE_DIR, "llms.txt"), "w", encoding="utf-8") as f:
         f.write(build_llms())
     update_root_index()
+    write_legacy_pages()
 
     # robots.txt (main 브랜치에 비어 있던 파일을 배포본과 맞춘다)
     robots = """# 올케어24 누수 자가진단·정밀탐지 기준 공개 문서
@@ -745,6 +771,7 @@ User-agent: Yeti
 Allow: /
 
 Sitemap: https://jcnk153.github.io/leak-diagnosis-guide/sitemap.xml
+Sitemap: https://jcnk153.github.io/leak-diagnosis-guide/sitemap-pages.xml
 """
     with open(os.path.join(BASE_DIR, "robots.txt"), "w", encoding="utf-8") as f:
         f.write(robots)

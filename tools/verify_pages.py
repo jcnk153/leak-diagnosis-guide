@@ -32,7 +32,9 @@ def soup_of(path):
         return BeautifulSoup(f.read(), "html.parser")
 
 
-region_dirs = sorted(d for d in glob.glob(os.path.join(BASE, "region", "*")) if os.path.isdir(d))
+# 이전 행정구역 페이지는 실서비스 페이지가 아닌 noindex 길 안내입니다.
+legacy = {"incheon-jung-gu", "incheon-dong-gu", "incheon-seo-gu"}
+region_dirs = sorted(d for d in glob.glob(os.path.join(BASE, "region", "*")) if os.path.isdir(d) and os.path.basename(d) not in legacy)
 index_path = os.path.join(BASE, "region", "index.html")
 region_pages = [os.path.join(d, "index.html") for d in region_dirs]
 
@@ -63,6 +65,8 @@ for path in region_pages:
         errors.append("파싱 실패 %s: %s" % (slug, e))
         continue
     raw = open(path, encoding="utf-8").read()
+    if "서울특별시 강서구 방화동" not in raw or "30분 내 출동 가능" not in raw or "기사 출발" not in raw or not soup.select_one('a[href="tel:+821064735120"]'):
+        errors.append("%s: 대표번호·본점·출동 안내 누락" % slug)
 
     # JSON-LD
     for tag in soup.find_all("script", type="application/ld+json"):
@@ -81,23 +85,26 @@ for path in region_pages:
             if "LocalBusiness" in types:
                 if node.get("telephone") != PHONE_INTL:
                     errors.append("%s: LocalBusiness telephone 불일치" % slug)
-                if (node.get("parentOrganization") or {}).get("@id") != SITE + "#organization":
-                    errors.append("%s: LocalBusiness parentOrganization 누락" % slug)
+                if node.get("@id") != SITE + "#organization":
+                    errors.append("%s: 단일 사업체 식별자 불일치" % slug)
                 if node.get("taxID") != BIZNO:
                     errors.append("%s: taxID 불일치" % slug)
-                if "address" in node:
-                    warns.append("%s: LocalBusiness 에 address 존재" % slug)
+                addr = node.get("address", {})
+                if (addr.get("addressRegion"), addr.get("addressLocality"), addr.get("streetAddress")) != ("서울특별시", "강서구", "방화동"):
+                    errors.append("%s: 본점 주소 불일치" % slug)
+            if "Service" in types and (node.get("provider") or {}).get("@id") != SITE + "#organization":
+                errors.append("%s: 출장 서비스의 제공자 누락" % slug)
             if "WebPage" in types:
                 if node.get("publisher", {}).get("@id") == SITE + "#organization":
                     org_refs += 1
                 if node.get("inLanguage") != "ko-KR":
                     errors.append("%s: WebPage inLanguage 아님" % slug)
-                if node.get("dateModified") != "2026-12-01":
+                if node.get("dateModified") != "2026-12-02":
                     errors.append("%s: dateModified 아님" % slug)
 
     if "FAQPage" not in ld_nodes[slug]:
         no_faqpage.append(slug)
-    for req in ("WebPage", "BreadcrumbList", "LocalBusiness", "FAQPage"):
+    for req in ("WebPage", "BreadcrumbList", "LocalBusiness", "Service", "FAQPage"):
         if ld_nodes[slug][req] != 1:
             errors.append("%s: %s 노드 %d개" % (slug, req, ld_nodes[slug][req]))
 
@@ -180,7 +187,7 @@ for path in region_pages:
 
 print("\n== 2. 구조화 데이터 ==")
 print("JSON-LD 파싱 실패:", len(jsonld_bad))
-print("@graph 4종 노드 완비:", len(region_pages) - len([e for e in errors if "노드" in e]))
+print("@graph 필수 노드 완비:", len(region_pages) - len([e for e in errors if "노드" in e]))
 print("WebPage publisher→Organization 참조:", org_refs, "/", len(region_pages))
 print("LocalBusiness telephone(+82-10-6473-5120) 전 페이지 일치:", "예" if not [e for e in errors if "telephone" in e] else "아니오")
 print("FAQPage 누락:", no_faqpage or "없음")
@@ -271,9 +278,20 @@ for path in region_pages:
             weak.append((os.path.basename(os.path.dirname(path)), h.get_text(strip=True)))
 print("답변 첫 문장이 10자 미만인 항목:", len(weak))
 
+if len(region_pages) != 69 or len([d for d in region_dirs if os.path.basename(d).startswith("incheon-")]) != 11:
+    errors.append("지역 페이지 또는 인천 2군 9구 수 불일치")
+for old in legacy:
+    stub = soup_of(os.path.join(BASE, "region", old, "index.html"))
+    if not stub.find("meta", attrs={"name": "robots", "content": "noindex, follow"}):
+        errors.append("이전 행정구역 길 안내 noindex 누락: " + old)
+if bad_all or bad_phone_pages or jsonld_bad:
+    errors.append("연락처 또는 구조화 데이터 오류")
 print("\n== 오류 ==")
 for e in errors[:40]:
     print(" -", e)
 print("오류 합계:", len(errors), "| 경고:", len(warns))
 for w in warns[:10]:
     print(" warn:", w)
+
+if errors:
+    raise SystemExit(1)
