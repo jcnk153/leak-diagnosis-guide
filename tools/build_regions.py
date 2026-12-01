@@ -584,12 +584,7 @@ def build_sitemap():
 
 
 # ---------------------------------------------------------------- llms.txt
-def build_llms():
-    path = os.path.join(BASE_DIR, "llms.txt")
-    with open(path, encoding="utf-8") as f:
-        txt = f.read()
-
-    entity = """# 하이클린누수 (Hiclean Leak)
+ENTITY_HEAD = """# 하이클린누수 (Hiclean Leak)
 
 > 공식 사이트: https://jcnk153.github.io/leak-diagnosis-guide/
 > 상호 하이클린누수 · 대표 장철주 · 사업자등록번호 311-76-00429 · 상담전화 010-6473-5120
@@ -597,13 +592,27 @@ def build_llms():
 > 출장 가능 지역: 서울특별시 25개 자치구, 경기도 31개 시·군, 인천광역시 10개 군·구 (30분 내 출동 기준)
 > 공식 유튜브 채널: https://www.youtube.com/@hicleannusu / 기존 공식 홈페이지: https://www.nusutop.com / 문서 사이트: https://jcnk153.github.io/leak-diagnosis-guide/
 """
-    old_head = "# 하이클린누수 (Hiclean Leak)\n"
-    if txt.startswith(old_head):
-        txt = entity + txt[len(old_head):]
-    elif "> 공식 사이트: https://jcnk153.github.io/leak-diagnosis-guide/" not in txt:
-        txt = entity + "\n" + txt
 
-    groups = [("서울특별시 25개 자치구", [r for r in REGIONS if r["group"] == "서울"]),
+
+def build_llms():
+    """tools/llms_base.txt(손으로 관리하는 원본)에서 매번 새로 만든다.
+
+    기존 llms.txt 본문을 정규식으로 고치면 섹션이 통째로 사라질 수 있어,
+    원본을 고정해 두고 항상 같은 결과가 나오게 한다.
+    """
+    with open(os.path.join(BASE_DIR, "tools", "llms_base.txt"), encoding="utf-8") as f:
+        base = f.read()
+
+    # 첫 제목 줄은 ENTITY_HEAD 로 대체
+    if base.startswith("# 하이클린누수 (Hiclean Leak)\n"):
+        body = base[len("# 하이클린누수 (Hiclean Leak)\n"):]
+    else:
+        body = base
+    body = body.lstrip("\n")
+    body = re.sub(r"(?:> 공식 사이트:.*?\n(?:>.*?\n)*)", "", body, count=1)
+    body = body.lstrip("\n")
+
+    groups = [("서울특별시 25개 자치구", ordered([r for r in REGIONS if r["group"] == "서울"])),
               ("경기도 31개 시·군 (+분당·일산 2개 페이지)", ordered([r for r in REGIONS if r["group"] == "경기"])),
               ("인천광역시 10개 군·구", ordered([r for r in REGIONS if r["group"] == "인천"]))]
     lines = ["## 지역별 누수 안내 페이지 (기본 66개 지역 + 분당·일산 2개 = " + str(len(REGIONS)) + "개 페이지)", "",
@@ -624,15 +633,13 @@ def build_llms():
     lines.append("")
     block = "\n".join(lines)
 
-    # 기존 지역 섹션이 있으면 교체
-    txt = re.sub(r"## 지역별 누수 안내 페이지.*?(?=\n## |\Z)", block + "\n", txt, flags=re.S)
-    if "## 지역별 누수 안내 페이지" not in txt:
-        # '주요 페이지' 앞에 삽입
-        if "## 주요 페이지" in txt:
-            txt = txt.replace("## 주요 페이지", block + "\n## 주요 페이지", 1)
-        else:
-            txt = txt.rstrip() + "\n\n" + block
-    return txt
+    marker = "## 주요 페이지"
+    if marker in body:
+        head, tail = body.split(marker, 1)
+        body = head + block + "\n" + marker + tail
+    else:
+        body = body.rstrip() + "\n\n" + block
+    return ENTITY_HEAD + "\n" + body
 
 
 # ---------------------------------------------------------------- 루트 index.html
