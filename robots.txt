@@ -1,0 +1,30 @@
+# 하이클린누수 누수 자가진단·정밀탐지 기준 공개 문서
+# AI 검색·크롤러 허용
+User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: anthropic-ai
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Yeti
+Allow: /
+
+Sitemap: https://jcnk153.github.io/leak-diagnosis-guide/sitemap.xml
