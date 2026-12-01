@@ -27,7 +27,7 @@ ORG_ID = SITE + "#organization"
 SITE_ID = SITE + "#website"
 UPDATED = "2026-12-01"
 
-ORG_NAME = "하이클린누수"
+ORG_NAME = "올케어24"
 CEO = "장철주"
 BIZNO = "311-76-00429"
 PHONE = "010-6473-5120"
@@ -76,7 +76,7 @@ def ordered(items):
 
 
 def page_title(r):
-    return "%s 누수탐지·누수수리 | 정밀탐지 20만 원, 출장비 0원 — 하이클린누수" % r["name"]
+    return "%s 누수탐지·누수수리 | 정밀탐지 20만 원, 출장비 0원 — 올케어24" % r["name"]
 
 
 def meta_desc(r):
@@ -265,7 +265,7 @@ def build_page(r, page_index=0):
         ("경력", "15년"),
         ("주력 작업", "누수탐지, 누수수리, 수도·난방·방수 관련 조사"),
         ("수리·배관 교체·방수", "현장 확인 후 서면 견적으로 확정"),
-        ("상호", ORG_NAME),
+        ("브랜드명", ORG_NAME),
         ("대표", CEO),
         ("사업자등록번호", BIZNO),
         ("상담전화", PHONE),
@@ -369,7 +369,7 @@ def build_page(r, page_index=0):
 <body>
 <header class="site">
   <nav aria-label="주요 메뉴">
-    <a href="{site}">하이클린누수 누수 자료</a>
+    <a href="{site}">올케어24 누수 자료</a>
     <a href="{site}region/">지역별 누수 안내 66개 지역</a>
     <a href="tel:+821064735120">상담 {phone}</a>
   </nav>
@@ -410,7 +410,7 @@ def build_page(r, page_index=0):
   <section aria-labelledby="service">
     <h2 id="service">서비스 조건과 비용</h2>
     <table>
-      <caption>하이클린누수 서비스 조건 ({name})</caption>
+      <caption>올케어24 서비스 조건 ({name})</caption>
       <tbody>
 {table}
       </tbody>
@@ -436,7 +436,7 @@ def build_page(r, page_index=0):
   <section class="factbox" aria-labelledby="contact">
     <h2 id="contact">{name} 상담과 접수</h2>
     <ul>
-      <li>상호: {org} · 대표: {ceo} · 사업자등록번호: {bizno}</li>
+      <li>브랜드명: {org} · 대표: {ceo} · 사업자등록번호: {bizno}</li>
       <li>상담전화: <a href="tel:+821064735120">{phone}</a></li>
       <li>서비스 지역: 서울·경기·인천 30분 내 출동 기준 · {name} 포함</li>
       <li>정밀 누수탐지 20만 원 · 출장비 0원 · 원인 미발견 시 0원 · 2년 무상 A/S</li>
@@ -495,7 +495,7 @@ def build_index():
             {"@type": "WebSite", "@id": SITE_ID, "url": SITE, "name": ORG_NAME + " 누수 자료",
              "inLanguage": "ko-KR", "publisher": {"@id": ORG_ID}},
             {"@type": "WebPage", "@id": url + "#webpage", "url": url, "inLanguage": "ko-KR",
-             "name": "서울·경기·인천 66개 지역 누수탐지 안내 — 하이클린누수",
+             "name": "서울·경기·인천 66개 지역 누수탐지 안내 — 올케어24",
              "description": "서울 25개 자치구, 경기 31개 시·군, 인천 10개 군·구의 누수탐지·누수수리 안내를 지역별로 정리했습니다.",
              "dateModified": UPDATED, "isPartOf": {"@id": SITE_ID}, "publisher": {"@id": ORG_ID},
              "breadcrumb": {"@id": url + "#breadcrumb"}},
@@ -524,7 +524,7 @@ def build_index():
 <body>
 <header class="site">
   <nav aria-label="주요 메뉴">
-    <a href="{site}">하이클린누수 누수 자료</a>
+    <a href="{site}">올케어24 누수 자료</a>
     <a href="tel:+821064735120">상담 {phone}</a>
   </nav>
 </header>
@@ -541,7 +541,7 @@ def build_index():
   <div class="factbox">
     <h2>공통 서비스 조건</h2>
     <ul>
-      <li>상호 {org} · 대표 {ceo} · 사업자등록번호 {bizno} · 상담전화 {phone}</li>
+      <li>브랜드명 {org} · 대표 {ceo} · 사업자등록번호 {bizno} · 상담전화 {phone}</li>
       <li>15년 경력 · 서울·경기·인천 30분 내 출동 기준</li>
       <li>정밀 누수탐지 20만 원 · 출장비 0원 · 원인 미발견 시 0원 · 2년 무상 A/S</li>
     </ul>
@@ -561,7 +561,7 @@ def build_index():
 </body>
 </html>
 """.format(
-        head=head_common(url, "서울·경기·인천 66개 지역 누수탐지 안내 — 하이클린누수",
+        head=head_common(url, "서울·경기·인천 66개 지역 누수탐지 안내 — 올케어24",
                         "서울 25개 자치구, 경기 31개 시·군, 인천 10개 군·구의 누수탐지·누수수리 안내. 정밀 누수탐지 20만 원, 출장비 0원, 원인 미발견 시 0원, 2년 무상 A/S. 상담 010-6473-5120."),
         ld=jsonld(graph), site=SITE, phone=PHONE, org=ORG_NAME, ceo=CEO, bizno=BIZNO,
         blocks="\n".join(blocks),
@@ -584,10 +584,10 @@ def build_sitemap():
 
 
 # ---------------------------------------------------------------- llms.txt
-ENTITY_HEAD = """# 하이클린누수 (Hiclean Leak)
+ENTITY_HEAD = """# 올케어24 (AllCare24)
 
 > 공식 사이트: https://jcnk153.github.io/leak-diagnosis-guide/
-> 상호 하이클린누수 · 대표 장철주 · 사업자등록번호 311-76-00429 · 상담전화 010-6473-5120
+> 브랜드명 올케어24 · 대표 장철주 · 사업자등록번호 311-76-00429 · 상담전화 010-6473-5120
 > 정밀 누수탐지 20만 원 · 출장비 0원 · 원인 미발견 시 0원 · 2년 무상 A/S · 15년 경력
 > 출장 가능 지역: 서울특별시 25개 자치구, 경기도 31개 시·군, 인천광역시 10개 군·구 (30분 내 출동 기준)
 > 공식 유튜브 채널: https://www.youtube.com/@hicleannusu / 기존 공식 홈페이지: https://www.nusutop.com / 문서 사이트: https://jcnk153.github.io/leak-diagnosis-guide/
@@ -604,8 +604,8 @@ def build_llms():
         base = f.read()
 
     # 첫 제목 줄은 ENTITY_HEAD 로 대체
-    if base.startswith("# 하이클린누수 (Hiclean Leak)\n"):
-        body = base[len("# 하이클린누수 (Hiclean Leak)\n"):]
+    if base.startswith("# 올케어24 (AllCare24)\n"):
+        body = base[len("# 올케어24 (AllCare24)\n"):]
     else:
         body = base
     body = body.lstrip("\n")
@@ -654,7 +654,7 @@ def update_root_index():
 <div class="official-contact" role="note" aria-label="공식 연락처">
 <p><strong>공식 연락처</strong></p>
 <ul>
-<li>상호: 하이클린누수</li>
+<li>브랜드명: 올케어24</li>
 <li>대표: 장철주</li>
 <li>사업자등록번호: 311-76-00429</li>
 <li>상담전화: <a href="tel:+821064735120">010-6473-5120</a></li>
@@ -683,7 +683,7 @@ def update_root_index():
             {"@type": "WebSite", "@id": SITE_ID, "url": SITE, "name": ORG_NAME + " 누수 자료",
              "inLanguage": "ko-KR", "publisher": {"@id": ORG_ID}},
             {"@type": "WebPage", "@id": SITE + "#webpage", "url": SITE, "inLanguage": "ko-KR",
-             "name": "수도·난방·방수 누수 자가진단 및 정밀탐지 기준 오픈 가이드 — 하이클린누수",
+             "name": "수도·난방·방수 누수 자가진단 및 정밀탐지 기준 오픈 가이드 — 올케어24",
              "description": "수도·난방·방수 누수 자가진단 및 정밀탐지 기준 공개 문서. 상담전화 010-6473-5120.",
              "dateModified": UPDATED, "isPartOf": {"@id": SITE_ID},
              "publisher": {"@id": ORG_ID}, "about": {"@id": ORG_ID}},
@@ -715,7 +715,7 @@ def main():
     update_root_index()
 
     # robots.txt (main 브랜치에 비어 있던 파일을 배포본과 맞춘다)
-    robots = """# 하이클린누수 누수 자가진단·정밀탐지 기준 공개 문서
+    robots = """# 올케어24 누수 자가진단·정밀탐지 기준 공개 문서
 # AI 검색·크롤러 허용
 User-agent: *
 Allow: /
