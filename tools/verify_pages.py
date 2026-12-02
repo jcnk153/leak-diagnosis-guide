@@ -278,6 +278,64 @@ for path in region_pages:
             weak.append((os.path.basename(os.path.dirname(path)), h.get_text(strip=True)))
 print("답변 첫 문장이 10자 미만인 항목:", len(weak))
 
+print("\n== 7. head 메타(canonical·Open Graph) ==")
+OG_KEYS = ["og:type", "og:locale", "og:site_name", "og:title", "og:description", "og:url"]
+ORG = "올케어24"
+root_page = os.path.join(BASE, "index.html")
+expected_canon = {root_page: SITE, index_path: SITE + "region/"}
+for d in region_dirs:
+    expected_canon[os.path.join(d, "index.html")] = SITE + "region/%s/" % os.path.basename(d)
+legacy_canon = {"incheon-jung-gu": SITE + "region/",
+               "incheon-dong-gu": SITE + "region/incheon-jemulpo/",
+               "incheon-seo-gu": SITE + "region/"}
+all_pages = [root_page, index_path] + region_pages + [
+    os.path.join(BASE, "region", o, "index.html") for o in sorted(legacy)]
+canon_ok = og_ok = 0
+for p in all_pages:
+    soup = soup_of(p)
+    name = os.path.relpath(p, BASE)
+    exp = expected_canon.get(p) or legacy_canon[os.path.basename(os.path.dirname(p))]
+    canons = soup.find_all("link", rel="canonical")
+    if len(canons) != 1:
+        errors.append("%s: canonical %d개" % (name, len(canons)))
+    elif canons[0].get("href") != exp:
+        errors.append("%s: canonical 값 불일치 (%s)" % (name, canons[0].get("href")))
+    else:
+        canon_ok += 1
+    metas = soup.find_all("meta", attrs={"property": True})
+    og = {m.get("property"): m.get("content") for m in metas}
+    missing = [k for k in OG_KEYS if not og.get(k)]
+    dup = [k for k in OG_KEYS if len([m for m in metas if m.get("property") == k]) != 1]
+    title = soup.title.get_text(strip=True) if soup.title else ""
+    if missing:
+        errors.append("%s: OG 누락 %s" % (name, missing))
+    elif dup:
+        errors.append("%s: OG 중복 %s" % (name, dup))
+    elif exp not in (og.get("og:url"),) or og.get("og:url") != (canons[0].get("href") if canons else None):
+        errors.append("%s: og:url(%s)과 canonical 불일치" % (name, og.get("og:url")))
+    elif og.get("og:title") != title:
+        errors.append("%s: og:title(%s)과 title(%s) 불일치" % (name, og.get("og:title"), title))
+    elif og.get("og:site_name") != ORG:
+        errors.append("%s: og:site_name(%s) 불일치" % (name, og.get("og:site_name")))
+    else:
+        og_ok += 1
+print("canonical 일치:", canon_ok, "/", len(all_pages))
+print("Open Graph 완비:", og_ok, "/", len(all_pages))
+print("HTML 총 파일수:", len(all_pages))
+if not soup_of(root_page).find("meta", attrs={"name": "google-site-verification"}):
+    errors.append("루트 index.html: google-site-verification 누락")
+ld_total = ld_bad = 0
+for p in all_pages:
+    raw = open(p, encoding="utf-8").read()
+    for block in re.findall(r'<script type="application/ld\+json">(.*?)</script>', raw, re.S):
+        ld_total += 1
+        try:
+            json.loads(block)
+        except ValueError:
+            ld_bad += 1
+            errors.append("%s: JSON-LD 파싱 실패" % os.path.relpath(p, BASE))
+print("JSON-LD 블록:", ld_total, "| 파싱 실패:", ld_bad)
+
 if len(region_pages) != 69 or len([d for d in region_dirs if os.path.basename(d).startswith("incheon-")]) != 11:
     errors.append("지역 페이지 또는 인천 2군 9구 수 불일치")
 for old in legacy:

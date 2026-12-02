@@ -640,6 +640,36 @@ def build_llms():
 
 
 # ---------------------------------------------------------------- 루트 index.html
+def ensure_root_head_meta(src):
+    """루트 index.html 의 <head> 에 빠진 canonical·Open Graph 태그를 채운다.
+
+    이미 있는 태그는 그대로 두므로 몇 번을 실행해도 결과가 같다.
+    갱신되는 값(제목·설명)이 바뀌면 다음 실행에서 og 값도 따라 바뀐다.
+    """
+    m_title = re.search(r"<title>(.*?)</title>", src, re.S)
+    title = m_title.group(1) if m_title else ORG_NAME + " 누수 자료"
+    m_desc = re.search(r'<meta name="description" content="([^"]*)">', src)
+    desc = m_desc.group(1) if m_desc else DISPATCH + " " + TIMING
+
+    tags = [
+        ('rel="canonical"', '<link rel="canonical" href="%s">' % SITE),
+        ('property="og:type"', '<meta property="og:type" content="website">'),
+        ('property="og:locale"', '<meta property="og:locale" content="ko_KR">'),
+        ('property="og:site_name"', '<meta property="og:site_name" content="%s">' % ORG_NAME),
+        ('property="og:title"', '<meta property="og:title" content="%s">' % title),
+        ('property="og:description"', '<meta property="og:description" content="%s">' % desc),
+        ('property="og:url"', '<meta property="og:url" content="%s">' % SITE),
+    ]
+    missing = [tag for key, tag in tags if key not in src]
+    if not missing:
+        return src
+    block = "\n".join(missing)
+    anchor = re.search(r'<meta name="description" content="[^"]*">', src)
+    if anchor:
+        return src[:anchor.end()] + "\n" + block + src[anchor.end():]
+    return src.replace("</head>", block + "\n</head>", 1)
+
+
 def update_root_index():
     path = os.path.join(BASE_DIR, "index.html")
     with open(path, encoding="utf-8") as f:
@@ -696,6 +726,8 @@ def update_root_index():
     else:
         src = re.sub(r'<script type="application/ld\+json">.*?</script>', ld, src, count=1, flags=re.S)
 
+    src = ensure_root_head_meta(src)
+
     with open(path, "w", encoding="utf-8") as f:
         f.write(src)
 
@@ -712,11 +744,18 @@ def write_legacy_pages():
         dests = [BY_SLUG[v] for v in targets]
         links = "".join('<li><a href="../%s/">%s 누수 안내</a></li>' % (r["slug"], E(r["name"])) for r in dests)
         canonical = region_path(dests[0]) if len(dests) == 1 else SITE + "region/"
+        og_title = "%s 지역 안내 변경 | %s" % (name, ORG_NAME)
+        og_desc = ("인천은 2026년 7월 1일부터 2군 9구로 개편되었습니다. "
+                   "이전 행정구역 주소로 들어온 방문자를 현재 관할 지역 안내로 연결합니다.")
+        og = ('<meta property="og:type" content="website"><meta property="og:locale" content="ko_KR">'
+              '<meta property="og:site_name" content="%s"><meta property="og:title" content="%s">'
+              '<meta property="og:description" content="%s"><meta property="og:url" content="%s">'
+              % (ORG_NAME, E(og_title), E(og_desc), canonical))
         doc = ('<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
-               '<title>%s 지역 안내 변경 | 올케어24</title><meta name="robots" content="noindex, follow"><link rel="canonical" href="%s">'
+               '<title>%s 지역 안내 변경 | 올케어24</title><meta name="robots" content="noindex, follow"><link rel="canonical" href="%s">%s'
                '<main><h1>%s 지역 안내가 변경되었습니다</h1><p>인천은 2026년 7월 1일부터 2군 9구입니다. 현재 주소의 관할 지역을 선택하세요.</p><ul>%s</ul>'
                '<p>본점: %s · 출동 상담: <a href="tel:+821064735120">%s</a></p><p>%s %s</p><a href="../">전체 지역 보기</a></main></html>\n'
-               % (name, canonical, name, links, HQ, PHONE, DISPATCH, TIMING))
+               % (name, canonical, og, name, links, HQ, PHONE, DISPATCH, TIMING))
         d = os.path.join(BASE_DIR, "region", old)
         os.makedirs(d, exist_ok=True)
         with open(os.path.join(d, "index.html"), "w", encoding="utf-8") as f:
