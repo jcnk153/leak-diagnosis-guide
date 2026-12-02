@@ -5,12 +5,16 @@
 4) 문단·문장 중복률 5) 내부 링크 그래프 6) AI 검색 최적화 항목 점검
 실행: python3 tools/verify_pages.py
 """
+import re as _re_upd
 import glob
 import html
 import json
 import os
 import re
 from collections import Counter, defaultdict
+
+import os as _os_upd
+EXPECTED_UPDATED = _re_upd.search(r'UPDATED = "([0-9-]+)"', open(_os_upd.path.join(_os_upd.path.dirname(_os_upd.path.abspath(__file__)), "build_regions.py"), encoding="utf-8").read()).group(1)
 
 from bs4 import BeautifulSoup
 
@@ -99,7 +103,7 @@ for path in region_pages:
                     org_refs += 1
                 if node.get("inLanguage") != "ko-KR":
                     errors.append("%s: WebPage inLanguage 아님" % slug)
-                if node.get("dateModified") != "2026-12-02":
+                if node.get("dateModified") != EXPECTED_UPDATED:
                     errors.append("%s: dateModified 아님" % slug)
 
     if "FAQPage" not in ld_nodes[slug]:

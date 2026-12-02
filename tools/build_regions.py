@@ -25,7 +25,7 @@ import localize
 SITE = "https://jcnk153.github.io/leak-diagnosis-guide/"
 ORG_ID = SITE + "#organization"
 SITE_ID = SITE + "#website"
-UPDATED = "2026-12-02"
+UPDATED = "2026-12-03"
 FIRST_PUBLISHED = "2026-12-01"
 NEW_AREAS = {"incheon-jemulpo", "incheon-yeongjong", "incheon-seohae", "incheon-geomdan"}
 
@@ -94,8 +94,8 @@ def page_title(r):
 
 def meta_desc(r):
     d = r["dongs"][0]
-    return ("%s 누수탐지·누수수리 안내. %s 등 %s 일대 아파트·다세대·상가 누수 원인을 열화상·청음·가스 추적으로 확인합니다. "
-            "%s" % (r["name"], d, r["name"], dispatch_text(r)))
+    return ("%s 누수, 원인부터 찾습니다. %s 등 %s 아파트·다세대·상가 누수를 열화상·청음·가스 추적으로 확인. "
+            "정밀탐지 20만 원, 출장비 0원, 미발견 시 0원. 상담 %s" % (r["name"], d, r["name"], PHONE))
 
 
 # ---------------------------------------------------------------- CSS
@@ -178,11 +178,16 @@ def head_common(canonical, title, desc, og_title=None):
 <meta property="og:title" content="{og}">
 <meta property="og:description" content="{desc}">
 <meta property="og:url" content="{canonical}">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="{site}og-image.png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="올케어24 누수 자가진단·정밀탐지 안내">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{site}og-image.png">
 <meta name="twitter:title" content="{og}">
 <meta name="twitter:description" content="{desc}">
 <style>{css}</style>""".format(title=E(title), desc=E(desc), canonical=canonical,
-                                og=E(og_title or title), org=ORG_NAME, css=CSS)
+                                og=E(og_title or title), org=ORG_NAME, css=CSS, site=SITE)
 
 
 def jsonld(obj):
@@ -379,7 +384,7 @@ def build_page(r, page_index=0):
   <p><strong>출동 상담:</strong> {dispatch_html}</p>
 
   <section aria-labelledby="area">
-    <h2 id="area">{name} 주거 환경과 누수 특성</h2>
+    <h2 id="area">{name}의 주거 환경은 누수와 어떤 관련이 있나요?</h2>
     <p>{i0}</p>
     <p>{i1}</p>
     <p>{i2}</p>
@@ -387,12 +392,12 @@ def build_page(r, page_index=0):
   </section>
 
   <section aria-labelledby="types">
-    <h2 id="types">{name}에서 흔한 누수 유형</h2>
+    <h2 id="types">{name}에서 흔한 누수 유형은 무엇인가요?</h2>
 {leaks}
   </section>
 
   <section aria-labelledby="check">
-    <h2 id="check">집에서 먼저 해 볼 수 있는 자가진단</h2>
+    <h2 id="check">누수인지 집에서 먼저 확인하는 방법은 무엇인가요?</h2>
     <p>아래 항목은 {name} 세대에서 흔히 확인할 수 있는 순서입니다. 모두 해 볼 필요는 없고, 해당되는 항목만 기록해 두어도 {name} 상담에서 원인을 좁히는 데 도움이 됩니다.</p>
     <ul>
 {check}
@@ -400,7 +405,7 @@ def build_page(r, page_index=0):
   </section>
 
   <section aria-labelledby="service">
-    <h2 id="service">서비스 조건과 비용</h2>
+    <h2 id="service">{name} 누수탐지 비용과 서비스 조건은 어떻게 되나요?</h2>
     <table>
       <caption>올케어24 서비스 조건 ({name})</caption>
       <tbody>
@@ -426,7 +431,7 @@ def build_page(r, page_index=0):
   </section>
 
   <section class="factbox" aria-labelledby="contact">
-    <h2 id="contact">{name} 상담과 접수</h2>
+    <h2 id="contact">{name} 누수 상담은 어떻게 접수하나요?</h2>
     <ul>
       <li>브랜드명: {org} · 대표: {ceo} · 사업자등록번호: {bizno}</li>
       <li>상담전화: <a href="tel:+821064735120">{phone}</a></li>
@@ -660,6 +665,7 @@ def ensure_root_head_meta(src):
         ('property="og:title"', '<meta property="og:title" content="%s">' % title),
         ('property="og:description"', '<meta property="og:description" content="%s">' % desc),
         ('property="og:url"', '<meta property="og:url" content="%s">' % SITE),
+        ('property="og:image"', '<meta property="og:image" content="%sog-image.png">\n<meta property="og:image:width" content="2400">\n<meta property="og:image:height" content="1260">\n<meta name="twitter:card" content="summary_large_image">\n<meta name="twitter:image" content="%sog-image.png">' % (SITE, SITE)),
     ]
     missing = [tag for key, tag in tags if key not in src]
     if not missing:
