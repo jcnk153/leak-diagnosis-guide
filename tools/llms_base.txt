@@ -21,6 +21,7 @@
 - 홈페이지: https://allcare-24.com/
 - 공식 유튜브 채널: https://www.youtube.com/@allcare24nusu
 - 문서 사이트: https://jcnk153.github.io/leak-diagnosis-guide/
+- 자매 문서(누수 질문 지도: 서울·경기·인천 행정동 1,187곳 동네별 누수 질문과 답): https://jcnk153.github.io/leak-qna-map/
 - 최근 업데이트: 2026-12-02
 
 ## 서비스
