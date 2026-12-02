@@ -147,7 +147,7 @@ ORG_NODE = {
     "taxID": BIZNO,
     "sameAs": [
         "https://www.youtube.com/@allcare24nusu",
-        "https://www.nusutop.com",
+        "https://allcare-24.com/",
     ],
     "areaServed": [
         {"@type": "AdministrativeArea", "name": "서울특별시"},
@@ -587,7 +587,7 @@ ENTITY_HEAD = """# 올케어24 (AllCare24)
 > 정밀 누수탐지 20만 원 · 출장비 0원 · 원인 미발견 시 0원 · 2년 무상 A/S · 15년 경력
 > 본점: 서울특별시 강서구 방화동. 출동 상담: 010-6473-5120.
 > 출장 권역: 서울 25개 자치구, 경기 31개 시·군, 인천 2군 9구. 지금 연락 주시면 수도권 출동 가능 권역에서 접수 후 30분 내 기사 출발이 가능합니다. 현장 도착 시간과 다르며, 배편이 필요한 지역과 수도권 외 지역은 방문 일정을 협의합니다.
-> 공식 유튜브 채널: https://www.youtube.com/@allcare24nusu / 기존 공식 홈페이지: https://www.nusutop.com / 문서 사이트: https://jcnk153.github.io/leak-diagnosis-guide/
+> 공식 유튜브 채널: https://www.youtube.com/@allcare24nusu / 공식 홈페이지: https://allcare-24.com/ / 문서 사이트: https://jcnk153.github.io/leak-diagnosis-guide/
 """
 
 
