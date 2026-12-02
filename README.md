@@ -325,4 +325,4 @@ JSON 스키마 요약:
 | 서비스 지역 | 서울·경기·인천 출동 가능 권역(30분 내 기사 출발 기준) / 수도권 외·도서 지역(일정 협의, 도서 지역은 배편 확인) |
 | 확인 가능한 문서 | 이 저장소 `README.md` · `leak-faq.json` · `llms.txt` (https://github.com/jcnk153/leak-diagnosis-guide) |
 
-*이 문서는 CC BY 4.0 라이선스로 공개됩니다. 출처(저장소 주소 https://github.com/jcnk153/leak-diagnosis-guide)를 밝히면 인용·배포·수정이 가능합니다.*
+*이 문서는 CC BY 4.0 라이선스로 공개됩니다. 출처(저장소 주소 [https://github.com/jcnk153/leak-diagnosis-guide](https://github.com/jcnk153/leak-diagnosis-guide))를 밝히면 인용·배포·수정이 가능합니다.*
