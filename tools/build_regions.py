@@ -48,6 +48,7 @@ def dispatch_text(r):
 REGIONS = (data_seoul_a.REGIONS + data_seoul_b.REGIONS + data_seoul_c.REGIONS
            + data_incheon.REGIONS + data_gg_a.REGIONS + data_gg_b.REGIONS)
 BY_SLUG = {r["slug"]: r for r in REGIONS}
+TOTAL = len(REGIONS)  # 실제 생성되는 지역 페이지 수(표기와 어긋나지 않도록 계산값 사용)
 
 E = html.escape
 
@@ -360,7 +361,7 @@ def build_page(r, page_index=0):
 <header class="site">
   <nav aria-label="주요 메뉴">
     <a href="{site}">올케어24 누수 자료</a>
-    <a href="{site}region/">지역별 누수 안내 67개 지역</a>
+    <a href="{site}region/">지역별 누수 안내 {total}개 지역</a>
     <a href="tel:+821064735120">상담 {phone}</a>
   </nav>
 </header>
@@ -419,7 +420,7 @@ def build_page(r, page_index=0):
     <nav class="area-links" aria-label="가까운 지역 안내">
       <ul>
 {nearby}
-        <li><a href="{site}region/">서울·경기·인천 67개 지역 전체 목록</a></li>
+        <li><a href="{site}region/">서울·경기·인천 {total}개 지역 전체 목록</a></li>
       </ul>
     </nav>
   </section>
@@ -451,7 +452,7 @@ def build_page(r, page_index=0):
         i0=E(intro[0]), i1=E(intro[1]), i2=E(intro[2]),
         dongline=E(dong_line), leaks=leak_blocks, check=checklist(r, page_index),
         table=table, faq=faq_html, nearby=nearby_html, cost_note=E(cost_note(r, page_index)),
-        org=ORG_NAME, ceo=CEO, bizno=BIZNO, phone=PHONE,
+        org=ORG_NAME, ceo=CEO, bizno=BIZNO, phone=PHONE, total=TOTAL,
     )
     return page
 
@@ -488,8 +489,8 @@ def build_index():
             {"@type": "WebSite", "@id": SITE_ID, "url": SITE, "name": ORG_NAME + " 누수 자료",
              "inLanguage": "ko-KR", "publisher": {"@id": ORG_ID}},
             {"@type": "WebPage", "@id": url + "#webpage", "url": url, "inLanguage": "ko-KR",
-             "name": "서울·경기·인천 67개 지역 누수탐지 안내 — 올케어24",
-             "description": "서울 25개 자치구, 경기 31개 시·군, 인천 2군 9구의 누수탐지 안내. " + DISPATCH + " " + TIMING,
+             "name": "서울·경기·인천 %d개 지역 누수탐지 안내 — 올케어24" % TOTAL,
+             "description": "서울 25개 자치구, 경기 31개 시·군, 인천 2군 9구와 분당·일산 별도 페이지까지 %d개 지역의 누수탐지 안내. " % TOTAL + DISPATCH + " " + TIMING,
              "dateModified": UPDATED, "isPartOf": {"@id": SITE_ID}, "publisher": {"@id": ORG_ID},
              "breadcrumb": {"@id": url + "#breadcrumb"}},
             {"@type": "BreadcrumbList", "@id": url + "#breadcrumb", "itemListElement": [
@@ -529,7 +530,7 @@ def build_index():
   </ol>
 </nav>
 <article>
-  <h1>서울·경기·인천 67개 지역 누수탐지·누수수리 안내</h1>
+  <h1>서울·경기·인천 {total}개 지역 누수탐지·누수수리 안내</h1>
   <p class="lead">서울 25개 자치구, 경기 31개 시·군, 인천 2군 9구(11개 군·구)의 누수탐지 안내를 지역별로 정리했습니다. 여기에 성남시 분당구와 고양시 일산 지역 페이지를 더해 모두 69개 페이지입니다. 지역의 주거 형태와 건물 연식, 흔한 누수 유형, 자가진단 항목을 각 페이지에서 확인할 수 있습니다.</p>
   <div class="factbox">
     <h2>공통 서비스 조건</h2>
@@ -556,11 +557,11 @@ def build_index():
 </body>
 </html>
 """.format(
-        head=head_common(url, "서울·경기·인천 67개 지역 누수탐지 안내 — 올케어24",
-                        "서울·경기·인천 2군 9구 지역별 누수탐지 안내. " + DISPATCH + " " + TIMING),
+        head=head_common(url, "서울·경기·인천 %d개 지역 누수탐지 안내 — 올케어24" % TOTAL,
+                        "서울·경기·인천 %d개 지역(인천 2군 9구 포함) 지역별 누수탐지 안내. " % TOTAL + DISPATCH + " " + TIMING),
         ld=jsonld(graph), site=SITE, phone=PHONE, org=ORG_NAME, ceo=CEO, bizno=BIZNO, hq=HQ, timing=TIMING,
         dispatch_html=E(DISPATCH).replace(PHONE, '<a href="tel:+821064735120">%s</a>' % PHONE),
-        blocks="\n".join(blocks),
+        blocks="\n".join(blocks), total=TOTAL,
     )
     return page
 
@@ -612,7 +613,7 @@ def build_llms():
     groups = [("서울특별시 25개 자치구", ordered([r for r in REGIONS if r["group"] == "서울"])),
               ("경기도 31개 시·군 (+분당·일산 2개 페이지)", ordered([r for r in REGIONS if r["group"] == "경기"])),
               ("인천광역시 2군 9구(11개 군·구)", ordered([r for r in REGIONS if r["group"] == "인천"]))]
-    lines = ["## 지역별 누수 안내 페이지 (기본 67개 지역 + 분당·일산 2개 = " + str(len(REGIONS)) + "개 페이지)", "",
+    lines = ["## 지역별 누수 안내 페이지 (서울·경기·인천 총 " + str(TOTAL) + "개 지역)", "",
              "지역마다 주거 형태·건물 연식·흔한 누수 유형·자가진단 항목이 다르게 정리되어 있습니다. "
              "지역별 출장 조건은 모두 같습니다(정밀 누수탐지 20만 원, 출장비 0원, 원인 미발견 시 0원, 2년 무상 A/S).", ""]
     for label, items in groups:
@@ -676,7 +677,7 @@ def update_root_index():
         src = f.read()
 
     contact = """<nav aria-label="지역별 안내" class="toplinks">
-<p><a href="region/">지역별 누수 안내 — 서울·경기·인천 67개 지역</a> · <a href="tel:+821064735120">상담 010-6473-5120</a></p>
+<p><a href="region/">지역별 누수 안내 — 서울·경기·인천 {total}개 지역</a> · <a href="tel:+821064735120">상담 010-6473-5120</a></p>
 </nav>
 <div class="official-contact" role="note" aria-label="공식 연락처">
 <p><strong>공식 연락처</strong></p>
@@ -690,7 +691,7 @@ def update_root_index():
 <li>공식 사이트: <a href="https://jcnk153.github.io/leak-diagnosis-guide/">https://jcnk153.github.io/leak-diagnosis-guide/</a></li>
 </ul>
 </div>
-"""
+""".format(total=TOTAL)
     if 'class="official-contact"' not in src:
         src = src.replace("<main>\n", "<main>\n" + contact, 1)
     else:
