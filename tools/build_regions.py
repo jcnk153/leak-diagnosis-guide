@@ -701,7 +701,12 @@ def update_root_index():
     if 'class="official-contact"' not in src:
         src = src.replace("<main>\n", "<main>\n" + contact, 1)
     else:
-        src = re.sub(r'<nav aria-label="지역별 안내" class="toplinks">.*?</nav>\s*<div class="official-contact"[^>]*>.*?</div>\s*', lambda _: contact, src, count=1, flags=re.S)
+        # 루트에 따로 추가된 "지역별 누수 안내 바로가기" nav 는 지우지 않고 그대로 둔다
+        keep = re.search(r'<nav aria-label="지역별 누수 안내 바로가기".*?</nav>\s*', src, flags=re.S)
+        keep = keep.group(0) if keep else ""
+        head_nav, _, rest = contact.partition("</nav>\n")
+        merged = head_nav + "</nav>\n" + keep + rest
+        src = re.sub(r'<nav aria-label="지역별 안내" class="toplinks">.*?</nav>\s*(?:<nav aria-label="지역별 누수 안내 바로가기".*?</nav>\s*)?<div class="official-contact"[^>]*>.*?</div>\s*', lambda _: merged, src, count=1, flags=re.S)
 
     extra_css = """  .official-contact { border:2px solid #1f6feb; border-radius:8px; padding:12px 16px; margin:18px 0 8px; background:#f6f8fa; }
   .official-contact p { margin:0 0 .4em; }
