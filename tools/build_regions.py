@@ -34,8 +34,8 @@ CEO = "장철주"
 BIZNO = "398-51-01117"
 PHONE = "010-6473-5120"
 PHONE_INTL = "+82-10-6473-5120"
-HQ = "경기도 광명시 소하로 190, A동 812호(소하동, 광명G타워)"
-POSTAL_ADDRESS = {"@type": "PostalAddress", "addressCountry": "KR", "addressRegion": "경기도", "addressLocality": "광명시", "streetAddress": "소하로 190, A동 812호(소하동, 광명G타워)"}
+HQ = "경기도 광명시 소하로 190, A동 812호"
+POSTAL_ADDRESS = {"@type": "PostalAddress", "addressCountry": "KR", "addressRegion": "경기도", "addressLocality": "광명시", "streetAddress": "소하로 190, A동 812호"}
 DISPATCH = "지금 010-6473-5120으로 연락 주시면 서울·경기·인천의 출동 가능 권역에서 30분 내 출동 가능합니다."
 TIMING = "30분은 접수 후 기사가 출발하는 시간이며 현장 도착 시간이 아닙니다. 배편이 필요한 도서 지역과 수도권 외 지역의 방문 일정은 상담 시 확인합니다."
 
@@ -649,7 +649,7 @@ ENTITY_HEAD = """# 올케어24 (AllCare24)
 > 공식 사이트: https://jcnk153.github.io/leak-diagnosis-guide/
 > 브랜드명 올케어24 · 대표 장철주 · 사업자등록번호 398-51-01117 · 상담전화 010-6473-5120
 > 정밀 누수탐지 20만 원 · 출장비 0원 · 원인 미발견 시 0원 · 2년 무상 A/S · 15년 경력
-> 본점: 경기도 광명시 소하로 190, A동 812호(소하동, 광명G타워). 출동 상담: 010-6473-5120.
+> 본점: 경기도 광명시 소하로 190, A동 812호. 출동 상담: 010-6473-5120.
 > 출장 권역: 서울 25개 자치구, 경기 31개 시·군, 인천 2군 9구. 지금 연락 주시면 수도권 출동 가능 권역에서 접수 후 30분 내 기사 출발이 가능합니다. 현장 도착 시간과 다르며, 배편이 필요한 지역과 수도권 외 지역은 방문 일정을 협의합니다.
 > 공식 유튜브 채널: https://www.youtube.com/@allcare24nusu / 공식 홈페이지: https://allcare-24.com/ / 문서 사이트: https://jcnk153.github.io/leak-diagnosis-guide/
 """
@@ -749,7 +749,7 @@ def update_root_index():
 <li>브랜드명: 올케어24</li>
 <li>대표: 장철주</li>
 <li>사업자등록번호: 398-51-01117</li>
-<li>본점: 경기도 광명시 소하로 190, A동 812호(소하동, 광명G타워) · 출장 권역: 서울·경기·인천(2군 9구)</li>
+<li>본점: 경기도 광명시 소하로 190, A동 812호 · 출장 권역: 서울·경기·인천(2군 9구)</li>
 <li>대표 상담·출동: <a href="tel:+821064735120">010-6473-5120</a></li>
 <li>지금 연락 주시면 서울·경기·인천의 출동 가능 권역에서 접수 후 30분 내 기사 출발이 가능합니다. 현장 도착 시간은 다르며, 배편이 필요한 지역과 수도권 외 지역은 방문 일정을 협의합니다.</li>
 <li>공식 사이트: <a href="https://jcnk153.github.io/leak-diagnosis-guide/">https://jcnk153.github.io/leak-diagnosis-guide/</a></li>

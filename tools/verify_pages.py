@@ -69,7 +69,7 @@ for path in region_pages:
         errors.append("파싱 실패 %s: %s" % (slug, e))
         continue
     raw = open(path, encoding="utf-8").read()
-    if "경기도 광명시 소하로 190, A동 812호(소하동, 광명G타워)" not in raw or "30분 내 출동 가능" not in raw or "기사 출발" not in raw or not soup.select_one('a[href="tel:+821064735120"]'):
+    if "경기도 광명시 소하로 190, A동 812호" not in raw or "30분 내 출동 가능" not in raw or "기사 출발" not in raw or not soup.select_one('a[href="tel:+821064735120"]'):
         errors.append("%s: 대표번호·본점·출동 안내 누락" % slug)
 
     # JSON-LD
@@ -94,7 +94,7 @@ for path in region_pages:
                 if node.get("taxID") != BIZNO:
                     errors.append("%s: taxID 불일치" % slug)
                 addr = node.get("address", {})
-                if (addr.get("addressRegion"), addr.get("addressLocality"), addr.get("streetAddress")) != ("경기도", "광명시", "소하로 190, A동 812호(소하동, 광명G타워)"):
+                if (addr.get("addressRegion"), addr.get("addressLocality"), addr.get("streetAddress")) != ("경기도", "광명시", "소하로 190, A동 812호"):
                     errors.append("%s: 본점 주소 불일치" % slug)
             if "Service" in types and (node.get("provider") or {}).get("@id") != SITE + "#organization":
                 errors.append("%s: 출장 서비스의 제공자 누락" % slug)

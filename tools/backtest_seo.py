@@ -27,7 +27,7 @@ NAP = {
     "상호": "올케어24",
     "대표": "장철주",
     "사업자등록번호": "398-51-01117",
-    "주소": "경기도 광명시 소하로 190, A동 812호(소하동, 광명G타워)",
+    "주소": "경기도 광명시 소하로 190, A동 812호",
     "전화": "010-6473-5120",
 }
 OFFICIAL = re.compile(r"https?://[^\s)\"'<>]*(?:\.go\.kr|law\.go\.kr|fss\.or\.kr|easylaw|arisu|kwater\.or\.kr|klac\.or\.kr)[^\s)\"'<>]*")
@@ -214,9 +214,9 @@ for p in public:
         if bz != NAP["사업자등록번호"]:
             nap_bad.append((p, "다른 사업자번호 " + bz))
     for m in re.finditer(r"소하로 190[^\n<\"]{0,30}", t):
-        if not m.group(0).startswith("소하로 190, A동 812호(소하동, 광명G타워)"):
+        if not re.match(r"소하로 190, A동 812호(?![(（])", m.group(0)):
             nap_bad.append((p, "주소 표기 다름: " + m.group(0)))
-    if any(x in t for x in ("하이클린누수", "누수탑", "강은교", "311-76-00429", "010-8663-5120")):
+    if any(x in t for x in ("하이클린누수", "누수탑", "강은교", "311-76-00429", "010-8663-5120", "광명G타워")):
         nap_bad.append((p, "옛 상호/다른 업체 표기"))
 ext = {}
 if ONLINE:
