@@ -21,6 +21,7 @@ import data_incheon
 import data_gg_a
 import data_gg_b
 import localize
+import building_types
 
 SITE = "https://jcnk153.github.io/leak-diagnosis-guide/"
 ORG_ID = SITE + "#organization"
@@ -307,6 +308,26 @@ def dongs_part(r):
 """.format(name=E(name), dongs=" · ".join(E(d) for d in ds))
 
 
+def buildings_part(r, page_index):
+    """건물 유형별 누수 패턴 섹션.
+
+    유형 문단은 tools/building_types.py 에서 가져오며, 페이지마다 지역 동네 이름이 들어가
+    같은 문장이 반복되지 않는다. 핵심 거점은 실제 생활권·단지 이름을 쓴 상세 문단을 쓴다.
+    """
+    blocks = building_types.blocks(r, page_index)
+    if not blocks:
+        return ""
+    name = r["name"]
+    body = "\n".join('<h3>%s</h3>\n<p>%s</p>' % (E(t), E(d)) for t, d in blocks)
+    return """
+  <section aria-labelledby="buildings">
+    <h2 id="buildings">{name} 건물 유형별로 흔한 누수는 어떻게 다른가요?</h2>
+    <p>{intro}</p>
+{body}
+  </section>
+""".format(name=E(name), intro=E(building_types.intro(r, page_index)), body=body)
+
+
 def water_parts(r):
     w = WATER.get(r["slug"])
     if not w:
@@ -482,7 +503,7 @@ def build_page(r, page_index=0):
     <h2 id="types">{name}에서 흔한 누수 유형은 무엇인가요?</h2>
 {leaks}
   </section>
-
+{buildings}
   <section aria-labelledby="check">
     <h2 id="check">누수인지 집에서 먼저 확인하는 방법은 무엇인가요?</h2>
     <p>아래 항목은 {name} 세대에서 흔히 확인할 수 있는 순서입니다. 모두 해 볼 필요는 없고, 해당되는 항목만 기록해 두어도 {name} 상담에서 원인을 좁히는 데 도움이 됩니다.</p>
@@ -542,7 +563,7 @@ def build_page(r, page_index=0):
         site=SITE, name=E(name), lead=E(lead), hq=HQ,
         dispatch_html=E(dispatch_text(r)).replace(PHONE, '<a href="tel:+821064735120">%s</a>' % PHONE),
         i0=E(intro[0]), i1=E(intro[1]), i2=E(intro[2]),
-        dongline=E(dong_line), leaks=leak_blocks, check=checklist(r, page_index),
+        dongline=E(dong_line), leaks=leak_blocks, buildings=buildings_part(r, page_index), check=checklist(r, page_index),
         table=table, faq=faq_html, water=water_html, dongs=dongs_part(r), nearby=nearby_html, cost_note=E(cost_note(r, page_index)),
         org=ORG_NAME, ceo=CEO, bizno=BIZNO, phone=PHONE, total=TOTAL, updated=UPDATED,
     )
@@ -685,6 +706,23 @@ ENTITY_HEAD = """# 올케어24 (AllCare24)
 """
 
 
+def llms_region_sections():
+    """llms-full.txt 에 붙일 지역별 건물 유형별 누수 패턴(마크다운).
+
+    지역 페이지에 실린 문단과 같은 원고를 쓴다(page_index 기준).
+    """
+    out = ["", "## 지역별 건물 유형별 누수 패턴", "",
+           "지역 페이지에 실린 문단을 그대로 모았습니다. 출장 조건은 모든 지역이 같습니다"
+           "(정밀 누수탐지 20만 원, 출장비 0원, 원인 미발견 시 0원, 2년 무상 A/S).", ""]
+    for idx, r in enumerate(REGIONS):
+        out.append("### %s — %s" % (r["name"], region_path(r)))
+        out.append("")
+        for t, d in building_types.blocks(r, idx):
+            out.append("- **%s** — %s" % (t, d))
+        out.append("")
+    return "\n".join(out)
+
+
 def build_llms():
     """tools/llms_base.txt(손으로 관리하는 원본)에서 매번 새로 만든다.
 
@@ -722,7 +760,16 @@ def build_llms():
         lines.append("")
     lines.append("- [지역 전체 목록](%sregion/)" % SITE)
     lines.append("")
-    block = "\n".join(lines)
+    # 건물 유형별 누수 패턴 요약 (AI 검색이 지역·건물 유형 질문에 바로 답할 수 있게)
+    b_lines = ["## 건물 유형별 누수 패턴", "",
+               "지역 페이지마다 그 동네 건물 유형에 맞춘 문단이 따로 있습니다. 유형별 공통 기준과 핵심 거점의 대표 건물 유형은 다음과 같습니다.", ""]
+    for label, desc in building_types.SUMMARY:
+        b_lines.append("- **%s**: %s" % (label, desc))
+    b_lines += ["", "### 핵심 거점의 대표 건물 유형", ""]
+    for name_, desc in building_types.HUB_LINES:
+        b_lines.append("- %s: %s" % (name_, desc))
+    b_lines.append("")
+    block = "\n".join(b_lines) + "\n" + "\n".join(lines)
 
     marker = "## 주요 페이지"
     if marker in body:

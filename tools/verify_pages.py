@@ -152,6 +152,19 @@ for path in region_pages:
     if not (4 <= len(h3s) <= 6):
         errors.append("%s: FAQ 개수 %d (4~6 아님)" % (slug, len(h3s)))
 
+    # 건물 유형별 누수 패턴 섹션
+    bsec = article.find("section", attrs={"aria-labelledby": "buildings"})
+    if not bsec:
+        errors.append("%s: 건물 유형별 섹션 누락" % slug)
+    else:
+        bh3 = bsec.find_all("h3")
+        if not (3 <= len(bh3) <= 4):
+            errors.append("%s: 건물 유형 항목 수 %d (3~4 아님)" % (slug, len(bh3)))
+        for h in bh3:
+            p = h.find_next_sibling("p")
+            if not p or len(p.get_text(" ", strip=True)) < 60:
+                errors.append("%s: 건물 유형 문단 부족 (%s)" % (slug, h.get_text(strip=True)[:20]))
+
     # 인접 지역 링크
     near = article.find("nav", class_="area-links")
     links = near.find_all("a") if near else []

@@ -178,7 +178,8 @@ def write_llms_full(md):
     body = re.sub(r"\]\((#[^)]+)\)", lambda m: "](" + SITE + m.group(1) + ")", md)
     body = re.sub(r"\]\((?!https?:|tel:|mailto:|#)([^)]+)\)", lambda m: "](" + SITE + m.group(1) + ")", body)
     regions = "\n".join("- [%s 누수탐지·누수수리](%sregion/%s/)" % (r["name"], SITE, r["slug"]) for r in BR.REGIONS)
-    out = head + body.rstrip() + "\n\n## 지역별 누수 안내 페이지\n\n" + regions + "\n"
+    out = (head + body.rstrip() + "\n\n## 지역별 누수 안내 페이지\n\n" + regions + "\n"
+           + BR.llms_region_sections() + "\n")
     open(os.path.join(BASE_DIR, "llms-full.txt"), "w", encoding="utf-8").write(out)
 
 
