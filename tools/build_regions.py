@@ -255,10 +255,68 @@ COST_NOTES = [
 def cost_note(r, page_index):
     return COST_NOTES[page_index % len(COST_NOTES)].format(name=r["name"])
 
+
+# ---------------------------------------------------------------- 지역 공공자료: 관할 수도사업소(누수 요금 감면 창구)
+# 출처: 서울아리수본부 수도사업소 및 산하기관 안내 (https://arisu.seoul.go.kr/home/sub?menukey=8261)
+#       아리수 사이버고객센터 요금감면제도 안내 (https://i121.seoul.go.kr/cs/cyber/front/cgcalc/NR_chargeReduceInfo.do?_m=m1_6)
+# 확인일: 2026-12-03. 경기·인천은 시·군별로 확인한 뒤 같은 형식으로 추가한다(매일 루틴).
+ARISU_OFFICES = {
+    "중부수도사업소": ("02-3146-2000", "종로구·중구·용산구·성북구", ["jongno", "jung-gu", "yongsan", "seongbuk"]),
+    "서부수도사업소": ("02-3146-3500", "은평구·서대문구·마포구", ["eunpyeong", "seodaemun", "mapo"]),
+    "동부수도사업소": ("02-3146-2600", "성동구·광진구·중랑구·동대문구", ["seongdong", "gwangjin", "jungnang", "dongdaemun"]),
+    "북부수도사업소": ("02-3146-3200", "노원구·강북구·도봉구", ["nowon", "gangbuk", "dobong"]),
+    "강서수도사업소": ("02-3146-3800", "양천구·강서구·구로구", ["yangcheon", "gangseo", "guro"]),
+    "남부수도사업소": ("02-3146-4400", "관악구·동작구·영등포구·금천구", ["gwanak", "dongjak", "yeongdeungpo", "geumcheon"]),
+    "강남수도사업소": ("02-3146-4700", "서초구·강남구", ["seocho", "gangnam"]),
+    "강동수도사업소": ("02-3146-5000", "송파구·강동구", ["songpa", "gangdong"]),
+}
+ARISU_SRC = "https://arisu.seoul.go.kr/home/sub?menukey=8261"
+ARISU_REDUCE = "https://i121.seoul.go.kr/cs/cyber/front/cgcalc/NR_chargeReduceInfo.do?_m=m1_6"
+WATER = {}
+for _office, (_tel, _area, _slugs) in ARISU_OFFICES.items():
+    for _s in _slugs:
+        WATER[_s] = {"office": "서울아리수본부 " + _office, "tel": _tel, "area": _area,
+                     "src": ARISU_SRC, "reduce": ARISU_REDUCE, "checked": "2026-12-03"}
+
+
+def water_parts(r):
+    w = WATER.get(r["slug"])
+    if not w:
+        return "", None
+    name = r["name"]
+    q = "%s에서 누수로 늘어난 수도요금은 어디에 감면 신청하나요?" % name
+    a = ("%s는 %s(%s) 관할이며, 누수 요금 감면 신청도 이곳에 합니다. "
+         "서울은 지하·벽체 속 누수만 대상이고 양변기 누수는 제외되며, 누수량의 상수도요금 50%%와 하수도요금 100%%가 감면됩니다. "
+         "누수량이 반영된 고지서를 처음 받은 날부터 90일 안에 수리 영수증과 누수 전후 사진을 붙여 방문하거나 온라인으로 신청합니다."
+         % (name, w["office"], w["tel"]))
+    html_ = """
+  <section aria-labelledby="water">
+    <h2 id="water">{name} 수도요금 누수 감면은 어디에 신청하나요?</h2>
+    <p>{a}</p>
+    <table>
+      <caption>{name} 관할 수도사업소 (확인일 {checked})</caption>
+      <tbody>
+<tr><th scope="row">관할 기관</th><td>{office}</td></tr>
+<tr><th scope="row">관할 구역</th><td>{area}</td></tr>
+<tr><th scope="row">대표전화</th><td>{tel}</td></tr>
+<tr><th scope="row">감면 대상</th><td>지하·벽체 속 누수 (양변기 누수 제외)</td></tr>
+<tr><th scope="row">감면 내용</th><td>누수량의 상수도요금·물이용부담금 50%, 하수도요금 100% (누수량 = 검침량 − 직전 4개월 평균 사용량)</td></tr>
+<tr><th scope="row">신청 기한</th><td>누수량이 반영된 고지서를 처음 받은 날부터 90일 이내</td></tr>
+      </tbody>
+    </table>
+    <p class="src">출처: <a href="{src}">서울아리수본부 수도사업소 안내</a> · <a href="{reduce}">아리수 사이버고객센터 요금감면제도</a>. 감면 여부는 수도사업소가 누수 여부를 확인해 결정합니다. 탐지 결과서와 시공 전후 사진은 신청 증빙으로 쓸 수 있습니다.</p>
+  </section>
+""".format(name=E(name), a=E(a), checked=w["checked"], office=E(w["office"]), area=E(w["area"]),
+           tel=E(w["tel"]), src=w["src"], reduce=w["reduce"])
+    return html_, (q, a)
+
 # ---------------------------------------------------------------- 페이지
 def build_page(r, page_index=0):
     r = dict(r)
     localize.localize_region(r, page_index)
+    water_html, water_faq = water_parts(r)
+    if water_faq:
+        r["faqs"] = list(r["faqs"]) + [water_faq]
     name = r["name"]
     url = region_path(r)
     intro = r["intro"]
@@ -415,7 +473,7 @@ def build_page(r, page_index=0):
     <p>{cost_note}</p>
   </section>
 
-  <section class="faq" aria-labelledby="faq">
+{water}  <section class="faq" aria-labelledby="faq">
     <h2 id="faq">{name} 누수탐지, 자주 묻는 질문</h2>
 {faq}
   </section>
@@ -456,7 +514,7 @@ def build_page(r, page_index=0):
         dispatch_html=E(dispatch_text(r)).replace(PHONE, '<a href="tel:+821064735120">%s</a>' % PHONE),
         i0=E(intro[0]), i1=E(intro[1]), i2=E(intro[2]),
         dongline=E(dong_line), leaks=leak_blocks, check=checklist(r, page_index),
-        table=table, faq=faq_html, nearby=nearby_html, cost_note=E(cost_note(r, page_index)),
+        table=table, faq=faq_html, water=water_html, nearby=nearby_html, cost_note=E(cost_note(r, page_index)),
         org=ORG_NAME, ceo=CEO, bizno=BIZNO, phone=PHONE, total=TOTAL,
     )
     return page
