@@ -140,7 +140,7 @@ REGION_TYPES = {
     "incheon-geomdan": [("new_build", "검단동", "아라1동"), ("old_lowrise", "마전동", "당하동"), ("old_apart", "불로대곡동", "원당동")],
     "incheon-ganghwa": [("detached", "강화읍", "선원면"), ("rural", "길상면", "화도면"), ("old_lowrise", "강화읍", "불은면")],
     "incheon-ongjin": [("rural", "백령면", "덕적면"), ("detached", "영흥면", "자월면"), ("old_lowrise", "북도면", "연평면")],
-    "ilsan": [("old_apart", "정발산동", "주엽동"), ("commercial", "장항동", "마두동"), ("old_apart", "탄현동", "대화동")],
+    "ilsan": [("old_apart", "정발산동", "주엽동"), ("commercial", "장항동", "마두동"), ("old_apart", "탄현동", "대화동", "1990년대 후반~2000년대 단지")],
     "goyang": [("old_apart", "화정동", "행신동"), ("detached", "고양동", "원신동"), ("old_lowrise", "주교동", "고양동")],
     "yongin": [("old_apart", "풍덕천동", "죽전동"), ("new_build", "동백동", "구갈동"), ("old_lowrise", "김량장동", "동백동")],
     "ansan": [("old_apart", "고잔동", "초지동"), ("old_lowrise", "본오동", "사동"), ("commercial", "원곡동", "고잔동")],
@@ -307,10 +307,12 @@ def blocks(r, page_index):
     if slug in DETAIL:
         return list(DETAIL[slug])
     out = []
-    for i, (key, d1, d2) in enumerate(REGION_TYPES.get(slug, [])):
+    for i, entry in enumerate(REGION_TYPES.get(slug, [])):
+        key, d1, d2 = entry[:3]
+        label = entry[3] if len(entry) > 3 else TYPES[key]["label"]
         t = TYPES[key]
         text = t["variants"][(page_index + i) % len(t["variants"])]
-        out.append((t["label"], text.format(name=r["name"], d1=d1, d2=d2)))
+        out.append((label, text.format(name=r["name"], d1=d1, d2=d2)))
     return out
 
 
