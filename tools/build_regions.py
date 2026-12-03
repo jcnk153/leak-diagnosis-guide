@@ -22,6 +22,7 @@ import data_gg_a
 import data_gg_b
 import localize
 import building_types
+import local_facts
 
 SITE = "https://jcnk153.github.io/leak-diagnosis-guide/"
 ORG_ID = SITE + "#organization"
@@ -285,6 +286,33 @@ for _office, (_tel, _area, _slugs) in ARISU_OFFICES.items():
 
 
 
+# 지역별 공식 자료(tools/local_facts.py) 반영: 수도 기관·감면 기준 덮어쓰기
+for _s, _d in local_facts.LOCAL.items():
+    _w = _d.get("water")
+    if _w and _w.get("office") and _w.get("tel"):
+        _base = dict(WATER.get(_s, {}))
+        _base.update({k: v for k, v in _w.items() if v})
+        _base.setdefault("checked", _d.get("checked", ""))
+        WATER[_s] = _base
+
+
+def local_part(r):
+    d = local_facts.LOCAL.get(r["slug"])
+    if not d or not d.get("facts"):
+        return ""
+    name = r["name"]
+    items = "\n".join('<li>%s <span class="src">(출처: <a href="%s">%s</a>)</span></li>' % (E(t), E(u), E(n)) for t, u, n in d["facts"])
+    return """
+  <section aria-labelledby="local">
+    <h2 id="local">{name}의 건물·주거 특징은 공식 통계로 어떻게 나타나나요?</h2>
+    <p>{name}의 누수 원인을 좁힐 때 참고하는 공식 자료입니다. 건물 연식과 주택 유형에 따라 먼저 확인할 배관 계통이 달라집니다(확인일 {checked}).</p>
+    <ul>
+{items}
+    </ul>
+  </section>
+""".format(name=E(name), checked=E(d.get("checked", "")), items=items)
+
+
 # ---------------------------------------------------------------- 지역 공공자료: 행정동 목록 (allcare24-leak-qa 에서 옮김)
 try:
     with open(os.path.join(BASE_DIR, "tools", "region_dongs.json"), encoding="utf-8") as _f:
@@ -334,29 +362,53 @@ def water_parts(r):
         return "", None
     name = r["name"]
     q = "%s에서 누수로 늘어난 수도요금은 어디에 감면 신청하나요?" % name
-    a = ("%s는 %s(%s) 관할이며, 누수 요금 감면 신청도 이곳에 합니다. "
-         "서울은 지하·벽체 속 누수만 대상이고 양변기 누수는 제외되며, 누수량의 상수도요금 50%%와 하수도요금 100%%가 감면됩니다. "
-         "누수량이 반영된 고지서를 처음 받은 날부터 90일 안에 수리 영수증과 누수 전후 사진을 붙여 방문하거나 온라인으로 신청합니다."
-         % (name, w["office"], w["tel"]))
+    custom = bool(w.get("target"))
+    if custom:
+        a = "%s 누수 요금 감면은 %s(%s)에 신청합니다. 대상: %s. " % (name, w["office"], w["tel"], w["target"].rstrip("."))
+        if w.get("exclude"):
+            a += "제외: %s. " % w["exclude"].rstrip(".")
+        a += "감면: %s. 신청 기한: %s." % (w.get("rate", "").rstrip("."), w.get("deadline", "").rstrip("."))
+    else:
+        a = ("%s는 %s(%s) 관할이며, 누수 요금 감면 신청도 이곳에 합니다. "
+             "서울은 지하·벽체 속 누수만 대상이고 양변기 누수는 제외되며, 누수량의 상수도요금 50%%와 하수도요금 100%%가 감면됩니다. "
+             "누수량이 반영된 고지서를 처음 받은 날부터 90일 안에 수리 영수증과 누수 전후 사진을 붙여 방문하거나 온라인으로 신청합니다."
+             % (name, w["office"], w["tel"]))
+    if custom:
+        rows = "".join('<tr><th scope="row">%s</th><td>%s</td></tr>\n' % (k, E(v)) for k, v in
+                       [("감면 대상", w.get("target")), ("제외", w.get("exclude")), ("감면 내용", w.get("rate")),
+                        ("신청 기한", w.get("deadline")), ("필요 서류", w.get("docs")), ("근거", w.get("ordinance"))] if v)
+        links = []
+        if w.get("office_url"):
+            links.append('<a href="%s">%s 안내</a>' % (E(w["office_url"]), E(w["office"])))
+        if w.get("ordinance_url"):
+            links.append('<a href="%s">%s</a>' % (E(w["ordinance_url"]), E(w.get("ordinance") or "수도 급수 조례")))
+        srcs = " · ".join(links) or E(w["office"])
+    else:
+        rows = ('<tr><th scope="row">감면 대상</th><td>지하·벽체 속 누수 (양변기 누수 제외)</td></tr>\n'
+                '<tr><th scope="row">감면 내용</th><td>누수량의 상수도요금·물이용부담금 50%, 하수도요금 100% (누수량 = 검침량 − 직전 4개월 평균 사용량)</td></tr>\n'
+                '<tr><th scope="row">신청 기한</th><td>누수량이 반영된 고지서를 처음 받은 날부터 90일 이내</td></tr>')
+        if w.get("ordinance"):
+            rows += '\n<tr><th scope="row">근거</th><td>%s</td></tr>' % E(w["ordinance"])
+        srcs = '<a href="%s">서울아리수본부 수도사업소 안내</a> · <a href="%s">아리수 사이버고객센터 요금감면제도</a>' % (w["src"], w["reduce"])
+        if w.get("ordinance_url"):
+            srcs += ' · <a href="%s">%s</a>' % (E(w["ordinance_url"]), E(w.get("ordinance") or "서울특별시 수도 조례"))
     html_ = """
   <section aria-labelledby="water">
     <h2 id="water">{name} 수도요금 누수 감면은 어디에 신청하나요?</h2>
     <p>{a}</p>
     <table>
-      <caption>{name} 관할 수도사업소 (확인일 {checked})</caption>
+      <caption>{name} {capname} (확인일 {checked})</caption>
       <tbody>
 <tr><th scope="row">관할 기관</th><td>{office}</td></tr>
 <tr><th scope="row">관할 구역</th><td>{area}</td></tr>
 <tr><th scope="row">대표전화</th><td>{tel}</td></tr>
-<tr><th scope="row">감면 대상</th><td>지하·벽체 속 누수 (양변기 누수 제외)</td></tr>
-<tr><th scope="row">감면 내용</th><td>누수량의 상수도요금·물이용부담금 50%, 하수도요금 100% (누수량 = 검침량 − 직전 4개월 평균 사용량)</td></tr>
-<tr><th scope="row">신청 기한</th><td>누수량이 반영된 고지서를 처음 받은 날부터 90일 이내</td></tr>
+{rows}
       </tbody>
     </table>
-    <p class="src">출처: <a href="{src}">서울아리수본부 수도사업소 안내</a> · <a href="{reduce}">아리수 사이버고객센터 요금감면제도</a>. 감면 여부는 수도사업소가 누수 여부를 확인해 결정합니다. 탐지 결과서와 시공 전후 사진은 신청 증빙으로 쓸 수 있습니다.</p>
+    <p class="src">출처: {srcs}. 감면 여부는 {judge} 누수 여부를 확인해 결정합니다. 탐지 결과서와 시공 전후 사진은 신청 증빙으로 쓸 수 있습니다.</p>
   </section>
-""".format(name=E(name), a=E(a), checked=w["checked"], office=E(w["office"]), area=E(w["area"]),
-           tel=E(w["tel"]), src=w["src"], reduce=w["reduce"])
+""".format(name=E(name), a=E(a), checked=w["checked"], office=E(w["office"]), area=E(w.get("area") or name),
+           tel=E(w["tel"]), rows=rows, srcs=srcs, capname=("누수 요금 감면 창구" if custom else "관할 수도사업소"), judge=("수도 담당 기관이" if custom else "수도사업소가"))
     return html_, (q, a)
 
 # ---------------------------------------------------------------- 페이지
@@ -498,7 +550,7 @@ def build_page(r, page_index=0):
     <p>{i2}</p>
     <p class="dongs">{dongline}</p>
   </section>
-
+{local}
   <section aria-labelledby="types">
     <h2 id="types">{name}에서 흔한 누수 유형은 무엇인가요?</h2>
 {leaks}
@@ -563,7 +615,7 @@ def build_page(r, page_index=0):
         site=SITE, name=E(name), lead=E(lead), hq=HQ,
         dispatch_html=E(dispatch_text(r)).replace(PHONE, '<a href="tel:+821064735120">%s</a>' % PHONE),
         i0=E(intro[0]), i1=E(intro[1]), i2=E(intro[2]),
-        dongline=E(dong_line), leaks=leak_blocks, buildings=buildings_part(r, page_index), check=checklist(r, page_index),
+        dongline=E(dong_line), leaks=leak_blocks, buildings=buildings_part(r, page_index), local=local_part(r), check=checklist(r, page_index),
         table=table, faq=faq_html, water=water_html, dongs=dongs_part(r), nearby=nearby_html, cost_note=E(cost_note(r, page_index)),
         org=ORG_NAME, ceo=CEO, bizno=BIZNO, phone=PHONE, total=TOTAL, updated=UPDATED,
     )
