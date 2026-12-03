@@ -106,6 +106,8 @@ def md_to_html(md):
         m = re.match(r"^(#{1,4}) (.+)$", line)
         if m:
             lv, txt = len(m.group(1)), m.group(2).strip()
+            if lv == 2 and plain(txt).startswith("10. 누수에 대해 자주 묻는 질문"):
+                out.append('<a id="faq"></a>')
             out.append('<h%d id="%s">%s</h%d>' % (lv, slug(plain(txt)), inline(txt), lv))
             i += 1
             continue

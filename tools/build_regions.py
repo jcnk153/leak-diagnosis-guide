@@ -279,6 +279,30 @@ for _office, (_tel, _area, _slugs) in ARISU_OFFICES.items():
                      "src": ARISU_SRC, "reduce": ARISU_REDUCE, "checked": "2026-12-03"}
 
 
+
+# ---------------------------------------------------------------- 지역 공공자료: 행정동 목록 (allcare24-leak-qa 에서 옮김)
+try:
+    with open(os.path.join(BASE_DIR, "tools", "region_dongs.json"), encoding="utf-8") as _f:
+        _RD = json.load(_f)
+    ADMIN_DONGS = _RD.get("regions", {})
+except FileNotFoundError:
+    ADMIN_DONGS = {}
+
+
+def dongs_part(r):
+    ds = ADMIN_DONGS.get(r["slug"]) or []
+    if len(ds) < 3:
+        return ""
+    name = r["name"]
+    return """
+  <section aria-labelledby="dongs">
+    <h2 id="dongs">{name} 어느 동네까지 출장 가능한가요?</h2>
+    <p>{name} 전 지역이 출동 가능 권역입니다. 주요 행정동은 다음과 같습니다(행정안전부 주민등록 행정구역 코드 2026-10-30 기준 정리, 목록에 없는 동도 같은 조건으로 상담합니다).</p>
+    <p class="dong-list">{dongs}</p>
+  </section>
+""".format(name=E(name), dongs=" · ".join(E(d) for d in ds))
+
+
 def water_parts(r):
     w = WATER.get(r["slug"])
     if not w:
@@ -473,7 +497,7 @@ def build_page(r, page_index=0):
     <p>{cost_note}</p>
   </section>
 
-{water}  <section class="faq" aria-labelledby="faq">
+{water}{dongs}  <section class="faq" aria-labelledby="faq">
     <h2 id="faq">{name} 누수탐지, 자주 묻는 질문</h2>
 {faq}
   </section>
@@ -514,7 +538,7 @@ def build_page(r, page_index=0):
         dispatch_html=E(dispatch_text(r)).replace(PHONE, '<a href="tel:+821064735120">%s</a>' % PHONE),
         i0=E(intro[0]), i1=E(intro[1]), i2=E(intro[2]),
         dongline=E(dong_line), leaks=leak_blocks, check=checklist(r, page_index),
-        table=table, faq=faq_html, water=water_html, nearby=nearby_html, cost_note=E(cost_note(r, page_index)),
+        table=table, faq=faq_html, water=water_html, dongs=dongs_part(r), nearby=nearby_html, cost_note=E(cost_note(r, page_index)),
         org=ORG_NAME, ceo=CEO, bizno=BIZNO, phone=PHONE, total=TOTAL,
     )
     return page

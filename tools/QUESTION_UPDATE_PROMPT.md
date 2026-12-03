@@ -43,7 +43,7 @@ AI 작업 도구(Aside, ChatGPT, Claude 등)에 아래 "명령문" 블록을 그
 6) tools/build_regions.py 의 UPDATED 날짜 갱신
 
 [4. 생성·검증]
-- python3 tools/build_regions.py && python3 tools/build_root.py
+- python3 tools/build_regions.py && python3 tools/build_root.py && python3 tools/build_cases.py
 - PYTHONPATH=<bs4 경로> python3 tools/verify_pages.py → 오류 0, 경고 0 이어야 한다
 - index.html 의 내부 목차 링크(#...)가 모두 같은 id 를 가리키는지, JSON-LD 가 모두 json 으로 파싱되는지 확인
 - README 렌더링에서 URL 바로 뒤에 한글 조사·괄호가 붙으면 자동 링크가 깨지므로 [주소](주소) 형식으로 쓴다
