@@ -11,6 +11,8 @@ import html
 import json
 import os
 import re
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://jcnk153.github.io/leak-diagnosis-guide/"
@@ -166,6 +168,20 @@ def faq_items(md):
     return items
 
 
+def write_llms_full(md):
+    """README 본문 전체를 AI 크롤러가 한 번에 읽을 수 있는 마크다운으로 저장한다(llms-full.txt)."""
+    import build_regions as BR
+    head = ("# 올케어24 누수 자가진단·정밀탐지 가이드 (전체 본문)\n\n"
+            "> 올케어24(AllCare24) · 대표 장철주 · 사업자등록번호 398-51-01117 · 경기도 광명시 소하로 190, A동 812호 · 상담 010-6473-5120\n"
+            "> 정밀 누수탐지 20만 원 · 출장비 0원 · 원인 미발견 시 0원 · 2년 무상 A/S · 서울·경기·인천 접수 후 30분 내 기사 출발 기준(도착 시간 아님)\n"
+            "> 원문: %s · 요약 안내문: %sllms.txt · 데이터: %sleak-faq.json · 최근 업데이트: %s\n\n" % (SITE, SITE, SITE, BR.UPDATED))
+    body = re.sub(r"\]\((#[^)]+)\)", lambda m: "](" + SITE + m.group(1) + ")", md)
+    body = re.sub(r"\]\((?!https?:|tel:|mailto:|#)([^)]+)\)", lambda m: "](" + SITE + m.group(1) + ")", body)
+    regions = "\n".join("- [%s 누수탐지·누수수리](%sregion/%s/)" % (r["name"], SITE, r["slug"]) for r in BR.REGIONS)
+    out = head + body.rstrip() + "\n\n## 지역별 누수 안내 페이지\n\n" + regions + "\n"
+    open(os.path.join(BASE_DIR, "llms-full.txt"), "w", encoding="utf-8").write(out)
+
+
 def main():
     md = open(os.path.join(BASE_DIR, "README.md"), encoding="utf-8").read()
     path = os.path.join(BASE_DIR, "index.html")
@@ -196,8 +212,18 @@ def main():
     else:
         src = src.replace("</head>", ld + "\n</head>", 1)
 
+    # AI 크롤러용 안내 링크(head)
+    alt = ('<link rel="alternate" type="text/plain" href="llms.txt" title="AI 검색용 안내문(llms.txt)">\n'
+           '<link rel="alternate" type="text/plain" href="llms-full.txt" title="AI 검색용 전체 본문(llms-full.txt)">\n'
+           '<link rel="alternate" type="application/json" href="leak-faq.json" title="누수 FAQ 구조화 데이터(JSON)">\n'
+           '<link rel="sitemap" type="application/xml" href="sitemap.xml">')
+    src = re.sub(r'<link rel="alternate" type="text/plain" href="llms\.txt"[\s\S]*?<link rel="sitemap"[^>]*>', lambda _: alt, src, count=1)
+    if 'href="llms-full.txt"' not in src:
+        src = src.replace("</head>", alt + "\n</head>", 1)
+
     with open(path, "w", encoding="utf-8") as f:
         f.write(src)
+    write_llms_full(md)
     print("index.html: FAQ %d개, 본문 %d자" % (len(items), len(body)))
 
 

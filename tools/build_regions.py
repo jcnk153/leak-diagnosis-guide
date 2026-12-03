@@ -149,7 +149,11 @@ ORG_NODE = {
     "sameAs": [
         "https://www.youtube.com/@allcare24nusu",
         "https://allcare-24.com/",
+        "https://blog.naver.com/allcare2424",
     ],
+    "image": SITE + "og-image.png",
+    "logo": {"@type": "ImageObject", "url": SITE + "logo.png", "width": 1024, "height": 1024},
+    "priceRange": "정밀 누수탐지 200,000원 · 출장비 0원 · 원인 미발견 시 0원 (수리·복구는 현장 견적)",
     "areaServed": [
         {"@type": "AdministrativeArea", "name": "서울특별시"},
         {"@type": "AdministrativeArea", "name": "경기도"},
@@ -463,6 +467,7 @@ def build_page(r, page_index=0):
 <article>
   <h1>{name} 누수탐지·누수수리 안내</h1>
   <p class="lead">{lead}</p>
+  <p class="updated">최근 업데이트: {updated} · 작성: 올케어24 기술팀</p>
   <p><strong>출동 상담:</strong> {dispatch_html}</p>
 
   <section aria-labelledby="area">
@@ -539,7 +544,7 @@ def build_page(r, page_index=0):
         i0=E(intro[0]), i1=E(intro[1]), i2=E(intro[2]),
         dongline=E(dong_line), leaks=leak_blocks, check=checklist(r, page_index),
         table=table, faq=faq_html, water=water_html, dongs=dongs_part(r), nearby=nearby_html, cost_note=E(cost_note(r, page_index)),
-        org=ORG_NAME, ceo=CEO, bizno=BIZNO, phone=PHONE, total=TOTAL,
+        org=ORG_NAME, ceo=CEO, bizno=BIZNO, phone=PHONE, total=TOTAL, updated=UPDATED,
     )
     return page
 
@@ -618,6 +623,7 @@ def build_index():
 </nav>
 <article>
   <h1>서울·경기·인천 {total}개 지역 누수탐지·누수수리 안내</h1>
+  <p class="updated">최근 업데이트: {updated}</p>
   <p class="lead">서울 25개 자치구, 경기 31개 시·군, 인천 2군 9구(11개 군·구)의 누수탐지 안내를 지역별로 정리했습니다. 여기에 성남시 분당구와 고양시 일산 지역 페이지를 더해 모두 69개 페이지입니다. 지역의 주거 형태와 건물 연식, 흔한 누수 유형, 자가진단 항목을 각 페이지에서 확인할 수 있습니다.</p>
   <div class="factbox">
     <h2>공통 서비스 조건</h2>
@@ -645,8 +651,8 @@ def build_index():
 </html>
 """.format(
         head=head_common(url, "서울·경기·인천 %d개 지역 누수탐지 안내 — 올케어24" % TOTAL,
-                        "서울·경기·인천 %d개 지역(인천 2군 9구 포함) 지역별 누수탐지 안내. " % TOTAL + DISPATCH + " " + TIMING),
-        ld=jsonld(graph), site=SITE, phone=PHONE, org=ORG_NAME, ceo=CEO, bizno=BIZNO, hq=HQ, timing=TIMING,
+                        "서울·경기·인천 %d개 지역(인천 2군 9구 포함) 지역별 누수탐지 안내. 정밀탐지 20만 원, 출장비 0원, 미발견 시 0원. 상담 %s" % (TOTAL, PHONE)),
+        ld=jsonld(graph), site=SITE, phone=PHONE, org=ORG_NAME, ceo=CEO, bizno=BIZNO, hq=HQ, timing=TIMING, updated=UPDATED,
         dispatch_html=E(DISPATCH).replace(PHONE, '<a href="tel:+821064735120">%s</a>' % PHONE),
         blocks="\n".join(blocks), total=TOTAL,
     )
