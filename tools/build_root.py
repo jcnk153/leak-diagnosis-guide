@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""README.md -> 루트 index.html 본문 생성기.
+"""GUIDE_SOURCE.md(옛 README 원문) -> 루트 index.html 본문 생성기.
 
 - README.md 를 원본으로 삼아 루트 index.html 의 <main> 본문을 다시 만든다.
   (README 와 공개 페이지 내용이 어긋나지 않게 하기 위함)
@@ -184,7 +184,7 @@ def write_llms_full(md):
 
 
 def main():
-    md = open(os.path.join(BASE_DIR, "README.md"), encoding="utf-8").read()
+    md = open(os.path.join(BASE_DIR, "GUIDE_SOURCE.md"), encoding="utf-8").read()
     path = os.path.join(BASE_DIR, "index.html")
     src = open(path, encoding="utf-8").read()
 

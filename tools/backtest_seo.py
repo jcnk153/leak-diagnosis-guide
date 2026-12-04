@@ -74,7 +74,7 @@ def score(name, value, detail):
 
 
 # ------------------------------------------------------------------ 자료 읽기
-md = read("README.md")
+md = read("GUIDE_SOURCE.md")
 faq_md = re.findall(r"^### Q(\d+)\. (.+?)\n\n(.+?)(?=\n\n### |\n\n---|\Z)", md[md.find("## 10."):], re.S | re.M)
 short_answers = re.findall(r"^> \*\*짧은 답\*\*: (.+)$", md, re.M)
 faq_json = json.loads(read("leak-faq.json"))["faq"]
@@ -202,7 +202,7 @@ if not cases:
     todo.append("고객 동의를 받은 실제 현장 기록이 0건 (사용자 자료 필요)")
 
 # ------------------------------------------------------------------ 5. 업체 정보 일치(저장소 안)
-public = ["README.md", "index.html", "llms.txt", "leak-faq.json", "region/index.html"] + \
+public = ["GUIDE_SOURCE.md", "index.html", "llms.txt", "leak-faq.json", "region/index.html"] + \
     [os.path.relpath(p, BASE) for p in region_files]
 nap_bad = []
 for p in public:
