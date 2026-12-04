@@ -69,7 +69,7 @@ for path in region_pages:
         errors.append("파싱 실패 %s: %s" % (slug, e))
         continue
     raw = open(path, encoding="utf-8").read()
-    if "경기도 광명시 소하로 190, A동 812호" not in raw or "30분 내 출동 가능" not in raw or "기사 출발" not in raw or not soup.select_one('a[href="tel:+821064735120"]'):
+    if "경기도 광명시 소하로 190, A동 812호" not in raw or "30분 내 기사 출발" not in raw or "기사 출발" not in raw or not soup.select_one('a[href="tel:+821064735120"]'):
         errors.append("%s: 대표번호·본점·출동 안내 누락" % slug)
 
     # JSON-LD
