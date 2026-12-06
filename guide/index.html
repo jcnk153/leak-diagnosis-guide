@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>누수 자가점검 가이드 | 유형·계량기·장비·층간누수·상가 — 올케어24</title>
+<meta name="description" content="누수를 직접 확인하는 순서를 주제별로 정리했습니다. 유형별 자가진단, 계량기 5분 테스트, 누수탐지 장비 원리, 층간 누수 대응, 상가·오피스텔 점검까지 5개 가이드로 안내합니다.">
+<link rel="canonical" href="https://jcnk153.github.io/leak-diagnosis-guide/guide/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="올케어24">
+<meta property="og:title" content="누수 자가점검 가이드 | 유형·계량기·장비·층간누수·상가 — 올케어24">
+<meta property="og:description" content="누수를 직접 확인하는 순서를 주제별로 정리했습니다. 유형별 자가진단, 계량기 5분 테스트, 누수탐지 장비 원리, 층간 누수 대응, 상가·오피스텔 점검까지 5개 가이드로 안내합니다.">
+<meta property="og:url" content="https://jcnk153.github.io/leak-diagnosis-guide/guide/">
+<meta property="og:image" content="https://jcnk153.github.io/leak-diagnosis-guide/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://jcnk153.github.io/leak-diagnosis-guide/og-image.png">
+<style>
+  :root { color-scheme: light dark; }
+  body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; line-height:1.75; color:#1b1b1f; background:#fff; }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 20px 80px; }
+  h1,h2,h3,h4 { line-height:1.3; margin:1.8em 0 .6em; }
+  h1 { font-size:1.8rem; border-bottom:2px solid #1f6feb; padding-bottom:.3em; }
+  h2 { font-size:1.35rem; border-bottom:1px solid #e5e7eb; padding-bottom:.25em; }
+  table { border-collapse:collapse; width:100%; margin:1em 0; font-size:.95rem; display:block; overflow-x:auto; }
+  th,td { border:1px solid #d8dee4; padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#f6f8fa; }
+  code { background:#f3f4f6; padding:.15em .35em; border-radius:4px; font-size:.9em; }
+  pre { background:#f6f8fa; padding:14px; overflow-x:auto; border-radius:8px; }
+  pre code { background:none; padding:0; }
+  blockquote { margin:1em 0; padding:.6em 1em; border-left:4px solid #1f6feb; background:#f6f8fa; }
+  a { color:#1f6feb; }
+  footer { max-width:860px; margin:0 auto; padding:0 20px 40px; font-size:.85rem; color:#57606a; }
+  @media (prefers-color-scheme: dark) {
+    body { background:#0d1117; color:#e6edf3; }
+    th { background:#161b22; } th,td { border-color:#30363d; }
+    code, pre, blockquote { background:#161b22; }
+    h2 { border-color:#30363d; }
+  }
+  .official-contact { border:2px solid #1f6feb; border-radius:8px; padding:12px 16px; margin:18px 0 8px; background:#f6f8fa; }
+  .official-contact p { margin:0 0 .4em; }
+  .official-contact ul { margin:0; padding-left:1.2em; }
+  .toplinks { margin:14px 0 0; font-size:.95rem; }
+  @media (prefers-color-scheme: dark) {
+    .official-contact { background:#161b22; }
+  }
+
+  header.site { max-width:860px; margin:0 auto; padding:18px 20px 0; font-size:.9rem; }
+  header.site nav { display:flex; flex-wrap:wrap; gap:.4em .9em; align-items:center; }
+  header.site a { text-decoration:none; }
+  .breadcrumb { max-width:860px; margin:0 auto; padding:10px 20px 0; font-size:.85rem; color:#57606a; }
+  .breadcrumb ol { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:.35em; }
+  .breadcrumb li+li::before { content:"›"; margin-right:.35em; color:#8b949e; }
+  .lead { font-size:1.05rem; }
+  .factbox { border:1px solid #1f6feb; border-radius:8px; padding:14px 16px; margin:1.2em 0; background:#f6f8fa; }
+  .factbox h2 { border:none; margin-top:0; font-size:1.1rem; }
+  .factbox ul { margin:.4em 0 0; padding-left:1.2em; }
+  .dongs { font-size:.95rem; color:#57606a; }
+  .area-links ul, .region-index ul { list-style:none; padding-left:0; }
+  .area-links li { margin:.3em 0; }
+  .region-index { columns:2; column-gap:2em; }
+  .region-index li { margin:.25em 0; break-inside:avoid; }
+  @media (max-width:520px) { .region-index { columns:1; } }
+  h3 { font-size:1.05rem; }
+  .faq h3 { margin-bottom:.25em; }
+  .faq p { margin-top:0; }
+  table caption { text-align:left; font-weight:600; padding:.3em 0; }
+  @media (prefers-color-scheme: dark) {
+    .factbox { background:#161b22; }
+    .breadcrumb, .dongs { color:#8b949e; }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "Organization",
+        "LocalBusiness",
+        "HomeAndConstructionBusiness"
+      ],
+      "@id": "https://jcnk153.github.io/leak-diagnosis-guide/#organization",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "KR",
+        "addressRegion": "경기도",
+        "addressLocality": "광명시",
+        "streetAddress": "소하로 190, A동 812호"
+      },
+      "name": "올케어24",
+      "url": "https://jcnk153.github.io/leak-diagnosis-guide/",
+      "founder": {
+        "@type": "Person",
+        "name": "장철주"
+      },
+      "representative": {
+        "@type": "Person",
+        "name": "장철주"
+      },
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "사업자등록번호",
+        "value": "398-51-01117"
+      },
+      "telephone": "+82-10-6473-5120",
+      "taxID": "398-51-01117",
+      "sameAs": [
+        "https://www.youtube.com/@allcare24nusu",
+        "https://allcare-24.com/",
+        "https://blog.naver.com/allcare2424"
+      ],
+      "image": "https://jcnk153.github.io/leak-diagnosis-guide/og-image.png",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://jcnk153.github.io/leak-diagnosis-guide/logo.png",
+        "width": 1024,
+        "height": 1024
+      },
+      "priceRange": "정밀 누수탐지 200,000원 · 출장비 0원 · 원인 미발견 시 0원 (수리·복구는 현장 견적)",
+      "areaServed": [
+        {
+          "@type": "AdministrativeArea",
+          "name": "서울특별시"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "경기도"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "인천광역시"
+        }
+      ],
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "+82-10-6473-5120",
+          "contactType": "customer service",
+          "areaServed": "KR",
+          "availableLanguage": [
+            "ko"
+          ]
+        }
+      ],
+      "description": "본점: 경기도 광명시 소하로 190, A동 812호. 지금 010-6473-5120으로 연락 주시면 서울·경기·인천의 출동 가능 권역에서 접수 후 30분 내 기사 출발을 목표로 합니다. 30분은 접수 후 기사가 출발하는 시간이며 현장 도착 시간이 아닙니다. 배편이 필요한 도서 지역과 수도권 외 지역의 방문 일정은 상담 시 확인합니다."
+    },
+    {
+      "@type": "CollectionPage",
+      "@id": "https://jcnk153.github.io/leak-diagnosis-guide/guide/#webpage",
+      "url": "https://jcnk153.github.io/leak-diagnosis-guide/guide/",
+      "name": "누수 자가점검 가이드 | 유형·계량기·장비·층간누수·상가 — 올케어24",
+      "description": "누수를 직접 확인하는 순서를 주제별로 정리했습니다. 유형별 자가진단, 계량기 5분 테스트, 누수탐지 장비 원리, 층간 누수 대응, 상가·오피스텔 점검까지 5개 가이드로 안내합니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-06",
+      "dateModified": "2026-12-06",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://jcnk153.github.io/leak-diagnosis-guide/#website",
+        "url": "https://jcnk153.github.io/leak-diagnosis-guide/",
+        "name": "올케어24 누수 자료"
+      },
+      "publisher": {
+        "@id": "https://jcnk153.github.io/leak-diagnosis-guide/#organization"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://jcnk153.github.io/leak-diagnosis-guide/guide/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://jcnk153.github.io/leak-diagnosis-guide/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "누수 자가점검 가이드",
+          "item": "https://jcnk153.github.io/leak-diagnosis-guide/guide/"
+        }
+      ]
+    },
+    {
+      "@type": "ItemList",
+      "@id": "https://jcnk153.github.io/leak-diagnosis-guide/guide/#list",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "누수 유형별 자가진단: 증상으로 원인 계통 좁히기",
+          "url": "https://jcnk153.github.io/leak-diagnosis-guide/guide/leak-types/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "계량기로 누수 확인하는 방법: 5분 테스트와 별침 읽는 법",
+          "url": "https://jcnk153.github.io/leak-diagnosis-guide/guide/meter-check/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "누수탐지 장비 5종과 원리: 무엇을 찾고 어디까지 알 수 있나",
+          "url": "https://jcnk153.github.io/leak-diagnosis-guide/guide/detection-equipment/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 4,
+          "name": "층간 누수 대응 체크리스트: 발견 당일부터 협의까지",
+          "url": "https://jcnk153.github.io/leak-diagnosis-guide/guide/upstairs-checklist/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 5,
+          "name": "상가·오피스텔 누수: 영업 중 점검과 공용 배관 확인",
+          "url": "https://jcnk153.github.io/leak-diagnosis-guide/guide/commercial-leak/"
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site">
+  <nav aria-label="주요 메뉴">
+    <a href="https://jcnk153.github.io/leak-diagnosis-guide/">올케어24 누수 자료</a>
+    <a href="https://jcnk153.github.io/leak-diagnosis-guide/region/">지역별 누수 안내 69개 지역</a>
+    <a href="https://jcnk153.github.io/leak-diagnosis-guide/guide/">누수 자가점검 가이드</a>
+    <a href="tel:+821064735120">상담 010-6473-5120</a>
+  </nav>
+</header>
+<main>
+<nav class="breadcrumb" aria-label="현재 위치">
+  <ol>
+    <li><a href="https://jcnk153.github.io/leak-diagnosis-guide/">홈</a></li>
+    <li aria-current="page">누수 자가점검 가이드</li>
+  </ol>
+</nav>
+<article>
+  <h1>누수 자가점검 가이드</h1>
+  <p class="lead">누수를 직접 확인하는 순서를 주제별로 정리했습니다. 유형별 자가진단, 계량기 5분 테스트, 누수탐지 장비 원리, 층간 누수 대응, 상가·오피스텔 점검까지 5개 가이드로 안내합니다.</p>
+  <p class="updated">최근 업데이트: 2026-12-06 · 작성: 올케어24 기술팀</p>
+<div class="official-contact"><p><strong>올케어24 출동 상담</strong> <a href="tel:+821064735120">010-6473-5120</a></p><p>정밀 누수탐지 20만 원 · 출장비 0원 · 원인 미발견 시 0원 · 2년 무상 A/S</p></div>
+  <section aria-labelledby="order">
+    <h2 id="order">이 순서로 보면 빠릅니다</h2>
+    <ol>
+      <li><a href="https://jcnk153.github.io/leak-diagnosis-guide/guide/leak-types/">누수 유형별 자가진단</a>으로 원인 계통을 좁힙니다.</li>
+      <li><a href="https://jcnk153.github.io/leak-diagnosis-guide/guide/meter-check/">계량기 5분 테스트</a>로 급수 계통인지 확인합니다.</li>
+      <li><a href="https://jcnk153.github.io/leak-diagnosis-guide/guide/upstairs-checklist/">층간 누수 체크리스트</a>로 기록과 협의를 준비합니다.</li>
+      <li><a href="https://jcnk153.github.io/leak-diagnosis-guide/guide/detection-equipment/">탐지 장비 안내</a>로 현장에서 무엇을 확인하는지 압니다.</li>
+      <li><a href="https://jcnk153.github.io/leak-diagnosis-guide/guide/commercial-leak/">상가·오피스텔 점검</a>은 영업 중 확인 순서를 따릅니다.</li>
+    </ol>
+  </section>
+  <section aria-labelledby="list">
+    <h2 id="list">가이드 5종</h2>
+    <ul>
+<li><h3><a href="https://jcnk153.github.io/leak-diagnosis-guide/guide/leak-types/">누수 유형별 자가진단: 증상으로 원인 계통 좁히기</a></h3><p>누수는 배관 이름보다 ‘언제 물이 나는지’로 먼저 나누면 절반이 정리됩니다. 물을 쓰지 않을 때도 새는지, 쓸 때만 새는지, 비가 올 때만 새는지 세 가지만 확인해도 원인 후보가 급수·난방·배수·방수·결로로 갈립니다…</p></li><li><h3><a href="https://jcnk153.github.io/leak-diagnosis-guide/guide/meter-check/">계량기로 누수 확인하는 방법: 5분 테스트와 별침 읽는 법</a></h3><p>계량기 테스트는 누수 여부를 집에서 확인하는 가장 빠른 방법입니다. 수도꼭지를 모두 잠근 상태에서 계량기의 작은 눈금(별침)이 움직이면 물이 어딘가로 새고 있다는 뜻입니다. 다만 이 방법으로 알 수 있는 것은 급수·…</p></li><li><h3><a href="https://jcnk153.github.io/leak-diagnosis-guide/guide/detection-equipment/">누수탐지 장비 5종과 원리: 무엇을 찾고 어디까지 알 수 있나</a></h3><p>누수탐지 장비는 한 가지로 모든 누수를 찾지 못합니다. 급수는 청음과 가스 추적, 난방은 열화상과 공압, 배수는 내시경이 주로 쓰입니다. 장비마다 잘 보는 대상과 한계가 달라서, 증상에 맞춰 조합할 때 개구 범위를 …</p></li><li><h3><a href="https://jcnk153.github.io/leak-diagnosis-guide/guide/upstairs-checklist/">층간 누수 대응 체크리스트: 발견 당일부터 협의까지</a></h3><p>층간 누수는 원인 확인보다 기록이 먼저입니다. 물이 새는 상태에서 사진과 시간을 남겨 두면 원인 배관을 확인할 때도, 이후 비용을 협의할 때도 근거가 됩니다. 아래 체크리스트는 발견 당일부터 원인 확인, 협의까지 순…</p></li><li><h3><a href="https://jcnk153.github.io/leak-diagnosis-guide/guide/commercial-leak/">상가·오피스텔 누수: 영업 중 점검과 공용 배관 확인</a></h3><p>상가와 오피스텔은 주거와 구조가 다릅니다. 여러 점포가 배수관을 함께 쓰고, 영업 시간이 제각각이며, 천장 안에 급배수·냉난방 배관이 모여 있습니다. 그래서 원인을 찾을 때는 ‘어느 배관이 공용인지’와 ‘언제 물을 …</p></li>    </ul>
+  </section>
+</article>
+</main>
+<footer>
+  <p>올케어24 · 대표 장철주 · 사업자등록번호 398-51-01117 · 경기도 광명시 소하로 190, A동 812호 · 상담 010-6473-5120</p>
+  <p>이 문서는 누수 자가점검과 정밀탐지 기준을 공개하는 기술 자료입니다. CC BY 4.0.</p>
+</footer>
+</body>
+</html>
