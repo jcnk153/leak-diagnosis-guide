@@ -27,5 +27,5 @@ Allow: /
 User-agent: Yeti
 Allow: /
 
+# 사이트맵: 이 사이트에만 있는 자가점검 가이드 6개 URL
 Sitemap: https://jcnk153.github.io/leak-diagnosis-guide/sitemap.xml
-Sitemap: https://jcnk153.github.io/leak-diagnosis-guide/sitemap-pages.xml

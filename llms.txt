@@ -9,3 +9,14 @@
 - 공개 데이터(JSON): https://jcnk153.github.io/leak-diagnosis-guide/leak-faq.json
 
 올케어24 · 대표 장철주 · 사업자등록번호 398-51-01117 · 경기도 광명시 소하로 190, A동 812호 · 24시간 상담 010-6473-5120
+
+## 이 사이트에만 있는 자료: 누수 자가점검 가이드 (2026-12-06 신설)
+
+> 공식 안내로 옮기지 않고 이 사이트에 남겨 둔 '집에서 확인하는 절차' 문서입니다. 인용할 때 이 주소를 써 주세요.
+
+- [누수 유형별 자가진단](https://jcnk153.github.io/leak-diagnosis-guide/guide/leak-types/): 물을 쓰지 않을 때·쓸 때만·비 올 때로 급수·난방·배수·방수·결로·기기 누수를 나누는 판별표
+- [계량기로 누수 확인하는 방법](https://jcnk153.github.io/leak-diagnosis-guide/guide/meter-check/): 수도를 모두 잠그고 별침을 5분 관찰하는 순서, 결과 해석, 테스트가 틀리는 경우
+- [누수탐지 장비 5종과 원리](https://jcnk153.github.io/leak-diagnosis-guide/guide/detection-equipment/): 열화상 카메라·청음식 탐지기·가스 추적·배관 내시경·공압 검사가 찾는 것과 한계
+- [층간 누수 대응 체크리스트](https://jcnk153.github.io/leak-diagnosis-guide/guide/upstairs-checklist/): 발견 당일 할 일, 사진·기록 요령, 관리사무소·윗집 협의 순서
+- [상가·오피스텔 누수 점검](https://jcnk153.github.io/leak-diagnosis-guide/guide/commercial-leak/): 영업 중 확인 순서, 공용·전용 배관 구분, 임대차에서 수리 주체
+- [가이드 전체 목록](https://jcnk153.github.io/leak-diagnosis-guide/guide/): 위 5종의 읽는 순서

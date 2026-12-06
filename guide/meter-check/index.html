@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>계량기 누수 확인 5분 테스트 | 별침 보는 법과 결과 해석 — 올케어24</title>
+<meta name="description" content="수도를 모두 잠그고 계량기 별침을 5분간 보는 것만으로 급수 계통 누수를 확인할 수 있습니다. 준비물, 순서, 결과 해석표, 계량기가 없는 경우와 테스트가 틀리는 이유까지 정리했습니다.">
+<link rel="canonical" href="https://jcnk153.github.io/leak-diagnosis-guide/guide/meter-check/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="올케어24">
+<meta property="og:title" content="계량기 누수 확인 5분 테스트 | 별침 보는 법과 결과 해석 — 올케어24">
+<meta property="og:description" content="수도를 모두 잠그고 계량기 별침을 5분간 보는 것만으로 급수 계통 누수를 확인할 수 있습니다. 준비물, 순서, 결과 해석표, 계량기가 없는 경우와 테스트가 틀리는 이유까지 정리했습니다.">
+<meta property="og:url" content="https://jcnk153.github.io/leak-diagnosis-guide/guide/meter-check/">
+<meta property="og:image" content="https://jcnk153.github.io/leak-diagnosis-guide/og-image.png">
+<meta property="og:image:width" content="2400">
+<meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="올케어24 누수 자가점검 가이드">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://jcnk153.github.io/leak-diagnosis-guide/og-image.png">
+<meta name="twitter:title" content="계량기 누수 확인 5분 테스트 | 별침 보는 법과 결과 해석 — 올케어24">
+<meta name="twitter:description" content="수도를 모두 잠그고 계량기 별침을 5분간 보는 것만으로 급수 계통 누수를 확인할 수 있습니다. 준비물, 순서, 결과 해석표, 계량기가 없는 경우와 테스트가 틀리는 이유까지 정리했습니다.">
+<meta name="author" content="올케어24">
+<style>
+  :root { color-scheme: light dark; }
+  body { margin:0; font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", sans-serif; line-height:1.75; color:#1b1b1f; background:#fff; }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 20px 80px; }
+  h1,h2,h3,h4 { line-height:1.3; margin:1.8em 0 .6em; }
+  h1 { font-size:1.8rem; border-bottom:2px solid #1f6feb; padding-bottom:.3em; }
+  h2 { font-size:1.35rem; border-bottom:1px solid #e5e7eb; padding-bottom:.25em; }
+  table { border-collapse:collapse; width:100%; margin:1em 0; font-size:.95rem; display:block; overflow-x:auto; }
+  th,td { border:1px solid #d8dee4; padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#f6f8fa; }
+  code { background:#f3f4f6; padding:.15em .35em; border-radius:4px; font-size:.9em; }
+  pre { background:#f6f8fa; padding:14px; overflow-x:auto; border-radius:8px; }
+  pre code { background:none; padding:0; }
+  blockquote { margin:1em 0; padding:.6em 1em; border-left:4px solid #1f6feb; background:#f6f8fa; }
+  a { color:#1f6feb; }
+  footer { max-width:860px; margin:0 auto; padding:0 20px 40px; font-size:.85rem; color:#57606a; }
+  @media (prefers-color-scheme: dark) {
+    body { background:#0d1117; color:#e6edf3; }
+    th { background:#161b22; } th,td { border-color:#30363d; }
+    code, pre, blockquote { background:#161b22; }
+    h2 { border-color:#30363d; }
+  }
+  .official-contact { border:2px solid #1f6feb; border-radius:8px; padding:12px 16px; margin:18px 0 8px; background:#f6f8fa; }
+  .official-contact p { margin:0 0 .4em; }
+  .official-contact ul { margin:0; padding-left:1.2em; }
+  .toplinks { margin:14px 0 0; font-size:.95rem; }
+  @media (prefers-color-scheme: dark) {
+    .official-contact { background:#161b22; }
+  }
+
+  header.site { max-width:860px; margin:0 auto; padding:18px 20px 0; font-size:.9rem; }
+  header.site nav { display:flex; flex-wrap:wrap; gap:.4em .9em; align-items:center; }
+  header.site a { text-decoration:none; }
+  .breadcrumb { max-width:860px; margin:0 auto; padding:10px 20px 0; font-size:.85rem; color:#57606a; }
+  .breadcrumb ol { list-style:none; margin:0; padding:0; display:flex; flex-wrap:wrap; gap:.35em; }
+  .breadcrumb li+li::before { content:"›"; margin-right:.35em; color:#8b949e; }
+  .lead { font-size:1.05rem; }
+  .factbox { border:1px solid #1f6feb; border-radius:8px; padding:14px 16px; margin:1.2em 0; background:#f6f8fa; }
+  .factbox h2 { border:none; margin-top:0; font-size:1.1rem; }
+  .factbox ul { margin:.4em 0 0; padding-left:1.2em; }
+  .dongs { font-size:.95rem; color:#57606a; }
+  .area-links ul, .region-index ul { list-style:none; padding-left:0; }
+  .area-links li { margin:.3em 0; }
+  .region-index { columns:2; column-gap:2em; }
+  .region-index li { margin:.25em 0; break-inside:avoid; }
+  @media (max-width:520px) { .region-index { columns:1; } }
+  h3 { font-size:1.05rem; }
+  .faq h3 { margin-bottom:.25em; }
+  .faq p { margin-top:0; }
+  table caption { text-align:left; font-weight:600; padding:.3em 0; }
+  @media (prefers-color-scheme: dark) {
+    .factbox { background:#161b22; }
+    .breadcrumb, .dongs { color:#8b949e; }
+  }
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": [
+        "Organization",
+        "LocalBusiness",
+        "HomeAndConstructionBusiness"
+      ],
+      "@id": "https://allcare-24.com/#organization",
+      "address": {
+        "@type": "PostalAddress",
+        "addressCountry": "KR",
+        "addressRegion": "경기도",
+        "addressLocality": "광명시",
+        "streetAddress": "소하로 190, A동 812호"
+      },
+      "name": "올케어24",
+      "url": "https://allcare-24.com/",
+      "founder": {
+        "@type": "Person",
+        "name": "장철주"
+      },
+      "representative": {
+        "@type": "Person",
+        "name": "장철주"
+      },
+      "identifier": {
+        "@type": "PropertyValue",
+        "propertyID": "사업자등록번호",
+        "value": "398-51-01117"
+      },
+      "telephone": "+82-10-6473-5120",
+      "taxID": "398-51-01117",
+      "sameAs": [
+        "https://www.youtube.com/@allcare24nusu",
+        "https://blog.naver.com/allcare2424",
+        "https://jcnk153.github.io/leak-diagnosis-guide/"
+      ],
+      "image": "https://jcnk153.github.io/leak-diagnosis-guide/og-image.png",
+      "logo": {
+        "@type": "ImageObject",
+        "url": "https://jcnk153.github.io/leak-diagnosis-guide/logo.png",
+        "width": 1024,
+        "height": 1024
+      },
+      "priceRange": "정밀 누수탐지 200,000원 · 출장비 0원 · 원인 미발견 시 0원 (수리·복구는 현장 견적)",
+      "areaServed": [
+        {
+          "@type": "AdministrativeArea",
+          "name": "서울특별시"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "경기도"
+        },
+        {
+          "@type": "AdministrativeArea",
+          "name": "인천광역시"
+        }
+      ],
+      "contactPoint": [
+        {
+          "@type": "ContactPoint",
+          "telephone": "+82-10-6473-5120",
+          "contactType": "customer service",
+          "areaServed": "KR",
+          "availableLanguage": [
+            "ko"
+          ]
+        }
+      ],
+      "description": "본점: 경기도 광명시 소하로 190, A동 812호. 지금 010-6473-5120으로 연락 주시면 서울·경기·인천의 출동 가능 권역에서 접수 후 30분 내 기사 출발을 목표로 합니다. 30분은 접수 후 기사가 출발하는 시간이며 현장 도착 시간이 아닙니다. 배편이 필요한 도서 지역과 수도권 외 지역의 방문 일정은 상담 시 확인합니다."
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://jcnk153.github.io/leak-diagnosis-guide/guide/meter-check/#webpage",
+      "url": "https://jcnk153.github.io/leak-diagnosis-guide/guide/meter-check/",
+      "name": "계량기 누수 확인 5분 테스트 | 별침 보는 법과 결과 해석 — 올케어24",
+      "description": "수도를 모두 잠그고 계량기 별침을 5분간 보는 것만으로 급수 계통 누수를 확인할 수 있습니다. 준비물, 순서, 결과 해석표, 계량기가 없는 경우와 테스트가 틀리는 이유까지 정리했습니다.",
+      "inLanguage": "ko-KR",
+      "datePublished": "2026-12-06",
+      "dateModified": "2026-12-06",
+      "isPartOf": {
+        "@type": "WebSite",
+        "@id": "https://allcare-24.com/#website",
+        "url": "https://allcare-24.com/",
+        "name": "올케어24"
+      },
+      "publisher": {
+        "@id": "https://allcare-24.com/#organization"
+      },
+      "breadcrumb": {
+        "@id": "https://jcnk153.github.io/leak-diagnosis-guide/guide/meter-check/#breadcrumb"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://jcnk153.github.io/leak-diagnosis-guide/guide/meter-check/#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "홈",
+          "item": "https://jcnk153.github.io/leak-diagnosis-guide/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "누수 자가점검 가이드",
+          "item": "https://jcnk153.github.io/leak-diagnosis-guide/guide/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "계량기로 누수 확인하는 방법",
+          "item": "https://jcnk153.github.io/leak-diagnosis-guide/guide/meter-check/"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://jcnk153.github.io/leak-diagnosis-guide/guide/meter-check/#faq",
+      "inLanguage": "ko-KR",
+      "isPartOf": {
+        "@id": "https://jcnk153.github.io/leak-diagnosis-guide/guide/meter-check/#webpage"
+      },
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "계량기 별침이 5분 동안 조금 움직였어요. 누수인가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "급수 계통에서 물이 조금 흐르고 있다는 뜻입니다. 변기 물탱크나 수도꼭지의 미세 누수가 흔한 원인이라 그 두 곳을 먼저 확인하고, 그대로면 상담해 주세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "계량기가 어디 있는지 모르겠습니다.",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "아파트·오피스텔은 복도나 계단실 계량기함, 단독주택은 대문 옆이나 외벽에 있는 경우가 많습니다. 찾기 어려우면 관리사무소나 건물주에게 위치를 확인하세요."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "아파트인데 계량기함이 잠겨 있습니다.",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "관리사무소에 세대 계량기 확인을 요청하세요. 계량기를 임의로 분해하면 요금 산정에 문제가 생길 수 있습니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "별침이 안 움직이는데 아래층 천장이 젖습니다.",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "급수 계통 누수가 아니라는 뜻입니다. 화장실 사용 직후에만 젖으면 배수관, 보일러 압력이 떨어지면 난방 배관, 비 온 뒤에만 젖으면 방수층을 확인해야 합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "테스트는 몇 분이 적당한가요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "5분이면 대부분 확인되지만, 아주 작은 누수는 10분 이상 관찰해야 보입니다. 사진 두 장을 비교하면 판단이 더 정확합니다."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "계량기 테스트 후 바로 불러도 되나요?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "별침이 계속 움직이면 급수 밸브를 잠그고 010-6473-5120으로 연락 주세요. 출동 가능 권역에서 접수 후 30분 내 기사 출발을 목표로 안내하며, 정밀 누수탐지 20만 원·출장비 0원·원인 미발견 시 0원입니다."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<header class="site">
+  <nav aria-label="주요 메뉴">
+    <a href="https://allcare-24.com/qa/">올케어24 공식 안내</a>
+    <a href="https://allcare-24.com/area/">지역별 누수 안내 69개 지역</a>
+    <a href="https://jcnk153.github.io/leak-diagnosis-guide/guide/">누수 자가점검 가이드</a>
+    <a href="tel:+821064735120">상담 010-6473-5120</a>
+  </nav>
+</header>
+<main>
+<nav class="breadcrumb" aria-label="현재 위치">
+  <ol>
+    <li><a href="https://allcare-24.com/qa/">홈</a></li>
+    <li><a href="https://jcnk153.github.io/leak-diagnosis-guide/guide/">누수 자가점검 가이드</a></li>
+    <li aria-current="page">계량기로 누수 확인하는 방법</li>
+  </ol>
+</nav>
+<article>
+  <h1>계량기로 누수 확인하는 방법: 5분 테스트와 별침 읽는 법</h1>
+  <p class="lead">계량기 테스트는 누수 여부를 집에서 확인하는 가장 빠른 방법입니다. 수도꼭지를 모두 잠근 상태에서 계량기의 작은 눈금(별침)이 움직이면 물이 어딘가로 새고 있다는 뜻입니다. 다만 이 방법으로 알 수 있는 것은 급수·온수 계통뿐이라, 결과를 어떻게 해석하느냐가 중요합니다. 10분만 투자해 아래 순서대로 확인해 보세요.</p>
+  <p class="updated">최근 업데이트: 2026-12-06 · 작성: 올케어24 기술팀</p>
+<div class="official-contact"><p><strong>올케어24 출동 상담</strong> <a href="tel:+821064735120">010-6473-5120</a></p><p>정밀 누수탐지 20만 원 · 출장비 0원 · 원인 미발견 시 0원 · 2년 무상 A/S</p></div>
+  <p class="dnote">이 문서는 올케어24 자료 사이트(jcnk153.github.io/leak-diagnosis-guide)에서 공개하는 기술 자료입니다. 공식 안내와 상담 접수는 <a href="https://allcare-24.com/">allcare-24.com</a>에서도 확인하실 수 있습니다.</p>
+<section aria-labelledby="what">
+<h2 id="what">계량기 테스트로 알 수 있는 것과 알 수 없는 것</h2>
+<p>계량기는 급수 계통으로 들어온 물의 양을 재는 장치입니다. 그래서 테스트로 확인되는 것은 ‘수도관에서 새는 물’입니다.</p><table><caption>알 수 있는 것 / 없는 것</caption><thead><tr><th scope="col">구분</th><th scope="col">내용</th></tr></thead><tbody><tr><td>알 수 있다</td><td>급수관·온수관 누수, 변기 물탱크처럼 계량기를 거치는 기기 누수</td></tr><tr><td>알 수 있다</td><td>누수가 의심되는데 물 사용량이 늘었는지 여부</td></tr><tr><td>알 수 없다</td><td>난방 배관 누수(순환수라 계량기를 거치지 않음)</td></tr><tr><td>알 수 없다</td><td>배수관 누수(수압이 걸리지 않음)</td></tr><tr><td>알 수 없다</td><td>방수층·외벽·창틀 누수, 결로</td></tr></tbody></table><p>즉 별침이 멈춰 있어도 누수가 없지는 않습니다. 배수·난방·방수는 다른 방법으로 확인해야 합니다.</p>
+</section>
+<section aria-labelledby="prepare">
+<h2 id="prepare">준비물과 시간</h2>
+<ul><li>10분 정도의 시간(5분 관찰 + 확인 시간)</li><li>휴대폰 손전등 또는 작은 손전등</li><li>계량기 눈금을 찍을 휴대폰 카메라</li><li>메모할 종이와 펜(시간, 눈금, 움직임 기록)</li></ul><p>계량기함 열쇠가 필요한 아파트도 있습니다. 세대 계량기가 계단실·복도에 있으면 바로 열 수 있지만, 지하 공용 계량기함처럼 잠겨 있는 경우에는 관리사무소에 요청해야 합니다.</p>
+</section>
+<section aria-labelledby="steps">
+<h2 id="steps">5분 테스트 순서</h2>
+<ol><li><strong>모든 수도를 잠급니다.</strong> 주방·욕실·세면대·샤워기·세탁기 급수 밸브까지 확인합니다.</li><li><strong>물을 쓰는 기기를 멈춥니다.</strong> 정수기, 얼음정수기, 가습기, 식기세척기, 세탁기는 급수를 쓰므로 잠시 꺼 두세요.</li><li><strong>보일러를 잠시 끕니다.</strong> 난방 중 자동 보충이 일어나면 계량기가 움직일 수 있습니다.</li><li><strong>계량기 표시창의 작은 바늘(별침)을 찾고 사진을 찍습니다.</strong> 큰 숫자보다 작은 눈금의 움직임을 보는 것이 핵심입니다.</li><li><strong>5분간 별침을 보지 않고 기다린 뒤 다시 확인합니다.</strong> 그 사이 물을 쓰지 않았는지도 함께 확인하세요.</li><li><strong>첫 사진과 두 번째 사진을 비교합니다.</strong> 별침이 움직였으면 급수 계통 누수입니다.</li></ol><p>5분이 짧게 느껴지면 10분으로 늘려도 됩니다. 다만 관찰하는 동안 다른 사람이 물을 쓰면 결과가 달라지므로, 가족에게 미리 알려 두세요.</p>
+</section>
+<section aria-labelledby="dial">
+<h2 id="dial">별침(작은 눈금) 읽는 법</h2>
+<p>계량기 앞면에는 큰 숫자와 함께 작은 원형 눈금이 여러 개 있습니다. 이 작은 바늘이 조금이라도 돌면 물이 흐르고 있다는 뜻입니다.</p><ul><li>가장 작은 단위 눈금(별침)이 움직이는지 먼저 봅니다. 이 바늘은 아주 적은 양의 물에도 반응합니다.</li><li>별침이 한 바퀴 도는 동안의 물의 양은 계량기마다 다릅니다. 표시창에 적힌 단위(L, 0.1㎥ 등)를 함께 확인하세요.</li><li>별침이 눈에 띄게 돌면 변기·수도꼭지의 작은 누수일 수 있으니, 변기 물탱크와 수도꼭지를 먼저 확인합니다.</li><li>별침이 아주 천천히 움직이면 눈으로 놓치기 쉽습니다. 사진 두 장을 비교하거나, 10분 이상 간격을 두고 다시 확인하세요.</li></ul><p>계량기 종류에 따라 표시 방식이 달라서, 사진을 찍어 두면 상담할 때 정확하게 설명할 수 있습니다.</p>
+</section>
+<section aria-labelledby="result">
+<h2 id="result">결과 해석표</h2>
+<table><caption>별침 움직임에 따른 해석</caption><thead><tr><th scope="col">별침 상태</th><th scope="col">해석</th><th scope="col">다음에 할 일</th></tr></thead><tbody><tr><td>5분 동안 전혀 움직이지 않음</td><td>급수 계통 누수 가능성 낮음</td><td>배수·난방·방수·결로 항목을 확인</td></tr><tr><td>아주 조금, 천천히 움직임</td><td>변기 물탱크·수도꼭지 미세 누수 가능성</td><td>변기 물탱크 내부와 수도꼭지를 확인</td></tr><tr><td>계속 일정하게 움직임</td><td>급수관 또는 온수관 누수 가능성</td><td>누수 위치를 기록하고 상담</td></tr><tr><td>빠르게 계속 돌아감</td><td>배관 파손 등 큰 누수 가능성</td><td>급수 밸브를 잠그고 즉시 상담</td></tr></tbody></table>
+</section>
+<section aria-labelledby="where">
+<h2 id="where">세대 계량기는 어디에 있나요?</h2>
+<p>계량기 위치는 건물 형태에 따라 다릅니다. 찾지 못하면 관리사무소나 건물주에게 확인하세요.</p><table><caption>건물 형태별 계량기 위치</caption><thead><tr><th scope="col">건물</th><th scope="col">흔한 위치</th></tr></thead><tbody><tr><td>아파트</td><td>복도·계단실 계량기함, 세대 현관 옆, 지하 EPS실</td></tr><tr><td>오피스텔</td><td>복도 끝 공용 계량기함, 세대 내부(일부)</td></tr><tr><td>단독·다가구</td><td>대문 옆 노출 계량기, 지하 또는 외벽</td></tr><tr><td>상가</td><td>점포 뒤편, 공용 계단실, 지하 기계실</td></tr></tbody></table><p>공용 계량기함이 잠겨 있으면 무리해서 열지 말고 관리사무소에 요청하세요. 계량기 자체를 분해하면 요금 산정에 문제가 생길 수 있습니다.</p>
+</section>
+<section aria-labelledby="false">
+<h2 id="false">테스트가 틀리는 경우: 별침이 움직였는데 누수가 아닐 때</h2>
+<p>아래 기기들이 켜져 있으면 별침이 움직입니다. 테스트 전에 반드시 확인하세요.</p><ul><li>보일러 자동 보충(난방 중 압력이 떨어져 물이 보충되는 경우)</li><li>정수기·얼음정수기(주기적으로 물을 받아 감)</li><li>가습기, 식기세척기, 세탁기(예약 운전 포함)</li><li>변기 물탱크의 볼탭이 계속 물을 채우는 경우</li><li>수도꼭지·샤워기의 미세한 물방울</li><li>외부 수도(화단·주차장) 사용</li></ul><p>반대로 별침이 완전히 멈춰 있어도 아래 유형은 계량기에 잡히지 않습니다. 난방 배관은 순환수라 계량기를 거치지 않고, 배수관은 수압이 걸리지 않으며, 방수·결로는 배관과 무관합니다.</p>
+</section>
+<section aria-labelledby="record">
+<h2 id="record">기록해 두면 좋은 다섯 가지</h2>
+<ol><li>테스트한 날짜와 시간</li><li>처음 찍은 별침 사진과 5~10분 뒤 사진</li><li>그 사이 물을 쓴 사람이 있는지 여부</li><li>젖은 위치와 범위(아래층 천장, 벽, 마루 등)</li><li>수도요금이 평소보다 늘었는지</li></ol><p>이 다섯 가지만 정리해 두면 상담할 때 원인을 빠르게 좁힐 수 있습니다.</p>
+</section>
+<section aria-labelledby="after">
+<h2 id="after">별침이 멈췄는데도 물이 샌다면</h2>
+<p>급수 계통이 아니라는 뜻이므로 확인 순서를 바꿉니다.</p><table><caption>별침이 멈춘 뒤 확인할 항목</caption><thead><tr><th scope="col">증상</th><th scope="col">확인할 것</th></tr></thead><tbody><tr><td>화장실 사용 직후에만 젖음</td><td>배수관 이음부·트랩</td></tr><tr><td>보일러 압력이 떨어짐</td><td>난방 배관·분배기</td></tr><tr><td>비 온 뒤에만 젖음</td><td>방수층·외벽·창틀</td></tr><tr><td>환기하면 마름</td><td>결로(단열·환기)</td></tr><tr><td>변기에서 물소리</td><td>물탱크 볼탭(계량기에 잡힐 수도 있음)</td></tr></tbody></table><p>유형별 확인 항목은 <a href="../leak-types/">누수 유형별 자가진단</a>에 표로 정리했습니다.</p>
+</section>
+
+</article>
+<article>
+  <section class="faq" aria-labelledby="faq">
+    <h2 id="faq">자주 묻는 질문</h2>
+<h3>계량기 별침이 5분 동안 조금 움직였어요. 누수인가요?</h3>
+<p>급수 계통에서 물이 조금 흐르고 있다는 뜻입니다. 변기 물탱크나 수도꼭지의 미세 누수가 흔한 원인이라 그 두 곳을 먼저 확인하고, 그대로면 상담해 주세요.</p>
+<h3>계량기가 어디 있는지 모르겠습니다.</h3>
+<p>아파트·오피스텔은 복도나 계단실 계량기함, 단독주택은 대문 옆이나 외벽에 있는 경우가 많습니다. 찾기 어려우면 관리사무소나 건물주에게 위치를 확인하세요.</p>
+<h3>아파트인데 계량기함이 잠겨 있습니다.</h3>
+<p>관리사무소에 세대 계량기 확인을 요청하세요. 계량기를 임의로 분해하면 요금 산정에 문제가 생길 수 있습니다.</p>
+<h3>별침이 안 움직이는데 아래층 천장이 젖습니다.</h3>
+<p>급수 계통 누수가 아니라는 뜻입니다. 화장실 사용 직후에만 젖으면 배수관, 보일러 압력이 떨어지면 난방 배관, 비 온 뒤에만 젖으면 방수층을 확인해야 합니다.</p>
+<h3>테스트는 몇 분이 적당한가요?</h3>
+<p>5분이면 대부분 확인되지만, 아주 작은 누수는 10분 이상 관찰해야 보입니다. 사진 두 장을 비교하면 판단이 더 정확합니다.</p>
+<h3>계량기 테스트 후 바로 불러도 되나요?</h3>
+<p>별침이 계속 움직이면 급수 밸브를 잠그고 010-6473-5120으로 연락 주세요. 출동 가능 권역에서 접수 후 30분 내 기사 출발을 목표로 안내하며, 정밀 누수탐지 20만 원·출장비 0원·원인 미발견 시 0원입니다.</p>
+  </section>
+  <section aria-labelledby="related">
+    <h2 id="related">함께 보면 좋은 안내</h2>
+    <nav class="area-links" aria-label="관련 안내">
+      <ul>
+<li><a href="https://jcnk153.github.io/leak-diagnosis-guide/guide/leak-types/">누수 유형별 자가진단</a></li><li><a href="https://jcnk153.github.io/leak-diagnosis-guide/guide/detection-equipment/">누수탐지 장비 5종과 원리</a></li><li><a href="https://jcnk153.github.io/leak-diagnosis-guide/guide/upstairs-checklist/">층간 누수 대응 체크리스트</a></li><li><a href="https://allcare-24.com/qa/">누수 자가진단 전체 안내(계량기 5분 테스트 포함)</a></li><li><a href="https://allcare-24.com/guide/">수도요금 감면·비용 기준 (공식 사이트)</a></li><li><a href="https://allcare-24.com/area/gwanak/">서울 관악구 누수탐지 안내</a></li>      </ul>
+    </nav>
+  </section>
+</article>
+</main>
+<footer>
+  <p>올케어24 · 대표 장철주 · 사업자등록번호 398-51-01117 · 경기도 광명시 소하로 190, A동 812호 · 상담 010-6473-5120</p>
+  <p>이 문서는 누수 자가점검과 정밀탐지 기준을 공개하는 기술 자료입니다. CC BY 4.0.</p>
+</footer>
+</body>
+</html>
