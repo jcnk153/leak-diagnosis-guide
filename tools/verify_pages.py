@@ -186,7 +186,8 @@ for path in region_pages:
         bad_phone_pages.append((slug, phones - {PHONE}))
     if BIZNO not in raw:
         missing_bizno.append(slug)
-    if "최고" in raw or "1위" in raw:
+    _raw_sup = raw.replace("최고고도지구", "")  # 도시계획 법정 용어(국토계획법 고도지구)는 광고 표현이 아님
+    if "최고" in _raw_sup or "1위" in _raw_sup:
         warns.append("%s: 최상급 표현" % slug)
 
     # 중복률 계산용 본문
