@@ -410,3 +410,107 @@ LOCAL["anseong"] = {
               "ordinance_url": "https://www.law.go.kr/LSW/ordinInfoP.do?ordinSeq=1953435",
               "office_url": "https://www.anseong.go.kr/depart/contents.do?mId=0708030300"},
 }
+
+# ---- 2026-12-08 (고유 문장 비율 하위 5곳 중 자료 없는 곳: 도봉구·서초구·중랑구·동작구·김포시)
+LOCAL["dobong"] = {
+    "checked": "2026-12-08",
+    "facts": [
+        ("2026년 7월 1일 기준 도봉구 주택 147,832호 가운데 아파트가 65,938호(44.6%), 다세대주택이 62,352호(42.2%)로 두 유형이 비슷하게 많습니다.",
+         "https://www.dobong.go.kr/Contents.asp?code=10009544", "도봉구청 위치/기본현황"),
+        ("2025년 주택총조사 기준 도봉구의 지은 지 30년 이상 된 주택은 54,015호로 전체의 49.1%이며, 서울 평균(29.9%)보다 크게 높습니다.",
+         "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1YL202004&conn_path=I2", "KOSIS 노후주택비율"),
+        ("2026년 7월 1일 기준 도봉구 면적 20.84㎢ 가운데 녹지지역이 49.8%로 주거지역(41.8%)보다 넓습니다.",
+         "https://www.dobong.go.kr/Contents.asp?code=10009544", "도봉구청 위치/기본현황"),
+        ("도봉구청 재건축 추진현황(2026년 8월 수정)에는 1987~1991년에 준공된 창동주공 17·18·19·4단지, 방학신동아1단지 등 아파트 9곳이 올라 있습니다.",
+         "https://www.dobong.go.kr/Contents.asp?code=10010110", "도봉구청 재건축정비사업 추진현황"),
+        ("도봉제2구역 재개발(299세대)은 2025년 12월 준공인가를 받았고, 쌍문·방학·창동 일대 7곳은 신속통합기획 재개발을 추진 중입니다(2026년 7월 수정 기준).",
+         "https://www.dobong.go.kr/Contents.asp?code=10010114", "도봉구청 재개발정비사업 추진현황"),
+    ],
+    "water": {"office": "서울아리수본부 북부수도사업소", "tel": "02-3146-3200", "area": "노원구·강북구·도봉구",
+              "ordinance": SEOUL_ORD[0], "ordinance_url": SEOUL_ORD[1]},
+}
+
+LOCAL["seocho"] = {
+    "checked": "2026-12-08",
+    "facts": [
+        ("2026년 1월 1일 기준 서초구 주택은 137,545호이며, 아파트가 88,801호로 64.56%를 차지합니다.",
+         "https://www.seocho.go.kr/site/seocho/05/10505010000002015062601.jsp", "서초구청 구정기본현황"),
+        ("같은 기준일에 연립·다세대주택은 29,517호(21.45%), 단독주택은 19,277호(13.97%)입니다.",
+         "https://www.seocho.go.kr/site/seocho/05/10505010000002015062601.jsp", "서초구청 구정기본현황"),
+        ("2025년 기준 서초구의 30년 이상 노후주택은 31,420호로 전체 주택의 22.9%이며, 서울 평균 29.9%보다 낮습니다.",
+         "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1YL202004&conn_path=I2", "KOSIS 국가데이터처 노후주택비율(시도/시/군/구)"),
+        ("서초동·반포동 일대 서초아파트지구는 1976년 8월 21일 건설부고시 제131호로 처음 지정된 아파트지구입니다.",
+         "https://urban.seoul.go.kr/UpisArchive/DATA/PM/pdf/11650TTC202408290007/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C_%EC%A0%9C2025-48%ED%98%B8_%EA%B3%A0%EC%8B%9C.pdf", "서울특별시고시 제2025-48호"),
+        ("2025년 1월 23일 서울시 고시로 서초동 1315 일대 서초진흥아파트 재건축 계획이 615세대에서 857세대로 정해졌습니다.",
+         "https://urban.seoul.go.kr/UpisArchive/DATA/PM/pdf/11650TTC202408290007/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C_%EC%A0%9C2025-48%ED%98%B8_%EA%B3%A0%EC%8B%9C.pdf", "서울특별시고시 제2025-48호"),
+    ],
+    "water": {"office": "서울아리수본부 강남수도사업소", "tel": "02-3146-4700", "area": "서초구·강남구",
+              "ordinance": SEOUL_ORD[0], "ordinance_url": SEOUL_ORD[1]},
+}
+
+LOCAL["jungnang"] = {
+    "checked": "2026-12-08",
+    "facts": [
+        ("중랑구 주택은 2026년 7월 1일 기준 121,888호이며, 이 가운데 아파트가 62,293호로 50%를 차지합니다.",
+         "https://www.jungnang.go.kr/portal/main/contents.do?menuNo=200453", "중랑구청 기본현황(일반현황)"),
+        ("같은 기준일에 다세대주택 35,948호(30%), 일반주택 19,216호(16%), 연립주택 4,431호(4%)로 아파트가 아닌 주택도 절반입니다.",
+         "https://www.jungnang.go.kr/portal/main/contents.do?menuNo=200453", "중랑구청 기본현황(일반현황)"),
+        ("2025년 통계로 중랑구의 30년 이상 노후주택은 29,252호, 비율은 23.7%로 서울 평균 29.9%보다 낮습니다.",
+         "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1YL202004&conn_path=I2", "KOSIS 노후주택비율(시도/시/군/구), 국가데이터처"),
+        ("2026년 9월 30일 기준 중랑구 모아타운 사업 대상지는 면목동·중화동·망우동·묵동·신내동 일대 17곳입니다.",
+         "https://www.jungnang.go.kr/portal/main/contents.do?menuNo=201365", "중랑구청 모아타운사업 추진현황"),
+        ("2026년 9월 30일 기준 중랑구에서는 공공재개발 2곳, 민간재개발(신속통합기획) 5곳, 역세권 재개발 2곳이 추진 중입니다.",
+         "https://www.jungnang.go.kr/portal/main/contents.do?menuNo=201355", "중랑구청 주택재개발사업 추진현황"),
+    ],
+    "water": {"office": "서울아리수본부 동부수도사업소", "tel": "02-3146-2600", "area": "성동구·광진구·중랑구·동대문구",
+              "ordinance": SEOUL_ORD[0], "ordinance_url": SEOUL_ORD[1]},
+}
+
+LOCAL["dongjak"] = {
+    "checked": "2026-12-08",
+    "facts": [
+        ("2025년 주택총조사(11월 1일 기준)에서 동작구 주택 12만 1,447호 가운데 아파트가 6만 9,379호로 57.1%입니다. 서울 전체 아파트 비율 60.7%보다 조금 낮습니다.",
+         "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1JU1501&conn_path=I2",
+         "국가데이터처 KOSIS 주택총조사 「주택의 종류별 주택」"),
+        ("같은 2025년 조사에서 동작구 다세대주택은 3만 3,820호(27.8%), 단독주택은 1만 2,236호(10.1%)이고, 단독주택 중 다가구주택이 8,194호입니다.",
+         "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1JU1501&conn_path=I2",
+         "국가데이터처 KOSIS 주택총조사 「주택의 종류별 주택」"),
+        ("2025년 기준 동작구에서 지은 지 30년 이상 된 노후주택은 3만 5,820호로 전체의 29.5%입니다. 서울 평균 29.9%와 비슷한 수준입니다.",
+         "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1YL202004&conn_path=I2",
+         "국가데이터처 KOSIS 「노후주택비율(시도/시/군/구)」"),
+        ("서울시 재정비촉진지구 현황(2025년 기준)에 따르면 동작구에는 노량진(70만 4,278.5㎡)과 흑석(90만 1,991.0㎡) 두 곳의 주거지형 재정비촉진지구가 있습니다.",
+         "https://news.seoul.go.kr/citybuild/archives/516748",
+         "서울특별시 재정비촉진지구 현황"),
+        ("흑석재정비촉진지구는 2006년 10월 19일 서울특별시고시 제2006-357호로 지정되었고, 2025년 7월 31일 흑석2구역 계획 변경이 고시되었습니다.",
+         "https://www.eum.go.kr/web/gs/gv/gvGosiDet.jsp?seq=617704",
+         "토지이음 고시정보(서울특별시 고시 제2025-426호)"),
+    ],
+    "water": {"office": "서울아리수본부 남부수도사업소", "tel": "02-3146-4400", "area": "영등포구·동작구·관악구·금천구",
+              "ordinance": SEOUL_ORD[0], "ordinance_url": SEOUL_ORD[1]},
+}
+
+LOCAL["gimpo"] = {
+    "checked": "2026-12-08",
+    "facts": [
+        ("2025년 주택총조사 기준 김포시 주택 174,631호 가운데 아파트가 145,119호(83.1%)로, 경기도 평균 72.6%보다 비중이 높습니다.",
+         "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1JU1501&conn_path=I2", "국가데이터처 주택총조사(KOSIS) 주택의 종류별 주택"),
+        ("같은 2025년 조사에서 김포시 단독주택은 13,538호(7.8%), 연립주택과 다세대주택은 합쳐 15,042호(8.6%)입니다.",
+         "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1JU1501&conn_path=I2", "국가데이터처 주택총조사(KOSIS) 주택의 종류별 주택"),
+        ("2025년 기준 김포시의 지은 지 30년 이상 된 노후주택은 12,881호로 전체의 7.4%이며, 경기도 평균 20.7%보다 낮습니다.",
+         "https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1YL202004&conn_path=I2", "국가데이터처 주택총조사(KOSIS) 노후주택비율"),
+        ("김포한강신도시는 장기동·운양동·구래동·마산동 일원 10,865,251㎡에 56,653호 규모로, 2006년 12월부터 2017년 11월까지 조성되었습니다.",
+         "https://www.gimpo.go.kr/portal/contents.do?key=1551", "김포시청 한강신도시 사업개요"),
+        ("김포한강2 공공주택지구는 2024년 7월 31일 국토교통부 고시 제2024-405호로 지정되었으며, 51,540호 규모로 2038년 준공이 계획되어 있습니다.",
+         "https://www.gimpo.go.kr/portal/contents.do?key=11406", "김포시청 김포한강2 공공주택지구 안내"),
+    ],
+    "water": {"office": "김포시 맑은물사업본부 수도과", "tel": "031-5186-4405 (누수감면 담당 031-5186-4434)", "area": "김포시",
+              "target": "수용가의 고의·과실이 없고 지하나 벽체에 묻힌 수도관에서 누수가 생긴 경우",
+              "exclude": "손괴로 인한 누수, 같은 위치의 누수로 이미 감면받은 경우, 연간 2회를 넘는 감면",
+              "rate": "누수 발생 월 직전 3개월 평균 사용량을 초과한 누수량의 50퍼센트 감면, 누수가 생긴 달과 다음 달(최대 연속 2개월) 요금에 한정",
+              "deadline": "",
+              "docs": "누수복구공사를 마친 뒤 수도사용료 조정신청서(시행규칙 별지 제14호서식) 제출, 공사 영수증·세금계산서 또는 누수공사확인서(별지 제14호의2서식)와 공사 전·중·후 현장사진 첨부(시청 안내 기준)",
+              "ordinance": "김포시 수도급수 조례 제28조제5항·제6항, 같은 시행규칙 제20조제4항·제5항",
+              "ordinance_url": "https://www.law.go.kr/ordinInfoP.do?ordinSeq=2189259",
+              "office_url": "https://www.gimpo.go.kr/water/selectBbsNttView.do?bbsNo=303&deleteAt=N&key=2344&nttNo=139574"},
+}
+
