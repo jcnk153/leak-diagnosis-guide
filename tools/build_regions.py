@@ -27,7 +27,7 @@ import local_facts
 SITE = "https://jcnk153.github.io/leak-diagnosis-guide/"
 ORG_ID = SITE + "#organization"
 SITE_ID = SITE + "#website"
-UPDATED = "2026-12-10"
+UPDATED = "2026-12-11"
 FIRST_PUBLISHED = "2026-12-01"
 NEW_AREAS = {"incheon-jemulpo", "incheon-yeongjong", "incheon-seohae", "incheon-geomdan"}
 
