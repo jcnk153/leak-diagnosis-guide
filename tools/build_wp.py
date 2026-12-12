@@ -47,7 +47,7 @@ def new_url(old_path):
 def rewrite_links(fragment, page_old_url):
     def rep(m):
         attr, q, href = m.group(1), m.group(2), html.unescape(m.group(3))
-        if href.startswith(('tel:', 'mailto:', '#')):
+        if href.startswith(('tel:', 'sms:', 'mailto:', '#')):
             if href.startswith('tel:'):
                 href = 'tel:01064735120'
             return f'{attr}={q}{html.escape(href, quote=True)}{q}'

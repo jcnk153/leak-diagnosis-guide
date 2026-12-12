@@ -34,7 +34,7 @@ def plain(md_text):
 
 
 def fix_href(url):
-    if url.startswith(("http://", "https://", "#", "tel:", "mailto:")):
+    if url.startswith(("http://", "https://", "#", "tel:", "sms:", "mailto:")):
         return url
     # 저장소 안 파일: 공개 사이트에 있는 파일은 상대경로, 없는 파일은 GitHub 로
     if url in ("leak-faq.json", "llms.txt", "region/", "LICENSE"):
@@ -176,7 +176,7 @@ def write_llms_full(md):
             "> 정밀 누수탐지 20만 원 · 출장비 0원 · 원인 미발견 시 0원 · 2년 무상 A/S · 서울·경기·인천 접수 후 30분 내 기사 출발 기준(도착 시간 아님)\n"
             "> 원문: %s · 요약 안내문: %sllms.txt · 데이터: %sleak-faq.json · 최근 업데이트: %s\n\n" % (SITE, SITE, SITE, BR.UPDATED))
     body = re.sub(r"\]\((#[^)]+)\)", lambda m: "](" + SITE + m.group(1) + ")", md)
-    body = re.sub(r"\]\((?!https?:|tel:|mailto:|#)([^)]+)\)", lambda m: "](" + SITE + m.group(1) + ")", body)
+    body = re.sub(r"\]\((?!https?:|tel:|sms:|mailto:|#)([^)]+)\)", lambda m: "](" + SITE + m.group(1) + ")", body)
     regions = "\n".join("- [%s 누수탐지·누수수리](%sregion/%s/)" % (r["name"], SITE, r["slug"]) for r in BR.REGIONS)
     out = (head + body.rstrip() + "\n\n## 지역별 누수 안내 페이지\n\n" + regions + "\n"
            + BR.llms_region_sections() + "\n")
