@@ -42,19 +42,19 @@ def card(slug, name, full, dongs):
 def build(h):
     cards = ''.join(card(*a) for a in h['areas'])
     names = h['short']
-    faq = [(f'{names} 출장비와 정밀 누수탐지 비용은 얼마인가요?', '상담·출장비는 0원이고 정밀 누수탐지는 20만 원입니다. 원인을 찾지 못하면 탐지비를 받지 않으며, 수리비는 원인 확인 뒤 견적으로 먼저 안내합니다.'),
+    faq = [(f'{names} 출장비와 정밀 누수탐지 비용은 얼마인가요?', '상담·출장비는 0원이고 정밀 누수탐지는 0원입니다. 수리비는 원인 확인 뒤 견적으로 먼저 안내하고, 견적에 동의하신 뒤에만 받습니다.'),
            ('얼마나 빨리 와 주나요?', '서울·경기·인천 출동 권역은 접수 후 30분 내 기사 출발을 목표로 합니다. 도착 시간은 앞선 일정과 교통 상황을 확인한 뒤 안내하며, 도착 시간을 보장하는 뜻은 아닙니다.'),
            ('누수로 늘어난 수도요금은 지역마다 다르게 감면되나요?', '네. 감면 대상·비율·기한이 지역 조례마다 다릅니다. 지역 카드의 상세 페이지에서 관할 기관과 기준을 확인하세요.'),
            ('아랫집 천장 피해는 보험으로 처리할 수 있나요?', '가입한 보험에 일상생활배상책임 특약이 있으면 아랫집 피해 복구비가 보상될 수 있습니다. 내 집 수리비는 이 특약 대상이 아니며, 보상 여부는 약관과 보험사 심사에 따릅니다. 소견서·견적서·작업 전·중·후 사진은 무상으로 발급합니다.'),
-           ('수리 후 보증은 어떻게 되나요?', '올케어24가 시공한 부위는 시공 완료 후 2년 동안 무상 A/S를 받으실 수 있습니다.')]
+           ('수리 후 보증은 어떻게 되나요?', '올케어24가 시공한 부위는 시공 완료 후 1년 동안 무상 A/S를 받으실 수 있습니다.')]
     fq = ''.join(f'<h3>{q}</h3><p>{a}</p>' for q, a in faq)
     inner = (CSS + '<nav class="ac24-crumb" aria-label="현재 위치"><ol><li><a href="https://allcare-24.com/">홈</a></li>'
              f'<li><a href="https://allcare-24.com/area/">지역별 누수 안내</a></li><li aria-current="page">{h["name"]}</li></ol></nav>'
              f'<article><div class="ac24-sw-hero"><span class="ac24-sw-badge">{h["badge"]}</span>'
-             f'<h1>{names} 누수탐지, <strong>원인 못 찾으면 탐지비 0원</strong></h1>'
+             f'<h1>{names} 누수탐지, <strong>정밀 탐지비 0원</strong></h1>'
              f'<p class="lead">{h["lead"]} 바닥부터 뜯지 않고 열화상·가스 추적·청음·내시경 장비로 누수 지점을 먼저 찾아 필요한 부분만 고칩니다. 접수 후 30분 내 기사 출발을 목표로 합니다.</p>'
-             '<ul class="ac24-sw-pills"><li><b>출장비 0원</b>현장 무료 방문</li><li><b>탐지비 20만 원</b>원인 미발견 시 0원</li>'
-             '<li><b>2년 무상 A/S</b>시공 완료 후</li><li><b>보험 서류 발급</b>소견서·견적서·사진</li></ul>'
+             '<ul class="ac24-sw-pills"><li><b>출장비 0원</b>현장 무료 방문</li><li><b>탐지비 0원</b>정밀 누수탐지 무료</li>'
+             '<li><b>1년 무상 A/S</b>시공 완료 후</li><li><b>보험 서류 발급</b>소견서·견적서·사진</li></ul>'
              '<div class="ac24-sw-btns"><a class="call" href="tel:01064735120">24시간 전화 상담 010-6473-5120</a>'
              '<a class="sms" href="sms:01064735120">사진 보내고 무료 상담</a></div></div>'
              '<p class="updated">최근 업데이트: 2026-12-05 · 작성·검수: 올케어24 대표 장철주</p>'
@@ -62,8 +62,8 @@ def build(h):
              '<p>지역별 주택 통계와 수도요금 감면 창구를 공식 자료로 정리했습니다(확인일과 출처는 각 항목에 표시).</p>'
              f'<div class="ac24-sw-grid">{cards}</div></section>'
              f'<section aria-labelledby="hub-price"><h2 id="hub-price">{names} 누수탐지 비용과 보증은 어떻게 되나요?</h2><table><caption>올케어24 요금·보증({names} 동일)</caption><tbody>'
-             '<tr><th scope="row">상담·출장비</th><td>0원 (24시간 접수)</td></tr><tr><th scope="row">정밀 누수탐지</th><td>20만 원 (원인을 못 찾으면 0원)</td></tr>'
-             '<tr><th scope="row">배관 수리·방수</th><td>탐지 후 서면 견적</td></tr><tr><th scope="row">사후 관리</th><td>시공 완료 후 2년 무상 A/S</td></tr>'
+             '<tr><th scope="row">상담·출장비</th><td>0원 (24시간 접수)</td></tr><tr><th scope="row">정밀 누수탐지</th><td>0원</td></tr>'
+             '<tr><th scope="row">배관 수리·방수</th><td>탐지 후 서면 견적</td></tr><tr><th scope="row">사후 관리</th><td>시공 완료 후 1년 무상 A/S</td></tr>'
              '<tr><th scope="row">보험 청구 서류</th><td>누수 원인 소견서, 상세 견적서, 작업 전·중·후 사진 무상 발급</td></tr></tbody></table></section>'
              f'<section class="faq" aria-labelledby="faq"><h2 id="faq">{names} 고객 자주 묻는 질문</h2>{fq}</section>'
              f'<section aria-labelledby="more"><h2 id="more">함께 보면 좋은 안내</h2><ul><li><a href="{S}area/">서울·경기·인천 69개 지역별 누수탐지 안내</a></li>'
@@ -72,8 +72,8 @@ def build(h):
     areas = '|'.join(a[2] for a in h['areas'])
     attrs = f' data-ac24-kind="service" data-crumb="{h["name"]}" data-crumb-parent="지역별 누수 안내|/area/" data-service="{names} 누수탐지" data-areas="{areas}"'
     return dict(slug=h['slug'], title=f'{names} 누수탐지', menu_order=999,
-                seo_title=f'{names} 누수탐지 | 출장 0원·못 찾으면 0원 | 올케어24',
-                description=f'{names} 아랫집 천장·화장실·보일러 누수탐지. 출장비 0원, 정밀탐지 20만 원(못 찾으면 0원), 2년 무상 A/S, 보험 서류 발급, 지역별 수도요금 감면 창구 안내.',
+                seo_title=f'{names} 누수탐지 | 출장·정밀탐지 0원 | 올케어24',
+                description=f'{names} 아랫집 천장·화장실·보일러 누수탐지. 출장비 0원, 정밀탐지 0원, 1년 무상 A/S, 보험 서류 발급, 지역별 수도요금 감면 창구 안내.',
                 content='<!-- wp:html -->\n<div class="ac24-sub"' + attrs + '>' + HEAD + inner + FOOT + '</div>\n<!-- /wp:html -->')
 
 

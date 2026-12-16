@@ -83,7 +83,7 @@ def sub_footer():
     return ('<footer class="ac24-business"><p><a href="https://allcare-24.com/">올케어24 홈</a> · <a href="https://allcare-24.com/area/">지역별 누수 안내</a> · '
             '<a href="https://allcare-24.com/qa/">누수 질문과 답</a> · <a href="https://jcnk153.github.io/leak-diagnosis-guide/leak-faq.json">공개 데이터(JSON)</a></p>'
             '<p><strong>올케어24</strong>, 대표 장철주 · 사업자등록번호 398-51-01117<br>경기도 광명시 소하로 190, A동 812호 · 24시간 연중무휴 상담 ' + TEL + '</p>'
-            '<p>정밀 누수탐지 20만 원 · 상담·출장비 0원 · 원인 미발견 시 0원 · 시공 후 2년 무상 A/S</p></footer>')
+            '<p>정밀 누수탐지 0원 · 상담·출장비 0원 · 시공 부위 1년 무상 A/S</p></footer>')
 
 
 def breadcrumb(items):
@@ -157,7 +157,7 @@ def build():
     nq = len(re.findall(r'<h3[^>]*>\s*Q\d+\.', art))
     title = f'누수 자가진단·정밀탐지 기준과 자주 묻는 질문 {nq}가지 | 올케어24'
     desc = (f'수도요금 급증, 아랫집 천장 얼룩, 보일러 압력 저하 등 누수 증상별 자가진단, 탐지 장비와 절차, 비용·보험·책임 질문 {nq}가지. '
-            '정밀탐지 20만 원, 출장비 0원, 미발견 시 0원.')
+            '정밀탐지 0원, 출장비 0원.')
     inner = breadcrumb([('홈', SITE), ('누수 질문과 답', None)]) + qa_fix(rewrite_links(clean_article(art), OLD))
     pages.append(dict(path='', slug='qa', parent='', title=h1, seo_title=title, description=desc,
                       content=wrap(inner, 'qa'), kind='qa', old_url=OLD, new_url=QA))

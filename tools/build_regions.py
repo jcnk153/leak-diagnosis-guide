@@ -27,7 +27,7 @@ import local_facts
 SITE = "https://jcnk153.github.io/leak-diagnosis-guide/"
 ORG_ID = SITE + "#organization"
 SITE_ID = SITE + "#website"
-UPDATED = "2026-12-15"
+UPDATED = "2026-12-16"
 FIRST_PUBLISHED = "2026-12-01"
 NEW_AREAS = {"incheon-jemulpo", "incheon-yeongjong", "incheon-seohae", "incheon-geomdan"}
 
@@ -91,13 +91,13 @@ def ordered(items):
 
 
 def page_title(r):
-    return "%s 누수탐지·누수수리 | 정밀탐지 20만 원, 출장비 0원 — 올케어24" % r["name"]
+    return "%s 누수탐지·누수수리 | 정밀탐지 0원, 출장비 0원 — 올케어24" % r["name"]
 
 
 def meta_desc(r):
     d = r["dongs"][0]
     return ("%s 누수, 원인부터 찾습니다. %s 등 %s 아파트·다세대·상가 누수를 열화상·청음·가스 추적으로 확인. "
-            "정밀탐지 20만 원, 출장비 0원, 미발견 시 0원. 상담 %s" % (r["name"], d, r["name"], PHONE))
+            "정밀탐지 0원, 출장비 0원. 상담 %s" % (r["name"], d, r["name"], PHONE))
 
 
 # ---------------------------------------------------------------- CSS
@@ -155,7 +155,7 @@ ORG_NODE = {
     ],
     "image": SITE + "og-image.png",
     "logo": {"@type": "ImageObject", "url": SITE + "logo.png", "width": 1024, "height": 1024},
-    "priceRange": "정밀 누수탐지 200,000원 · 출장비 0원 · 원인 미발견 시 0원 (수리·복구는 현장 견적)",
+    "priceRange": "정밀 누수탐지 0원 · 출장비 0원 (수리·복구는 현장 견적)",
     "areaServed": [
         {"@type": "AdministrativeArea", "name": "서울특별시"},
         {"@type": "AdministrativeArea", "name": "경기도"},
@@ -249,11 +249,11 @@ def checklist(r, page_index):
 
 
 COST_NOTES = [
-    ("{name} 현장에서도 탐지비는 20만 원, 출장비 0원, 원인 미발견 시 0원 조건이 그대로 적용됩니다. "
+    ("{name} 현장에서도 탐지비는 0원, 출장비 0원 조건이 그대로 적용됩니다. "
      "{name} 수리·배관 교체·방수 비용만 작업 범위와 자재에 따라 달라지므로 현장 확인 후 서면 견적으로 확정하고, 견적서에 없는 추가 비용은 청구하지 않습니다."),
-    ("{name} 출장 기준 정밀 누수탐지는 20만 원이고 출장비는 받지 않습니다. "
-     "{name}에서 원인을 찾지 못하면 탐지비도 0원이며, 수리 범위는 현장 확인 후 서면 견적으로만 확정합니다."),
-    ("{name}도 정밀 누수탐지 20만 원, 출장비 0원, 원인 미발견 시 0원으로 동일하게 안내합니다. "
+    ("{name} 출장 기준 정밀 누수탐지는 0원이고 출장비는 받지 않습니다. "
+     "{name}에서도 수리 범위는 현장 확인 후 서면 견적으로만 확정하고, 수리비는 견적에 동의하신 뒤에만 받습니다."),
+    ("{name}도 정밀 누수탐지 0원, 출장비 0원으로 동일하게 안내합니다. "
      "{name} 수리·복구는 범위와 자재에 따라 금액이 달라지니 견적서를 받은 뒤 진행 여부를 정하시면 됩니다."),
 ]
 
@@ -436,10 +436,10 @@ def build_page(r, page_index=0):
         ("서비스 지역", area_label(r)),
         ("출동", dispatch_text(r)),
         ("본점", HQ),
-        ("정밀 누수탐지", "20만 원"),
+        ("정밀 누수탐지", "0원"),
         ("출장비", "0원"),
-        ("원인 미발견 시", "0원 (누수 원인을 찾지 못하면 탐지비를 받지 않습니다)"),
-        ("A/S", "2년 무상 A/S"),
+        ("수리비", "견적에 동의하신 뒤에만 받습니다"),
+        ("A/S", "1년 무상 A/S"),
         ("주력 작업", "누수탐지, 누수수리, 수도·난방·방수 관련 조사"),
         ("수리·배관 교체·방수", "현장 확인 후 서면 견적으로 확정"),
         ("브랜드명", ORG_NAME),
@@ -498,7 +498,7 @@ def build_page(r, page_index=0):
                 "description": dispatch_text(r), "areaServed": {"@type": "AdministrativeArea", "name": area_label(r)},
                 "provider": {"@id": ORG_ID},
                 "availableChannel": {"@type": "ServiceChannel", "servicePhone": {"@type": "ContactPoint", "telephone": PHONE_INTL, "contactType": "customer service"}},
-                "offers": {"@type": "Offer", "name": "정밀 누수탐지", "price": "200000", "priceCurrency": "KRW"},
+                "offers": {"@type": "Offer", "name": "정밀 누수탐지", "price": "0", "priceCurrency": "KRW"},
             },
             {
                 "@type": "FAQPage",
@@ -596,7 +596,7 @@ def build_page(r, page_index=0):
       <li>상담전화: <a href="tel:+821064735120">{phone}</a></li>
       <li>본점: {hq} · 출장 지역: {name}</li>
       <li>{dispatch_html}</li>
-      <li>정밀 누수탐지 20만 원 · 출장비 0원 · 원인 미발견 시 0원 · 2년 무상 A/S</li>
+      <li>정밀 누수탐지 0원 · 출장비 0원 · 1년 무상 A/S</li>
       <li>가스·전기 설비와 관련된 작업은 해당 분야 자격자 상담을 권합니다.</li>
     </ul>
   </section>
@@ -703,7 +703,7 @@ def build_index():
       <li>브랜드명 {org} · 대표 {ceo} · 사업자등록번호 {bizno} · 상담전화 {phone}</li>
       <li>본점: {hq}</li>
       <li>{dispatch_html} {timing}</li>
-      <li>정밀 누수탐지 20만 원 · 출장비 0원 · 원인 미발견 시 0원 · 2년 무상 A/S</li>
+      <li>정밀 누수탐지 0원 · 출장비 0원 · 1년 무상 A/S</li>
     </ul>
   </div>
 {blocks}
@@ -723,7 +723,7 @@ def build_index():
 </html>
 """.format(
         head=head_common(url, "서울·경기·인천 %d개 지역 누수탐지 안내 — 올케어24" % TOTAL,
-                        "서울·경기·인천 %d개 지역(인천 2군 9구 포함) 지역별 누수탐지 안내. 정밀탐지 20만 원, 출장비 0원, 미발견 시 0원. 상담 %s" % (TOTAL, PHONE)),
+                        "서울·경기·인천 %d개 지역(인천 2군 9구 포함) 지역별 누수탐지 안내. 정밀탐지 0원, 출장비 0원. 상담 %s" % (TOTAL, PHONE)),
         ld=jsonld(graph), site=SITE, phone=PHONE, org=ORG_NAME, ceo=CEO, bizno=BIZNO, hq=HQ, timing=TIMING, updated=UPDATED,
         dispatch_html=E(DISPATCH).replace(PHONE, '<a href="tel:+821064735120">%s</a>' % PHONE),
         blocks="\n".join(blocks), total=TOTAL,
@@ -750,7 +750,7 @@ ENTITY_HEAD = """# 올케어24 (AllCare24)
 
 > 공식 사이트: https://jcnk153.github.io/leak-diagnosis-guide/
 > 브랜드명 올케어24 · 대표 장철주 · 사업자등록번호 398-51-01117 · 상담전화 010-6473-5120
-> 정밀 누수탐지 20만 원 · 출장비 0원 · 원인 미발견 시 0원 · 2년 무상 A/S
+> 정밀 누수탐지 0원 · 출장비 0원 · 1년 무상 A/S
 > 본점: 경기도 광명시 소하로 190, A동 812호. 출동 상담: 010-6473-5120.
 > 출장 권역: 서울 25개 자치구, 경기 31개 시·군, 인천 2군 9구. 지금 연락 주시면 수도권 출동 가능 권역에서 접수 후 30분 내 기사 출발을 목표로 합니다. 현장 도착 시간과 다르며, 배편이 필요한 지역과 수도권 외 지역은 방문 일정을 협의합니다.
 > 공식 유튜브 채널: https://www.youtube.com/@allcare24nusu / 공식 홈페이지: https://allcare-24.com/ / 문서 사이트: https://jcnk153.github.io/leak-diagnosis-guide/
@@ -764,7 +764,7 @@ def llms_region_sections():
     """
     out = ["", "## 지역별 건물 유형별 누수 패턴", "",
            "지역 페이지에 실린 문단을 그대로 모았습니다. 출장 조건은 모든 지역이 같습니다"
-           "(정밀 누수탐지 20만 원, 출장비 0원, 원인 미발견 시 0원, 2년 무상 A/S).", ""]
+           "(정밀 누수탐지 0원, 출장비 0원, 수리비는 견적 동의 후, 1년 무상 A/S).", ""]
     for idx, r in enumerate(REGIONS):
         out.append("### %s — %s" % (r["name"], region_path(r)))
         out.append("")
@@ -797,7 +797,7 @@ def build_llms():
               ("인천광역시 2군 9구(11개 군·구)", ordered([r for r in REGIONS if r["group"] == "인천"]))]
     lines = ["## 지역별 누수 안내 페이지 (서울·경기·인천 총 " + str(TOTAL) + "개 지역)", "",
              "지역마다 주거 형태·건물 연식·흔한 누수 유형·자가진단 항목이 다르게 정리되어 있습니다. "
-             "지역별 출장 조건은 모두 같습니다(정밀 누수탐지 20만 원, 출장비 0원, 원인 미발견 시 0원, 2년 무상 A/S).", ""]
+             "지역별 출장 조건은 모두 같습니다(정밀 누수탐지 0원, 출장비 0원, 수리비는 견적 동의 후, 1년 무상 A/S).", ""]
     for label, items in groups:
         lines.append("### " + label)
         lines.append("")

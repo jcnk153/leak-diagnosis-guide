@@ -15,7 +15,7 @@ HEAD = ('<header class="ac24-sub-head"><a class="ac24-sub-brand" href="https://a
 FOOT = ('<footer class="ac24-business"><p><a href="https://allcare-24.com/">올케어24 홈</a></p>'
         '<p><strong>올케어24</strong>, 대표 장철주 · 사업자등록번호 398-51-01117<br>경기도 광명시 소하로 190, A동 812호 · 24시간 연중무휴 상담 '
         '<a href="tel:01064735120">010-6473-5120</a></p>'
-        '<p>정밀 누수탐지 20만 원 · 상담·출장비 0원 · 원인 미발견 시 0원 · 시공 후 2년 무상 A/S</p></footer>')
+        '<p>정밀 누수탐지 0원 · 상담·출장비 0원 · 시공 부위 1년 무상 A/S</p></footer>')
 CSS = '''<style>
 .ac24-sw-hero{background:linear-gradient(135deg,#0b1f3a,#163b6b);color:#fff;border-radius:16px;padding:clamp(26px,5vw,48px);margin:6px 0 30px}
 .ac24-sw-hero h1{color:#fff!important;margin:10px 0 14px}.ac24-sw-hero h1 strong{color:#ffd166}
@@ -52,17 +52,17 @@ AREAS = [
 ]
 FAQ = [
     ('광명·관악·구로·금천 출장비와 정밀 누수탐지 비용은 얼마인가요?',
-     '상담·출장비는 0원이고 정밀 누수탐지는 20만 원입니다. 원인을 찾지 못하면 탐지비를 받지 않으며, 수리비는 범위와 자재를 확인한 뒤 견적으로 먼저 안내합니다.'),
+     '상담·출장비는 0원이고 정밀 누수탐지는 0원입니다. 수리비는 범위와 자재를 확인한 뒤 견적으로 먼저 안내하고, 견적에 동의하신 뒤에만 받습니다.'),
     ('얼마나 빨리 와 주나요?',
      '광명·관악·구로·금천을 포함한 서울·경기·인천 출동 권역은 접수 후 30분 내 기사 출발을 목표로 합니다. 도착 시간은 앞선 일정과 교통 상황을 확인한 뒤 안내하며, 도착 시간을 보장하는 뜻은 아닙니다.'),
     ('다른 업체가 원인을 못 찾았는데 다시 탐지할 수 있나요?',
-     '네. 배관별 압력 확인, 가스 추적, 청음, 열화상 확인을 순서대로 적용해 위치를 좁힙니다. 정밀 탐지 후에도 원인을 찾지 못하면 탐지비는 0원입니다.'),
+     '네. 배관별 압력 확인, 가스 추적, 청음, 열화상 확인을 순서대로 적용해 위치를 좁힙니다. 정밀 누수탐지는 0원입니다.'),
     ('아랫집 천장 피해는 보험으로 처리할 수 있나요?',
      '가입한 보험에 일상생활배상책임 특약이 있으면 아랫집 피해 복구비가 보상될 수 있습니다. 내 집 수리비는 이 특약 대상이 아니며, 보상 여부는 약관과 보험사 심사에 따릅니다. 청구에 필요한 누수 원인 소견서, 상세 견적서, 작업 전·중·후 사진은 무상으로 발급합니다.'),
     ('전화 전에 어떤 사진을 보내면 상담이 빠른가요?',
      '천장이나 벽의 물자국, 보일러 아래 배관(분배기) 전체, 욕실 바닥 줄눈 상태를 찍어 010-6473-5120으로 문자로 보내 주세요. 예상 원인과 점검 범위를 먼저 안내해 드립니다.'),
     ('수리 후 보증은 어떻게 되나요?',
-     '올케어24가 수리·시공한 부위는 시공 완료 후 2년 동안 무상 A/S를 받으실 수 있습니다. 적용 부위와 조건은 공사 전에 견적서로 안내합니다.'),
+     '올케어24가 수리·시공한 부위는 시공 완료 후 1년 동안 무상 A/S를 받으실 수 있습니다. 적용 부위와 조건은 공사 전에 견적서로 안내합니다.'),
 ]
 
 
@@ -77,10 +77,10 @@ def build():
     inner = (CSS + '<nav class="ac24-crumb" aria-label="현재 위치"><ol><li><a href="https://allcare-24.com/">홈</a></li>'
              '<li><a href="https://allcare-24.com/area/">지역별 누수 안내</a></li><li aria-current="page">서남권(광명·관악·구로·금천)</li></ol></nav>'
              '<article><div class="ac24-sw-hero"><span class="ac24-sw-badge">광명 소하동 사업장 · 서울 서남권 24시간 출동</span>'
-             '<h1>광명·관악·구로·금천 누수탐지, <strong>원인 못 찾으면 탐지비 0원</strong></h1>'
+             '<h1>광명·관악·구로·금천 누수탐지, <strong>정밀 탐지비 0원</strong></h1>'
              '<p class="lead">아랫집 천장 물샘, 화장실 바닥 누수, 보일러 압력 저하까지 바닥부터 뜯지 않고 열화상·가스 추적·청음·내시경 장비로 누수 지점을 먼저 찾아 필요한 부분만 고칩니다. 접수 후 30분 내 기사 출발을 목표로 합니다.</p>'
-             '<ul class="ac24-sw-pills"><li><b>출장비 0원</b>4개 지역 무료 방문</li><li><b>탐지비 20만 원</b>원인 미발견 시 0원</li>'
-             '<li><b>2년 무상 A/S</b>시공 완료 후</li><li><b>보험 서류 발급</b>소견서·견적서·사진</li></ul>'
+             '<ul class="ac24-sw-pills"><li><b>출장비 0원</b>4개 지역 무료 방문</li><li><b>탐지비 0원</b>정밀 누수탐지 무료</li>'
+             '<li><b>1년 무상 A/S</b>시공 완료 후</li><li><b>보험 서류 발급</b>소견서·견적서·사진</li></ul>'
              '<div class="ac24-sw-btns"><a class="call" href="tel:01064735120">24시간 전화 상담 010-6473-5120</a>'
              '<a class="sms" href="sms:01064735120">천장·분배기 사진 보내고 무료 상담</a></div></div>'
              '<p class="updated">최근 업데이트: 2026-12-05 · 작성·검수: 올케어24 대표 장철주</p>'
@@ -89,9 +89,9 @@ def build():
              f'<div class="ac24-sw-grid">{cards}</div></section>'
              '<section aria-labelledby="sw-price"><h2 id="sw-price">서남권 누수탐지 비용과 보증은 어떻게 되나요?</h2><table><caption>올케어24 요금·보증 (광명·관악·구로·금천 동일)</caption><tbody>'
              '<tr><th scope="row">상담·출장비</th><td>0원 (24시간 접수)</td></tr>'
-             '<tr><th scope="row">정밀 누수탐지</th><td>20만 원 (원인을 못 찾으면 0원)</td></tr>'
+             '<tr><th scope="row">정밀 누수탐지</th><td>0원</td></tr>'
              '<tr><th scope="row">배관 수리·방수</th><td>탐지 후 누수 부위와 방법을 직접 보여 드리고 서면 견적 안내</td></tr>'
-             '<tr><th scope="row">사후 관리</th><td>시공 완료 후 2년 무상 A/S</td></tr>'
+             '<tr><th scope="row">사후 관리</th><td>시공 완료 후 1년 무상 A/S</td></tr>'
              '<tr><th scope="row">보험 청구 서류</th><td>누수 원인 소견서, 상세 견적서, 작업 전·중·후 사진 무상 발급</td></tr>'
              '</tbody></table></section>'
              '<section aria-labelledby="sw-steps"><h2 id="sw-steps">바닥 철거를 줄이는 4단계는 무엇인가요?</h2><ol class="ac24-sw-steps">'
@@ -108,8 +108,8 @@ def build():
              ' data-service="광명·관악·구로·금천 누수탐지" data-areas="경기도 광명시|서울특별시 관악구|서울특별시 구로구|서울특별시 금천구"')
     content = '<!-- wp:html -->\n<div class="ac24-sub"' + attrs + '>' + HEAD + inner + FOOT + '</div>\n<!-- /wp:html -->'
     page = dict(slug='southwest', parent='area', title='광명·관악·구로·금천 누수탐지',
-                seo_title='광명·관악·구로·금천 누수탐지 | 출장 0원·못 찾으면 0원 | 올케어24',
-                description='광명·관악·구로·금천 아랫집 천장·화장실·보일러 누수탐지. 출장비 0원, 정밀탐지 20만 원(못 찾으면 0원), 2년 무상 A/S, 보험 서류 발급. 접수 후 30분 내 출발 목표.',
+                seo_title='광명·관악·구로·금천 누수탐지 | 출장·정밀탐지 0원 | 올케어24',
+                description='광명·관악·구로·금천 아랫집 천장·화장실·보일러 누수탐지. 출장비 0원, 정밀탐지 0원, 1년 무상 A/S, 보험 서류 발급. 접수 후 30분 내 출발 목표.',
                 content=content)
     json.dump(page, open(os.path.join(ROOT, 'wp', 'southwest.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print(len(page['seo_title']), len(page['description']), len(content))

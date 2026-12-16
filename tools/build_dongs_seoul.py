@@ -24,7 +24,7 @@ HEAD = ('<header class="ac24-sub-head"><a class="ac24-sub-brand" href="https://a
 FOOT = ('<footer class="ac24-business"><p><a href="https://allcare-24.com/">올케어24 홈</a></p>'
         '<p><strong>올케어24</strong>, 대표 장철주 · 사업자등록번호 398-51-01117<br>경기도 광명시 소하로 190, A동 812호 · 24시간 연중무휴 상담 '
         '<a href="tel:01064735120">010-6473-5120</a></p>'
-        '<p>정밀 누수탐지 20만 원 · 상담·출장비 0원 · 원인 미발견 시 0원 · 시공 후 2년 무상 A/S</p></footer>')
+        '<p>정밀 누수탐지 0원 · 상담·출장비 0원 · 시공 부위 1년 무상 A/S</p></footer>')
 
 GU = {'gwanak': ('관악구', '서울특별시 관악구'), 'geumcheon': ('금천구', '서울특별시 금천구')}
 D = [
@@ -81,7 +81,7 @@ def page(gu, slug, n, lead, facts, rows, idx):
     fh = ''.join(f'<li>{html.escape(t)} <span class="src">(출처: <a href="{u}">{html.escape(sn)}</a>)</span></li>' for t, u, sn in facts)
     rh = ''.join(f'<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>' for a, b, c in rows)
     sib = ' · '.join(f'<a href="{S}area/{g}/{s}/">{x}</a>' for g, s, x, *_ in D if g == gu and s != slug)
-    faq = [(f'{gname} {n} 출장비가 있나요?', '없습니다. 서울 전 지역 출장비는 0원이고 정밀 탐지는 20만 원(원인을 못 찾으면 0원)입니다.'),
+    faq = [(f'{gname} {n} 출장비가 있나요?', '없습니다. 서울 전 지역 출장비는 0원이고 정밀 탐지는 0원입니다.'),
            (f'{n}에서 아랫집 천장이 젖으면 어디부터 보나요?', '윗집 물 사용 시간과 젖는 시간을 맞춰 급수·배수·방수 계통을 나눈 뒤, 같은 라인 여러 세대가 젖으면 공용 배관을 먼저 의심합니다.'),
            (f'{n} 누수로 늘어난 수도요금은 어디에 감면 신청하나요?', f'{gname}는 서울아리수본부 남부수도사업소(02-3146-4400) 관할입니다. 지하·벽체 속 누수만 대상(양변기 제외)이고, 누수량의 상수도요금 50%·하수도요금 100%를 감면하며 고지서를 처음 받은 날부터 90일 안에 신청합니다.')]
     fq = ''.join(f'<h3>{q}</h3><p>{a}</p>' for q, a in faq)
@@ -93,8 +93,8 @@ def page(gu, slug, n, lead, facts, rows, idx):
              f'<section aria-labelledby="where"><h2 id="where">{n} 건물 유형별로 무엇을 먼저 보나요?</h2><table><caption>{n} 건물 유형별 점검 순서</caption>'
              f'<thead><tr><th scope="col">건물 유형</th><th scope="col">먼저 확인</th><th scope="col">진행</th></tr></thead><tbody>{rh}</tbody></table></section>'
              f'<section aria-labelledby="cost"><h2 id="cost">{gname} {n} 누수탐지 비용과 수도요금 감면은?</h2><table><caption>비용·감면 기준({n})</caption><tbody>'
-             '<tr><th scope="row">상담·출장</th><td>0원</td></tr><tr><th scope="row">정밀 누수탐지</th><td>20만 원 (원인을 못 찾으면 0원)</td></tr>'
-             '<tr><th scope="row">수리·복구</th><td>원인 확인 후 서면 견적</td></tr><tr><th scope="row">무상 A/S</th><td>시공 완료 후 2년</td></tr>'
+             '<tr><th scope="row">상담·출장</th><td>0원</td></tr><tr><th scope="row">정밀 누수탐지</th><td>0원</td></tr>'
+             '<tr><th scope="row">수리·복구</th><td>원인 확인 후 서면 견적</td></tr><tr><th scope="row">무상 A/S</th><td>시공 완료 후 1년</td></tr>'
              '<tr><th scope="row">수도요금 감면 창구</th><td>서울아리수본부 남부수도사업소 02-3146-4400</td></tr></tbody></table>'
              f'<p class="src">감면 기준 출처: <a href="{ARISU}">서울아리수본부 수도사업소 안내</a> · <a href="{ARISU_R}">아리수 사이버고객센터 요금감면제도</a></p></section>'
              f'<section class="faq" aria-labelledby="faq"><h2 id="faq">{gname} {n} 누수 자주 묻는 질문</h2>{fq}</section>'
@@ -104,8 +104,8 @@ def page(gu, slug, n, lead, facts, rows, idx):
     attrs = (f' data-ac24-kind="service" data-crumb="{n}" data-crumb-parent="지역별 누수 안내|/area/;{gname}|/area/{gu}/"'
              f' data-service="{gname} {n} 누수탐지" data-areas="{gfull} {n}"')
     return dict(gu=gu, slug=slug, title=f'{gname} {n} 누수탐지·누수수리 안내', menu_order=idx + 1,
-                seo_title=f'{gname} {n} 누수탐지 | 출장 0원·정밀탐지 20만 원 | 올케어24',
-                description=(f'{gname} {n} 누수탐지: ' + lead)[:118].rstrip() + ' 출장비 0원, 못 찾으면 0원.',
+                seo_title=f'{gname} {n} 누수탐지 | 출장 0원·정밀탐지 0원 | 올케어24',
+                description=(f'{gname} {n} 누수탐지: ' + lead)[:118].rstrip() + ' 출장비 0원.',
                 content='<!-- wp:html -->\n<div class="ac24-sub"' + attrs + '>' + HEAD + inner + FOOT + '</div>\n<!-- /wp:html -->')
 
 

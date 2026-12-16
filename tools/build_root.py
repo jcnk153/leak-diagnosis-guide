@@ -173,7 +173,7 @@ def write_llms_full(md):
     import build_regions as BR
     head = ("# 올케어24 누수 자가진단·정밀탐지 가이드 (전체 본문)\n\n"
             "> 올케어24(AllCare24) · 대표 장철주 · 사업자등록번호 398-51-01117 · 경기도 광명시 소하로 190, A동 812호 · 상담 010-6473-5120\n"
-            "> 정밀 누수탐지 20만 원 · 출장비 0원 · 원인 미발견 시 0원 · 2년 무상 A/S · 서울·경기·인천 접수 후 30분 내 기사 출발 기준(도착 시간 아님)\n"
+            "> 정밀 누수탐지 0원 · 출장비 0원 · 1년 무상 A/S · 서울·경기·인천 접수 후 30분 내 기사 출발 기준(도착 시간 아님)\n"
             "> 원문: %s · 요약 안내문: %sllms.txt · 데이터: %sleak-faq.json · 최근 업데이트: %s\n\n" % (SITE, SITE, SITE, BR.UPDATED))
     body = re.sub(r"\]\((#[^)]+)\)", lambda m: "](" + SITE + m.group(1) + ")", md)
     body = re.sub(r"\]\((?!https?:|tel:|sms:|mailto:|#)([^)]+)\)", lambda m: "](" + SITE + m.group(1) + ")", body)
