@@ -35,6 +35,9 @@ def new_url(old_path):
         if slug in ALIAS:
             return AREA + ALIAS[slug] + '/' if ALIAS[slug] else AREA
         return AREA + slug + '/'
+    m = re.match(r'cases/(?:([a-z0-9-]+)/)?(?:index\.html)?$', p)
+    if m:
+        return SITE + 'cases/' + (m.group(1) + '/' if m.group(1) else '')
     if p == 'llms.txt':
         return SITE + 'llms.txt'
     if p == 'llms-full.txt':
@@ -161,6 +164,26 @@ def build():
     inner = breadcrumb([('홈', SITE), ('누수 질문과 답', None)]) + qa_fix(rewrite_links(clean_article(art), OLD))
     pages.append(dict(path='', slug='qa', parent='', title=h1, seo_title=title, description=desc,
                       content=wrap(inner, 'qa'), kind='qa', old_url=OLD, new_url=QA))
+    # 4) 현장 기록(고객 동의, build_cases.py 결과) → https://allcare-24.com/cases/{id}/
+    #    사진은 워드프레스 미디어에 올린 주소를 tools/cases/wp_media.json {"파일명": "주소"} 에 적어 두면 그 주소로 바꾼다.
+    mp = os.path.join(ROOT, 'tools', 'cases', 'wp_media.json')
+    media = json.load(open(mp, encoding='utf-8')) if os.path.exists(mp) else {}
+    for f in sorted(glob.glob(os.path.join(ROOT, 'cases', '*', 'index.html'))) + sorted(glob.glob(os.path.join(ROOT, 'cases', 'index.html'))):
+        cid = os.path.basename(os.path.dirname(f))
+        is_idx = cid == 'cases'
+        s = open(f, encoding='utf-8').read()
+        old = OLD + ('cases/' if is_idx else f'cases/{cid}/')
+        art = re.search(r'<main[^>]*>(.*?)</main>', s, re.S).group(1)
+        art = re.sub(r'<nav class="toplinks".*?</nav>\s*', '', art, flags=re.S)
+        h1 = re.sub(r'<[^>]+>', '', re.search(r'<h1[^>]*>(.*?)</h1>', art, re.S).group(1)).strip()
+        title, desc = head_meta(s)
+        crumbs = [('홈', SITE), ('누수 현장 기록', None if is_idx else SITE + 'cases/')] + ([] if is_idx else [(h1, None)])
+        body = rewrite_links(clean_article(art), old)
+        for name, url in media.items():
+            body = body.replace(f'src="{old}{name}"', f'src="{url}"')
+        pages.append(dict(path='cases/' if is_idx else f'cases/{cid}/', slug=cid, parent='' if is_idx else 'cases', title=h1,
+                          seo_title=title, description=desc, content=wrap(breadcrumb(crumbs) + body, 'case-index' if is_idx else 'case'),
+                          kind='case-index' if is_idx else 'case', old_url=old, new_url=SITE + ('cases/' if is_idx else f'cases/{cid}/')))
     os.makedirs(os.path.join(ROOT, 'wp'), exist_ok=True)
     json.dump(pages, open(os.path.join(ROOT, 'wp', 'pages.json'), 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     # 옛 주소 → 새 주소 표(별칭 포함)

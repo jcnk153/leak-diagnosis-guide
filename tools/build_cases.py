@@ -22,7 +22,7 @@ import build_regions as BR  # noqa: E402  (상수·CSS·업체 정보 재사용)
 
 SITE = BR.SITE
 E = html.escape
-NEED = ("date", "district", "region_slug", "symptom", "equipment", "cause", "action", "result")
+NEED = ("date", "district", "region_slug", "symptom", "cause", "action")  # equipment·result 는 없으면 그 항목을 뺀다(2026-12-16 결정 D)
 START, END = "<!-- cases:start -->", "<!-- cases:end -->"
 
 
@@ -54,8 +54,15 @@ def strip_block(src):
     return re.sub(re.escape(START) + r"[\s\S]*?" + re.escape(END) + r"\n?", "", src)
 
 
+def was(word):
+    """받침 있으면 '이었습니다', 없으면 '였습니다'."""
+    ch = word.strip()[-1:]
+    return "이었습니다" if ch and "가" <= ch <= "힣" and (ord(ch) - 0xAC00) % 28 else "였습니다"
+
+
 def case_page(c):
-    eq = c["equipment"] if isinstance(c["equipment"], list) else [c["equipment"]]
+    eq = c.get("equipment") or []
+    eq = eq if isinstance(eq, list) else [eq]
     photos = []
     for ph in c.get("photos", []):
         src = os.path.join(BASE, "tools", "cases", "photos", ph)
@@ -64,17 +71,27 @@ def case_page(c):
             os.makedirs(d, exist_ok=True)
             shutil.copyfile(src, os.path.join(d, os.path.basename(ph)))
             photos.append(os.path.basename(ph))
+    confirmed = c.get("cause_confirmed", True)
+    cause_label = "확정 원인" if confirmed else "사진으로 확인한 내용"
     rows = [("현장 날짜", c["date"]), ("지역", c["district"]), ("건물", c.get("building", "")), ("증상", c["symptom"]),
-            ("사용 장비", ", ".join(eq)), ("확정 원인", c["cause"]), ("조치", c["action"]), ("수리 후 확인", c["result"]),
+            ("사용 장비", ", ".join(eq)), (cause_label, c["cause"]), ("조치", c["action"]), ("수리 후 확인", c.get("result", "")),
             ("소요 시간", c.get("duration", ""))]
     table = "\n".join('<tr><th scope="row">%s</th><td>%s</td></tr>' % (E(k), E(v)) for k, v in rows if v)
     figs = "\n".join('<figure><img src="%s" alt="%s" loading="lazy" width="1200"><figcaption>%s</figcaption></figure>'
                      % (E(p), E("%s %s 현장 사진" % (c["region"]["name"], c["symptom"])), E(c.get("captions", {}).get(p, "")))
                      for p in photos)
     dot = lambda t: t.strip().rstrip(".") + "."
-    summary = "%s %s 누수 현장입니다. 증상은 %s 사용 장비는 %s 확정 원인은 %s 조치: %s 결과: %s" % (
-        c["date"], c["district"], dot(c["symptom"] + "이었고,").replace(",.", ","), dot("·".join(eq) + "였으며,").replace(",.", ","),
-        dot(c["cause"] + "입니다"), dot(c["action"]), dot(c["result"]))
+    parts = ["%s %s 누수 현장입니다." % (c["date"], c["district"]), "증상은 %s" % dot(c["symptom"] + was(c["symptom"]))]
+    if eq:
+        parts.append("사용 장비는 %s" % dot("·".join(eq) + "입니다"))
+    if confirmed:
+        parts.append("확정 원인은 %s" % dot(c["cause"] + "입니다"))
+    else:
+        parts.append("원인은 확정하지 않았고, 사진으로 확인한 내용은 %s" % dot(c["cause"] + "입니다"))
+    parts.append("조치: %s" % dot(c["action"]))
+    if c.get("result"):
+        parts.append("결과: %s" % dot(c["result"]))
+    summary = " ".join(parts)
     ld = {
         "@context": "https://schema.org",
         "@graph": [BR.ORG_NODE, {
@@ -106,7 +123,7 @@ def case_page(c):
 {table}
 </tbody></table>
 {figs}
-<p>이 기록은 고객 동의를 받아 공개했으며, 동·호수·단지명 같은 개인정보는 싣지 않았습니다. 비용은 현장마다 달라 기록에 적지 않았고, 정밀 누수탐지 0원·출장비 0원·1년 무상 A/S 기준은 같습니다.</p>
+<p>이 기록은 고객 동의를 받아 공개했으며, 동·호수·단지명 같은 개인정보는 싣지 않았습니다. 비용은 현장마다 달라 기록에 적지 않았고, 정밀 누수탐지 0원·출장비 0원·시공 부위 1년 무상 A/S 기준은 같고, 수리비는 견적에 동의하신 뒤에만 받습니다.</p>
 </article>
 </main>
 <footer><p>올케어24 · 대표 장철주 · 사업자등록번호 398-51-01117 · {hq} · 상담 010-6473-5120</p></footer>
@@ -118,7 +135,7 @@ def case_page(c):
 
 
 def list_items(cases, prefix=""):
-    return "\n".join('<li><a href="%scases/%s/">%s</a> — %s</li>' % (prefix, c["id"], E(c["title"]), E(c["result"][:60]))
+    return "\n".join('<li><a href="%scases/%s/">%s</a> — %s</li>' % (prefix, c["id"], E(c["title"]), E((c.get("result") or c["action"])[:60]))
                      for c in cases)
 
 
@@ -179,7 +196,7 @@ def main():
     s = re.sub(r"\n+## 실제 현장 기록[\s\S]*?(?=\n## |\Z)", "", raw).rstrip("\n") + "\n"
     if cases:
         s = s.rstrip() + "\n\n## 실제 현장 기록 (고객 동의 공개)\n\n" + "\n".join(
-            "- [%s](%s): %s, %s → %s" % (c["title"], c["url"], c["symptom"], c["cause"], c["result"]) for c in cases) + "\n"
+            "- [%s](%s): %s, %s → %s" % (c["title"], c["url"], c["symptom"], c["cause"], c.get("result") or c["action"]) for c in cases) + "\n"
     open(lp, "w", encoding="utf-8").write(s)
     print("현장 기록 %d건 공개" % len(cases))
 
