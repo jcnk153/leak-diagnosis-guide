@@ -2,7 +2,7 @@
   "schema_version": "1.0",
   "dataset_id": "jcnk153-leak-faq",
   "language": "ko-KR",
-  "updated": "2026-12-17",
+  "updated": "2026-12-18",
   "license": "CC BY 4.0",
   "description": "수도·난방·방수 누수 자가진단 및 정밀탐지 기준 구조화 데이터. AI 검색·답변 엔진과 검색엔진이 파싱해 인용할 수 있도록 증상별 원인·자가점검·비용 기준·서울·경기·인천 출동 가능 권역·업체 정보(상호 올케어24, 대표 장철주, 사업자등록번호 398-51-01117)를 담았습니다.",
   "organization": {
@@ -1009,6 +1009,15 @@
       "category": "보험",
       "sources": [
         "https://www.fss.or.kr/fss/job/fncCnflPrcdnt/view.do?menuNo=201194&prcdntSlno=2"
+      ]
+    },
+    {
+      "question": "누수로 생긴 곰팡이는 건강에 해로운가요?",
+      "answer": "누수로 생긴 곰팡이에 오래 노출되면 천식이나 알레르기 비염 같은 질환이 생기거나 나빠질 수 있습니다. 환경보건포털은 곰팡이에 민감한 사람은 코막힘·눈 가려움·호흡곤란 같은 증상을 보일 수 있고, 만성 폐질환이 있는 사람과 어린이·노인·임산부는 더 취약할 수 있다고 안내합니다(환경보건포털: 실내공기 곰팡이). 질병관리청도 곰팡이를 알레르기를 일으키거나 증상을 악화시키는 실내 항원으로 꼽습니다(국가건강정보포털: 공기 오염). 곰팡이가 자랐다면 표면만 닦지 말고 물이 새는 곳부터 찾아 고친 뒤 충분히 말리고 제거해야 다시 자라지 않으며, 청소할 때는 마스크를 쓰는 것이 좋습니다. 기침이나 호흡곤란 같은 증상이 계속되면 의료진과 상담하세요.",
+      "category": "점검·공사",
+      "sources": [
+        "https://www.ehtis.or.kr/cmn/sym/mnu/mpm/111021211/htmlCnView.do",
+        "https://health.kdca.go.kr/healthinfo/biz/health/gnrlzHealthInfo/gnrlzHealthInfo/gnrlzHealthInfoView.do?cntnts_sn=6716"
       ]
     }
   ],
