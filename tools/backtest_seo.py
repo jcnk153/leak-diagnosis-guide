@@ -192,7 +192,8 @@ if os.path.isdir(cases_dir):
             continue
         try:
             c = json.load(open(p, encoding="utf-8"))
-            need = ("date", "district", "symptom", "equipment", "result", "consent")
+            # build_cases.py NEED 와 같게: 장비·수리 후 확인은 시트에 없으면 빼고 공개한다(2026-12-16 결정 D)
+            need = ("date", "district", "region_slug", "symptom", "cause", "action", "consent")
             if all(c.get(k) for k in need) and c.get("consent") is True:
                 cases.append(os.path.basename(p))
         except Exception:
