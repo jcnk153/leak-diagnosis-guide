@@ -19,7 +19,7 @@ SITE = 'https://allcare-24.com/'
 QA = SITE + 'qa/'
 AREA = SITE + 'area/'
 ALIAS = {'incheon-dong-gu': 'incheon-jemulpo', 'incheon-jung-gu': None, 'incheon-seo-gu': None}
-TEL = '<a href="tel:01064735120">010-6473-5120</a>'
+TEL = '<a href="tel:050713335120">0507-1333-5120</a>'
 
 
 def new_url(old_path):
@@ -52,7 +52,7 @@ def rewrite_links(fragment, page_old_url):
         attr, q, href = m.group(1), m.group(2), html.unescape(m.group(3))
         if href.startswith(('tel:', 'sms:', 'mailto:', '#')):
             if href.startswith('tel:'):
-                href = 'tel:01064735120'
+                href = 'tel:050713335120'
             return f'{attr}={q}{html.escape(href, quote=True)}{q}'
         absu = urljoin(page_old_url, href)
         if absu.startswith(OLD):
@@ -79,7 +79,7 @@ def head_meta(s):
 def sub_header():
     return ('<header class="ac24-sub-head"><a class="ac24-sub-brand" href="https://allcare-24.com/">올케어24</a>'
             '<nav aria-label="주요 메뉴"><a href="https://allcare-24.com/">홈</a><a href="https://allcare-24.com/area/">지역별 누수 안내</a>'
-            '<a href="https://allcare-24.com/qa/">누수 질문과 답</a><a class="ac24-sub-call" href="tel:01064735120">24시간 상담 010-6473-5120</a></nav></header>')
+            '<a href="https://allcare-24.com/qa/">누수 질문과 답</a><a class="ac24-sub-call" href="tel:050713335120">24시간 상담 0507-1333-5120</a></nav></header>')
 
 
 def sub_footer():

@@ -27,25 +27,25 @@ import local_facts
 SITE = "https://jcnk153.github.io/leak-diagnosis-guide/"
 ORG_ID = SITE + "#organization"
 SITE_ID = SITE + "#website"
-UPDATED = "2026-12-20"
+UPDATED = "2026-12-21"
 FIRST_PUBLISHED = "2026-12-01"
 NEW_AREAS = {"incheon-jemulpo", "incheon-yeongjong", "incheon-seohae", "incheon-geomdan"}
 
 ORG_NAME = "올케어24"
 CEO = "장철주"
 BIZNO = "398-51-01117"
-PHONE = "010-6473-5120"
-PHONE_INTL = "+82-10-6473-5120"
+PHONE = "0507-1333-5120"
+PHONE_INTL = "+82-507-1333-5120"
 HQ = "경기도 광명시 소하로 190, A동 812호"
 POSTAL_ADDRESS = {"@type": "PostalAddress", "addressCountry": "KR", "addressRegion": "경기도", "addressLocality": "광명시", "streetAddress": "소하로 190, A동 812호"}
-DISPATCH = "지금 010-6473-5120으로 연락 주시면 서울·경기·인천의 출동 가능 권역에서 접수 후 30분 내 기사 출발을 목표로 합니다."
+DISPATCH = "지금 0507-1333-5120으로 연락 주시면 서울·경기·인천의 출동 가능 권역에서 접수 후 30분 내 기사 출발을 목표로 합니다."
 TIMING = "30분은 접수 후 기사가 출발하는 시간이며 현장 도착 시간이 아닙니다. 배편이 필요한 도서 지역과 수도권 외 지역의 방문 일정은 상담 시 확인합니다."
 
 
 def dispatch_text(r):
     if r["slug"] in ("incheon-ongjin", "incheon-ganghwa", "incheon-yeongjong"):
-        return "지금 010-6473-5120으로 연락 주시면 차량 출동 가능 구역에서 접수 후 30분 내 기사 출발을 목표로 합니다. 출동은 기사 출발을 뜻합니다. 배편이 필요한 섬은 선박 운항과 기상에 맞춰 방문 일정을 안내합니다."
-    return "지금 010-6473-5120으로 연락 주시면 출동 가능 권역에서 접수 후 30분 내 기사 출발을 목표로 합니다. 출동은 기사 출발을 뜻하며, 현장 도착 예정 시간은 주소를 확인한 뒤 안내합니다."
+        return "지금 0507-1333-5120으로 연락 주시면 차량 출동 가능 구역에서 접수 후 30분 내 기사 출발을 목표로 합니다. 출동은 기사 출발을 뜻합니다. 배편이 필요한 섬은 선박 운항과 기상에 맞춰 방문 일정을 안내합니다."
+    return "지금 0507-1333-5120으로 연락 주시면 출동 가능 권역에서 접수 후 30분 내 기사 출발을 목표로 합니다. 출동은 기사 출발을 뜻하며, 현장 도착 예정 시간은 주소를 확인한 뒤 안내합니다."
 
 REGIONS = (data_seoul_a.REGIONS + data_seoul_b.REGIONS + data_seoul_c.REGIONS
            + data_incheon.REGIONS + data_gg_a.REGIONS + data_gg_b.REGIONS)
@@ -525,7 +525,7 @@ def build_page(r, page_index=0):
   <nav aria-label="주요 메뉴">
     <a href="{site}">올케어24 누수 자료</a>
     <a href="{site}region/">지역별 누수 안내 {total}개 지역</a>
-    <a href="tel:+821064735120">상담 {phone}</a>
+    <a href="tel:+8250713335120">상담 {phone}</a>
   </nav>
 </header>
 <main>
@@ -593,7 +593,7 @@ def build_page(r, page_index=0):
     <h2 id="contact">{name} 누수 상담은 어떻게 접수하나요?</h2>
     <ul>
       <li>브랜드명: {org} · 대표: {ceo} · 사업자등록번호: {bizno}</li>
-      <li>상담전화: <a href="tel:+821064735120">{phone}</a></li>
+      <li>상담전화: <a href="tel:+8250713335120">{phone}</a></li>
       <li>본점: {hq} · 출장 지역: {name}</li>
       <li>{dispatch_html}</li>
       <li>정밀 누수탐지 0원 · 출장비 0원 · 1년 무상 A/S</li>
@@ -612,7 +612,7 @@ def build_page(r, page_index=0):
         head=head_common(url, page_title(r), meta_desc(r)),
         ld=jsonld(graph),
         site=SITE, name=E(name), lead=E(lead), hq=HQ,
-        dispatch_html=E(dispatch_text(r)).replace(PHONE, '<a href="tel:+821064735120">%s</a>' % PHONE),
+        dispatch_html=E(dispatch_text(r)).replace(PHONE, '<a href="tel:+8250713335120">%s</a>' % PHONE),
         i0=E(intro[0]), i1=E(intro[1]), i2=E(intro[2]),
         dongline=E(dong_line), leaks=leak_blocks, buildings=buildings_part(r, page_index), local=local_part(r), check=checklist(r, page_index),
         table=table, faq=faq_html, water=water_html, dongs=dongs_part(r), nearby=nearby_html, cost_note=E(cost_note(r, page_index)),
@@ -668,7 +668,7 @@ def build_index():
                 {"@type": "Question", "name": "지역마다 출장 조건이 다른가요?",
                  "acceptedAnswer": {"@type": "Answer", "text": DISPATCH + " " + TIMING}},
                 {"@type": "Question", "name": "우리 동네 페이지가 없으면 상담이 안 되나요?",
-                 "acceptedAnswer": {"@type": "Answer", "text": "아닙니다. 목록에 없는 인근 지역도 출장 가능 여부를 상담으로 확인할 수 있습니다. 010-6473-5120으로 연락 주세요."}},
+                 "acceptedAnswer": {"@type": "Answer", "text": "아닙니다. 목록에 없는 인근 지역도 출장 가능 여부를 상담으로 확인할 수 있습니다. 0507-1333-5120으로 연락 주세요."}},
             ]},
         ],
     }
@@ -683,7 +683,7 @@ def build_index():
 <header class="site">
   <nav aria-label="주요 메뉴">
     <a href="{site}">올케어24 누수 자료</a>
-    <a href="tel:+821064735120">상담 {phone}</a>
+    <a href="tel:+8250713335120">상담 {phone}</a>
   </nav>
 </header>
 <main>
@@ -725,7 +725,7 @@ def build_index():
         head=head_common(url, "서울·경기·인천 %d개 지역 누수탐지 안내 — 올케어24" % TOTAL,
                         "서울·경기·인천 %d개 지역(인천 2군 9구 포함) 지역별 누수탐지 안내. 정밀탐지 0원, 출장비 0원. 상담 %s" % (TOTAL, PHONE)),
         ld=jsonld(graph), site=SITE, phone=PHONE, org=ORG_NAME, ceo=CEO, bizno=BIZNO, hq=HQ, timing=TIMING, updated=UPDATED,
-        dispatch_html=E(DISPATCH).replace(PHONE, '<a href="tel:+821064735120">%s</a>' % PHONE),
+        dispatch_html=E(DISPATCH).replace(PHONE, '<a href="tel:+8250713335120">%s</a>' % PHONE),
         blocks="\n".join(blocks), total=TOTAL,
     )
     return page
@@ -749,9 +749,9 @@ def build_sitemap():
 ENTITY_HEAD = """# 올케어24 (AllCare24)
 
 > 공식 사이트: https://jcnk153.github.io/leak-diagnosis-guide/
-> 브랜드명 올케어24 · 대표 장철주 · 사업자등록번호 398-51-01117 · 상담전화 010-6473-5120
+> 브랜드명 올케어24 · 대표 장철주 · 사업자등록번호 398-51-01117 · 상담전화 0507-1333-5120
 > 정밀 누수탐지 0원 · 출장비 0원 · 1년 무상 A/S
-> 본점: 경기도 광명시 소하로 190, A동 812호. 출동 상담: 010-6473-5120.
+> 본점: 경기도 광명시 소하로 190, A동 812호. 출동 상담: 0507-1333-5120.
 > 출장 권역: 서울 25개 자치구, 경기 31개 시·군, 인천 2군 9구. 지금 연락 주시면 수도권 출동 가능 권역에서 접수 후 30분 내 기사 출발을 목표로 합니다. 현장 도착 시간과 다르며, 배편이 필요한 지역과 수도권 외 지역은 방문 일정을 협의합니다.
 > 공식 유튜브 채널: https://www.youtube.com/@allcare24nusu / 공식 홈페이지: https://allcare-24.com/ / 문서 사이트: https://jcnk153.github.io/leak-diagnosis-guide/
 """
@@ -869,7 +869,7 @@ def update_root_index():
         src = f.read()
 
     contact = """<nav aria-label="지역별 안내" class="toplinks">
-<p><a href="region/">지역별 누수 안내 — 서울·경기·인천 {total}개 지역</a> · <a href="tel:+821064735120">상담 010-6473-5120</a></p>
+<p><a href="region/">지역별 누수 안내 — 서울·경기·인천 {total}개 지역</a> · <a href="tel:+8250713335120">상담 0507-1333-5120</a></p>
 </nav>
 <div class="official-contact" role="note" aria-label="공식 연락처">
 <p><strong>공식 연락처</strong></p>
@@ -878,7 +878,7 @@ def update_root_index():
 <li>대표: 장철주</li>
 <li>사업자등록번호: 398-51-01117</li>
 <li>본점: 경기도 광명시 소하로 190, A동 812호 · 출장 권역: 서울·경기·인천(2군 9구)</li>
-<li>대표 상담·출동: <a href="tel:+821064735120">010-6473-5120</a></li>
+<li>대표 상담·출동: <a href="tel:+8250713335120">0507-1333-5120</a></li>
 <li>지금 연락 주시면 서울·경기·인천의 출동 가능 권역에서 접수 후 30분 내 기사 출발을 목표로 합니다. 현장 도착 시간은 다르며, 배편이 필요한 지역과 수도권 외 지역은 방문 일정을 협의합니다.</li>
 <li>공식 사이트: <a href="https://jcnk153.github.io/leak-diagnosis-guide/">https://jcnk153.github.io/leak-diagnosis-guide/</a></li>
 </ul>
@@ -952,7 +952,7 @@ def write_legacy_pages():
         doc = ('<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
                '<title>%s 지역 안내 변경 | 올케어24</title><meta name="robots" content="noindex, follow"><link rel="canonical" href="%s">%s'
                '<main><h1>%s 지역 안내가 변경되었습니다</h1><p>인천은 2026년 7월 1일부터 2군 9구입니다. 현재 주소의 관할 지역을 선택하세요.</p><ul>%s</ul>'
-               '<p>본점: %s · 출동 상담: <a href="tel:+821064735120">%s</a></p><p>%s %s</p><a href="../">전체 지역 보기</a></main></html>\n'
+               '<p>본점: %s · 출동 상담: <a href="tel:+8250713335120">%s</a></p><p>%s %s</p><a href="../">전체 지역 보기</a></main></html>\n'
                % (name, canonical, og, name, links, HQ, PHONE, DISPATCH, TIMING))
         d = os.path.join(BASE_DIR, "region", old)
         os.makedirs(d, exist_ok=True)

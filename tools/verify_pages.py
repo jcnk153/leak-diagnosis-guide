@@ -20,8 +20,8 @@ from bs4 import BeautifulSoup
 
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://jcnk153.github.io/leak-diagnosis-guide/"
-PHONE = "010-6473-5120"
-PHONE_INTL = "+82-10-6473-5120"
+PHONE = "0507-1333-5120"
+PHONE_INTL = "+82-507-1333-5120"
 BIZNO = "398-51-01117"
 FORBIDDEN = "누수" + "탑"
 # 저장소에 남아서는 안 되는 문자열(접속 불가 도메인, 잘못 유통된 번호 조각)
@@ -69,7 +69,7 @@ for path in region_pages:
         errors.append("파싱 실패 %s: %s" % (slug, e))
         continue
     raw = open(path, encoding="utf-8").read()
-    if "경기도 광명시 소하로 190, A동 812호" not in raw or "30분 내 기사 출발" not in raw or "기사 출발" not in raw or not soup.select_one('a[href="tel:+821064735120"]'):
+    if "경기도 광명시 소하로 190, A동 812호" not in raw or "30분 내 기사 출발" not in raw or "기사 출발" not in raw or not soup.select_one('a[href="tel:+8250713335120"]'):
         errors.append("%s: 대표번호·본점·출동 안내 누락" % slug)
 
     # JSON-LD
@@ -207,7 +207,7 @@ print("\n== 2. 구조화 데이터 ==")
 print("JSON-LD 파싱 실패:", len(jsonld_bad))
 print("@graph 필수 노드 완비:", len(region_pages) - len([e for e in errors if "노드" in e]))
 print("WebPage publisher→Organization 참조:", org_refs, "/", len(region_pages))
-print("LocalBusiness telephone(+82-10-6473-5120) 전 페이지 일치:", "예" if not [e for e in errors if "telephone" in e] else "아니오")
+print("LocalBusiness telephone(+82-507-1333-5120) 전 페이지 일치:", "예" if not [e for e in errors if "telephone" in e] else "아니오")
 print("FAQPage 누락:", no_faqpage or "없음")
 
 print("\n== 3. 엔티티 표기 ==")
@@ -224,7 +224,7 @@ for p in alltext_files:
     for tok in BAD_TOKENS:
         if tok in raw:
             bad_all.append((p, tok))
-print("010-6473-5120 표기 횟수(대상 파일 전체):", cnt_phone)
+print("0507-1333-5120 표기 횟수(대상 파일 전체):", cnt_phone)
 print("그 외 번호 발견:", len(bad_all), "건", bad_all[:5])
 print("사업자번호 누락 페이지:", missing_bizno or "없음")
 print("옛 상호 포함 파일:", [p for p in alltext_files if FORBIDDEN in open(p, encoding="utf-8").read()] or "없음")

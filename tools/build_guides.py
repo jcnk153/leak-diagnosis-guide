@@ -25,7 +25,7 @@ HEAD = ('<header class="ac24-sub-head"><a class="ac24-sub-brand" href="https://a
         '<nav aria-label="주요 메뉴"><a href="https://allcare-24.com/">홈</a></nav></header>')
 FOOT = ('<footer class="ac24-business"><p><a href="https://allcare-24.com/">올케어24 홈</a></p>'
         '<p><strong>올케어24</strong>, 대표 장철주 · 사업자등록번호 398-51-01117<br>경기도 광명시 소하로 190, A동 812호 · 24시간 연중무휴 상담 '
-        '<a href="tel:01064735120">010-6473-5120</a></p>'
+        '<a href="tel:050713335120">0507-1333-5120</a></p>'
         '<p>정밀 누수탐지 0원 · 상담·출장비 0원 · 시공 부위 1년 무상 A/S</p></footer>')
 
 PRICE_ROWS = [('상담·출장', '0원', '서울·경기·인천 현장 방문 포함'), ('정밀 누수탐지', '0원', '수리비는 견적에 동의하신 뒤에만 받습니다'),

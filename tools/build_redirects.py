@@ -34,7 +34,7 @@ def stub(old, new, title):
 <h1>{t}</h1>
 <p>이 안내는 올케어24 공식 홈페이지로 옮겼습니다. 잠시 후 자동으로 이동합니다.</p>
 <p><a href="{n}">{n}</a></p>
-<p>올케어24 · 대표 장철주 · 사업자등록번호 398-51-01117 · 24시간 상담 <a href="tel:01064735120">010-6473-5120</a></p>
+<p>올케어24 · 대표 장철주 · 사업자등록번호 398-51-01117 · 24시간 상담 <a href="tel:050713335120">0507-1333-5120</a></p>
 </body>
 </html>
 '''
@@ -66,7 +66,7 @@ def main():
             '- 사이트 요약: https://allcare-24.com/llms.txt\n'
             '- 전체 질문과 답: https://allcare-24.com/llms-full.txt\n'
             '- 공개 데이터(JSON): https://jcnk153.github.io/leak-diagnosis-guide/leak-faq.json\n\n'
-            '올케어24 · 대표 장철주 · 사업자등록번호 398-51-01117 · 경기도 광명시 소하로 190, A동 812호 · 24시간 상담 010-6473-5120\n')
+            '올케어24 · 대표 장철주 · 사업자등록번호 398-51-01117 · 경기도 광명시 소하로 190, A동 812호 · 24시간 상담 0507-1333-5120\n')
     for n in ('llms.txt', 'llms-full.txt'):
         open(os.path.join(OUT, n), 'w', encoding='utf-8').write(note)
         files.append(n)

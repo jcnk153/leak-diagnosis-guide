@@ -115,7 +115,7 @@ def case_page(c):
 </head>
 <body>
 <main>
-<nav class="toplinks"><a href="{site}">올케어24 누수 자료</a> · <a href="{site}cases/">현장 기록 전체</a> · <a href="{site}region/{slug}/">{rname} 누수 안내</a> · <a href="tel:+821064735120">상담 010-6473-5120</a></nav>
+<nav class="toplinks"><a href="{site}">올케어24 누수 자료</a> · <a href="{site}cases/">현장 기록 전체</a> · <a href="{site}region/{slug}/">{rname} 누수 안내</a> · <a href="tel:+8250713335120">상담 0507-1333-5120</a></nav>
 <article>
 <h1>{title}</h1>
 <p class="lead">{summary}</p>
@@ -126,7 +126,7 @@ def case_page(c):
 <p>이 기록은 고객 동의를 받아 공개했으며, 동·호수·단지명 같은 개인정보는 싣지 않았습니다. 비용은 현장마다 달라 기록에 적지 않았고, 정밀 누수탐지 0원·출장비 0원·시공 부위 1년 무상 A/S 기준은 같고, 수리비는 견적에 동의하신 뒤에만 받습니다.</p>
 </article>
 </main>
-<footer><p>올케어24 · 대표 장철주 · 사업자등록번호 398-51-01117 · {hq} · 상담 010-6473-5120</p></footer>
+<footer><p>올케어24 · 대표 장철주 · 사업자등록번호 398-51-01117 · {hq} · 상담 0507-1333-5120</p></footer>
 </body>
 </html>
 """.format(head=BR.head_common(c["url"], c["title"] + " — 올케어24", summary[:150]),
@@ -154,7 +154,7 @@ def main():
 <html lang="ko"><head>
 {head}
 </head><body><main>
-<nav class="toplinks"><a href="{site}">올케어24 누수 자료</a> · <a href="tel:+821064735120">상담 010-6473-5120</a></nav>
+<nav class="toplinks"><a href="{site}">올케어24 누수 자료</a> · <a href="tel:+8250713335120">상담 0507-1333-5120</a></nav>
 <h1>올케어24 누수탐지 현장 기록</h1>
 <p>고객 동의를 받은 실제 현장만 날짜순으로 공개합니다. 지역은 시·구 단위까지만 적습니다.</p>
 <ul>

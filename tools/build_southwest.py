@@ -14,7 +14,7 @@ HEAD = ('<header class="ac24-sub-head"><a class="ac24-sub-brand" href="https://a
         '<nav aria-label="주요 메뉴"><a href="https://allcare-24.com/">홈</a></nav></header>')
 FOOT = ('<footer class="ac24-business"><p><a href="https://allcare-24.com/">올케어24 홈</a></p>'
         '<p><strong>올케어24</strong>, 대표 장철주 · 사업자등록번호 398-51-01117<br>경기도 광명시 소하로 190, A동 812호 · 24시간 연중무휴 상담 '
-        '<a href="tel:01064735120">010-6473-5120</a></p>'
+        '<a href="tel:050713335120">0507-1333-5120</a></p>'
         '<p>정밀 누수탐지 0원 · 상담·출장비 0원 · 시공 부위 1년 무상 A/S</p></footer>')
 CSS = '''<style>
 .ac24-sw-hero{background:linear-gradient(135deg,#0b1f3a,#163b6b);color:#fff;border-radius:16px;padding:clamp(26px,5vw,48px);margin:6px 0 30px}
@@ -60,7 +60,7 @@ FAQ = [
     ('아랫집 천장 피해는 보험으로 처리할 수 있나요?',
      '가입한 보험에 일상생활배상책임 특약이 있으면 아랫집 피해 복구비가 보상될 수 있습니다. 내 집 수리비는 이 특약 대상이 아니며, 보상 여부는 약관과 보험사 심사에 따릅니다. 청구에 필요한 누수 원인 소견서, 상세 견적서, 작업 전·중·후 사진은 무상으로 발급합니다.'),
     ('전화 전에 어떤 사진을 보내면 상담이 빠른가요?',
-     '천장이나 벽의 물자국, 보일러 아래 배관(분배기) 전체, 욕실 바닥 줄눈 상태를 찍어 010-6473-5120으로 문자로 보내 주세요. 예상 원인과 점검 범위를 먼저 안내해 드립니다.'),
+     '천장이나 벽의 물자국, 보일러 아래 배관(분배기) 전체, 욕실 바닥 줄눈 상태를 찍어 0507-1333-5120으로 문자로 보내 주세요. 예상 원인과 점검 범위를 먼저 안내해 드립니다.'),
     ('수리 후 보증은 어떻게 되나요?',
      '올케어24가 수리·시공한 부위는 시공 완료 후 1년 동안 무상 A/S를 받으실 수 있습니다. 적용 부위와 조건은 공사 전에 견적서로 안내합니다.'),
 ]
@@ -81,8 +81,8 @@ def build():
              '<p class="lead">아랫집 천장 물샘, 화장실 바닥 누수, 보일러 압력 저하까지 바닥부터 뜯지 않고 열화상·가스 추적·청음·내시경 장비로 누수 지점을 먼저 찾아 필요한 부분만 고칩니다. 접수 후 30분 내 기사 출발을 목표로 합니다.</p>'
              '<ul class="ac24-sw-pills"><li><b>출장비 0원</b>4개 지역 무료 방문</li><li><b>탐지비 0원</b>정밀 누수탐지 무료</li>'
              '<li><b>1년 무상 A/S</b>시공 완료 후</li><li><b>보험 서류 발급</b>소견서·견적서·사진</li></ul>'
-             '<div class="ac24-sw-btns"><a class="call" href="tel:01064735120">24시간 전화 상담 010-6473-5120</a>'
-             '<a class="sms" href="sms:01064735120">천장·분배기 사진 보내고 무료 상담</a></div></div>'
+             '<div class="ac24-sw-btns"><a class="call" href="tel:050713335120">24시간 전화 상담 0507-1333-5120</a>'
+             '<a class="sms" href="sms:050713335120">천장·분배기 사진 보내고 무료 상담</a></div></div>'
              '<p class="updated">최근 업데이트: 2026-12-05 · 작성·검수: 올케어24 대표 장철주</p>'
              '<section aria-labelledby="sw-areas"><h2 id="sw-areas">광명·관악·구로·금천은 지역별로 무엇을 먼저 보나요?</h2>'
              '<p>올케어24 사업장(경기도 광명시 소하로 190, A동 812호)에서 가까운 서울 서남권 4개 지역의 건물 형태에 맞춰 먼저 확인할 배관 계통을 정리했습니다.</p>'
@@ -103,7 +103,7 @@ def build():
              '<section aria-labelledby="more"><h2 id="more">함께 보면 좋은 안내</h2><ul>'
              f'<li><a href="{S}area/">서울·경기·인천 69개 지역별 누수탐지 안내</a></li><li><a href="{S}services/ceiling/">천장·아랫집 누수</a></li>'
              f'<li><a href="{S}insurance/">누수 보험 청구 안내</a></li><li><a href="{S}cases/">시공 사례</a></li></ul></section></article>'
-             '<div class="ac24-sw-sticky" role="complementary" aria-label="빠른 상담"><a class="c" href="tel:01064735120">24시 전화 상담</a><a class="s" href="sms:01064735120">사진 보내고 무료 상담</a></div>')
+             '<div class="ac24-sw-sticky" role="complementary" aria-label="빠른 상담"><a class="c" href="tel:050713335120">24시 전화 상담</a><a class="s" href="sms:050713335120">사진 보내고 무료 상담</a></div>')
     attrs = (' data-ac24-kind="service" data-crumb="서남권(광명·관악·구로·금천)" data-crumb-parent="지역별 누수 안내|/area/"'
              ' data-service="광명·관악·구로·금천 누수탐지" data-areas="경기도 광명시|서울특별시 관악구|서울특별시 구로구|서울특별시 금천구"')
     content = '<!-- wp:html -->\n<div class="ac24-sub"' + attrs + '>' + HEAD + inner + FOOT + '</div>\n<!-- /wp:html -->'

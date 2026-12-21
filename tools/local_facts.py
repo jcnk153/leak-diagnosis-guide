@@ -222,6 +222,8 @@ LOCAL["mapo"] = {
         ("아현 재정비촉진지구(아현동 633번지 일원, 약 75.8만㎡)와 합정 재정비촉진지구가 지정돼 있습니다.", "https://news.seoul.go.kr/citybuild/archives/516748", "서울시 재정비촉진지구 현황(2025년)"),
         ("2026년 8월 기준 마포구 정비사업 진행 26개소에는 염리4·아현1·공덕6·7·8 재개발과 공덕1·성산시영 재건축이 포함됩니다.",
          "https://council.mapo.go.kr/attach/record/MAPO/appendix/a10/A0011423.pdf", "마포구 도시환경국 주요 업무보고(2026.9)"),
+        ("성산동 446번지 일대 성산시영아파트는 1986년에 건립됐고 2020년 5월 정밀안전진단에서 D등급(조건부 재건축)을 받았습니다.",
+         "https://council.mapo.seoul.kr/attach/record/MAPO/appendix/a09/A0008634.pdf", "마포구의회 복지도시위원회 심사보고서(2023.2.15)"),
     ],
     "water": {"office": "서울아리수본부 서부수도사업소", "tel": "02-3146-3500", "area": "은평구·서대문구·마포구",
               "ordinance": SEOUL_ORD[0], "ordinance_url": SEOUL_ORD[1]},

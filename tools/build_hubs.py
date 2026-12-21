@@ -55,8 +55,8 @@ def build(h):
              f'<p class="lead">{h["lead"]} 바닥부터 뜯지 않고 열화상·가스 추적·청음·내시경 장비로 누수 지점을 먼저 찾아 필요한 부분만 고칩니다. 접수 후 30분 내 기사 출발을 목표로 합니다.</p>'
              '<ul class="ac24-sw-pills"><li><b>출장비 0원</b>현장 무료 방문</li><li><b>탐지비 0원</b>정밀 누수탐지 무료</li>'
              '<li><b>1년 무상 A/S</b>시공 완료 후</li><li><b>보험 서류 발급</b>소견서·견적서·사진</li></ul>'
-             '<div class="ac24-sw-btns"><a class="call" href="tel:01064735120">24시간 전화 상담 010-6473-5120</a>'
-             '<a class="sms" href="sms:01064735120">사진 보내고 무료 상담</a></div></div>'
+             '<div class="ac24-sw-btns"><a class="call" href="tel:050713335120">24시간 전화 상담 0507-1333-5120</a>'
+             '<a class="sms" href="sms:050713335120">사진 보내고 무료 상담</a></div></div>'
              '<p class="updated">최근 업데이트: 2026-12-05 · 작성·검수: 올케어24 대표 장철주</p>'
              f'<section aria-labelledby="hub-areas"><h2 id="hub-areas">{names}은 공식 자료로 보면 어떤 곳인가요?</h2>'
              '<p>지역별 주택 통계와 수도요금 감면 창구를 공식 자료로 정리했습니다(확인일과 출처는 각 항목에 표시).</p>'
@@ -68,7 +68,7 @@ def build(h):
              f'<section class="faq" aria-labelledby="faq"><h2 id="faq">{names} 고객 자주 묻는 질문</h2>{fq}</section>'
              f'<section aria-labelledby="more"><h2 id="more">함께 보면 좋은 안내</h2><ul><li><a href="{S}area/">서울·경기·인천 69개 지역별 누수탐지 안내</a></li>'
              f'<li><a href="{S}area/southwest/">광명·관악·구로·금천 서남권 안내</a></li><li><a href="{S}guide/">누수 가이드</a></li><li><a href="{S}insurance/">누수 보험 청구 안내</a></li></ul></section></article>'
-             '<div class="ac24-sw-sticky" role="complementary" aria-label="빠른 상담"><a class="c" href="tel:01064735120">24시 전화 상담</a><a class="s" href="sms:01064735120">사진 보내고 무료 상담</a></div>')
+             '<div class="ac24-sw-sticky" role="complementary" aria-label="빠른 상담"><a class="c" href="tel:050713335120">24시 전화 상담</a><a class="s" href="sms:050713335120">사진 보내고 무료 상담</a></div>')
     areas = '|'.join(a[2] for a in h['areas'])
     attrs = f' data-ac24-kind="service" data-crumb="{h["name"]}" data-crumb-parent="지역별 누수 안내|/area/" data-service="{names} 누수탐지" data-areas="{areas}"'
     return dict(slug=h['slug'], title=f'{names} 누수탐지', menu_order=999,
